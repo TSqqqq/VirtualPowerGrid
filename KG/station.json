@@ -1,0 +1,46 @@
+{
+    "metadata": {
+        "schema_version": "1.0",
+        "description": "Charging Station Knowledge Graph (Grid Subgraph)",
+        "time_format": "ISO8601"
+    },
+    "relation_types": [
+        "located_in",
+        "has_state"
+    ],
+    "station_entities": [
+        { 
+            "id": "Station_001", 
+            "type": "ChargingStation", 
+            "attributes": {
+                "location_type": "highway", 
+                "num_ports": 10, 
+                "max_power_kW": 1200
+            } 
+        }
+    ],
+    "state_entities": [
+        { 
+            "id": "State_2024-01-01T00:00:00Z", 
+            "type": "State", 
+            "attributes": {
+                "timestamp": "2024-01-01T00:00:00Z",
+                "base_load_MV": "xxx",
+                "ev_load_kW": 1200,
+                "carbon_intensity": 450
+            } 
+        }
+    ],
+    "relations": [
+        {
+            "source": "GridNode_Scene_001",
+            "target": "Region_Shanghai",
+            "type": "located_in"
+        },
+        {
+            "source": "State_2024-01-01T00:00:00Z",
+            "target": "GridNode_Scene_001",
+            "type": "has_state"
+        }
+    ]
+}

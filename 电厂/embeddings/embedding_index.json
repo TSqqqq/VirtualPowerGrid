@@ -1,0 +1,2522 @@
+[
+  {
+    "event_int_id": 15,
+    "event_str_id": "ChargingEvent_1",
+    "charger_int_id": 13,
+    "charger_str_id": "Charger_1",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 21,
+    "event_str_id": "ChargingEvent_2",
+    "charger_int_id": 19,
+    "charger_str_id": "Charger_2",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 27,
+    "event_str_id": "ChargingEvent_3",
+    "charger_int_id": 25,
+    "charger_str_id": "Charger_3",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 33,
+    "event_str_id": "ChargingEvent_4",
+    "charger_int_id": 31,
+    "charger_str_id": "Charger_4",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 39,
+    "event_str_id": "ChargingEvent_5",
+    "charger_int_id": 37,
+    "charger_str_id": "Charger_5",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 45,
+    "event_str_id": "ChargingEvent_6",
+    "charger_int_id": 43,
+    "charger_str_id": "Charger_6",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 51,
+    "event_str_id": "ChargingEvent_7",
+    "charger_int_id": 49,
+    "charger_str_id": "Charger_7",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 57,
+    "event_str_id": "ChargingEvent_8",
+    "charger_int_id": 55,
+    "charger_str_id": "Charger_8",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 63,
+    "event_str_id": "ChargingEvent_9",
+    "charger_int_id": 61,
+    "charger_str_id": "Charger_9",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 69,
+    "event_str_id": "ChargingEvent_10",
+    "charger_int_id": 67,
+    "charger_str_id": "Charger_10",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 75,
+    "event_str_id": "ChargingEvent_11",
+    "charger_int_id": 73,
+    "charger_str_id": "Charger_11",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 81,
+    "event_str_id": "ChargingEvent_12",
+    "charger_int_id": 79,
+    "charger_str_id": "Charger_12",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 87,
+    "event_str_id": "ChargingEvent_13",
+    "charger_int_id": 85,
+    "charger_str_id": "Charger_13",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 93,
+    "event_str_id": "ChargingEvent_14",
+    "charger_int_id": 91,
+    "charger_str_id": "Charger_14",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 99,
+    "event_str_id": "ChargingEvent_15",
+    "charger_int_id": 97,
+    "charger_str_id": "Charger_15",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 105,
+    "event_str_id": "ChargingEvent_16",
+    "charger_int_id": 103,
+    "charger_str_id": "Charger_16",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 111,
+    "event_str_id": "ChargingEvent_17",
+    "charger_int_id": 109,
+    "charger_str_id": "Charger_17",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 117,
+    "event_str_id": "ChargingEvent_18",
+    "charger_int_id": 115,
+    "charger_str_id": "Charger_18",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 123,
+    "event_str_id": "ChargingEvent_19",
+    "charger_int_id": 121,
+    "charger_str_id": "Charger_19",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 129,
+    "event_str_id": "ChargingEvent_20",
+    "charger_int_id": 127,
+    "charger_str_id": "Charger_20",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 135,
+    "event_str_id": "ChargingEvent_21",
+    "charger_int_id": 133,
+    "charger_str_id": "Charger_21",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 141,
+    "event_str_id": "ChargingEvent_22",
+    "charger_int_id": 139,
+    "charger_str_id": "Charger_22",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 147,
+    "event_str_id": "ChargingEvent_23",
+    "charger_int_id": 145,
+    "charger_str_id": "Charger_23",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 153,
+    "event_str_id": "ChargingEvent_24",
+    "charger_int_id": 151,
+    "charger_str_id": "Charger_24",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 159,
+    "event_str_id": "ChargingEvent_25",
+    "charger_int_id": 157,
+    "charger_str_id": "Charger_25",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 165,
+    "event_str_id": "ChargingEvent_26",
+    "charger_int_id": 163,
+    "charger_str_id": "Charger_26",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 171,
+    "event_str_id": "ChargingEvent_27",
+    "charger_int_id": 169,
+    "charger_str_id": "Charger_27",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 177,
+    "event_str_id": "ChargingEvent_28",
+    "charger_int_id": 175,
+    "charger_str_id": "Charger_28",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 183,
+    "event_str_id": "ChargingEvent_29",
+    "charger_int_id": 181,
+    "charger_str_id": "Charger_29",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 189,
+    "event_str_id": "ChargingEvent_30",
+    "charger_int_id": 187,
+    "charger_str_id": "Charger_30",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 195,
+    "event_str_id": "ChargingEvent_31",
+    "charger_int_id": 193,
+    "charger_str_id": "Charger_31",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 201,
+    "event_str_id": "ChargingEvent_32",
+    "charger_int_id": 199,
+    "charger_str_id": "Charger_32",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 207,
+    "event_str_id": "ChargingEvent_33",
+    "charger_int_id": 205,
+    "charger_str_id": "Charger_33",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 213,
+    "event_str_id": "ChargingEvent_34",
+    "charger_int_id": 211,
+    "charger_str_id": "Charger_34",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 219,
+    "event_str_id": "ChargingEvent_35",
+    "charger_int_id": 217,
+    "charger_str_id": "Charger_35",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 225,
+    "event_str_id": "ChargingEvent_36",
+    "charger_int_id": 223,
+    "charger_str_id": "Charger_36",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 231,
+    "event_str_id": "ChargingEvent_37",
+    "charger_int_id": 229,
+    "charger_str_id": "Charger_37",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 237,
+    "event_str_id": "ChargingEvent_38",
+    "charger_int_id": 235,
+    "charger_str_id": "Charger_38",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 243,
+    "event_str_id": "ChargingEvent_39",
+    "charger_int_id": 241,
+    "charger_str_id": "Charger_39",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 249,
+    "event_str_id": "ChargingEvent_40",
+    "charger_int_id": 247,
+    "charger_str_id": "Charger_40",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 255,
+    "event_str_id": "ChargingEvent_41",
+    "charger_int_id": 253,
+    "charger_str_id": "Charger_41",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 261,
+    "event_str_id": "ChargingEvent_42",
+    "charger_int_id": 259,
+    "charger_str_id": "Charger_42",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 267,
+    "event_str_id": "ChargingEvent_43",
+    "charger_int_id": 265,
+    "charger_str_id": "Charger_43",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 273,
+    "event_str_id": "ChargingEvent_44",
+    "charger_int_id": 271,
+    "charger_str_id": "Charger_44",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 279,
+    "event_str_id": "ChargingEvent_45",
+    "charger_int_id": 277,
+    "charger_str_id": "Charger_45",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 285,
+    "event_str_id": "ChargingEvent_46",
+    "charger_int_id": 283,
+    "charger_str_id": "Charger_46",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 291,
+    "event_str_id": "ChargingEvent_47",
+    "charger_int_id": 289,
+    "charger_str_id": "Charger_47",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 297,
+    "event_str_id": "ChargingEvent_48",
+    "charger_int_id": 295,
+    "charger_str_id": "Charger_48",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 303,
+    "event_str_id": "ChargingEvent_49",
+    "charger_int_id": 301,
+    "charger_str_id": "Charger_49",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 309,
+    "event_str_id": "ChargingEvent_50",
+    "charger_int_id": 307,
+    "charger_str_id": "Charger_50",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 315,
+    "event_str_id": "ChargingEvent_51",
+    "charger_int_id": 313,
+    "charger_str_id": "Charger_51",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 321,
+    "event_str_id": "ChargingEvent_52",
+    "charger_int_id": 319,
+    "charger_str_id": "Charger_52",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 327,
+    "event_str_id": "ChargingEvent_53",
+    "charger_int_id": 325,
+    "charger_str_id": "Charger_53",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 333,
+    "event_str_id": "ChargingEvent_54",
+    "charger_int_id": 331,
+    "charger_str_id": "Charger_54",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 339,
+    "event_str_id": "ChargingEvent_55",
+    "charger_int_id": 337,
+    "charger_str_id": "Charger_55",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 345,
+    "event_str_id": "ChargingEvent_56",
+    "charger_int_id": 343,
+    "charger_str_id": "Charger_56",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 351,
+    "event_str_id": "ChargingEvent_57",
+    "charger_int_id": 349,
+    "charger_str_id": "Charger_57",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 357,
+    "event_str_id": "ChargingEvent_58",
+    "charger_int_id": 355,
+    "charger_str_id": "Charger_58",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 363,
+    "event_str_id": "ChargingEvent_59",
+    "charger_int_id": 361,
+    "charger_str_id": "Charger_59",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 369,
+    "event_str_id": "ChargingEvent_60",
+    "charger_int_id": 367,
+    "charger_str_id": "Charger_60",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 375,
+    "event_str_id": "ChargingEvent_61",
+    "charger_int_id": 373,
+    "charger_str_id": "Charger_61",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 381,
+    "event_str_id": "ChargingEvent_62",
+    "charger_int_id": 379,
+    "charger_str_id": "Charger_62",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 387,
+    "event_str_id": "ChargingEvent_63",
+    "charger_int_id": 385,
+    "charger_str_id": "Charger_63",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 393,
+    "event_str_id": "ChargingEvent_64",
+    "charger_int_id": 391,
+    "charger_str_id": "Charger_64",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 399,
+    "event_str_id": "ChargingEvent_65",
+    "charger_int_id": 397,
+    "charger_str_id": "Charger_65",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 405,
+    "event_str_id": "ChargingEvent_66",
+    "charger_int_id": 403,
+    "charger_str_id": "Charger_66",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 411,
+    "event_str_id": "ChargingEvent_67",
+    "charger_int_id": 409,
+    "charger_str_id": "Charger_67",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 417,
+    "event_str_id": "ChargingEvent_68",
+    "charger_int_id": 415,
+    "charger_str_id": "Charger_68",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 423,
+    "event_str_id": "ChargingEvent_69",
+    "charger_int_id": 421,
+    "charger_str_id": "Charger_69",
+    "station_int_id": 11,
+    "station_str_id": "Station_4"
+  },
+  {
+    "event_int_id": 429,
+    "event_str_id": "ChargingEvent_70",
+    "charger_int_id": 427,
+    "charger_str_id": "Charger_70",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 435,
+    "event_str_id": "ChargingEvent_71",
+    "charger_int_id": 433,
+    "charger_str_id": "Charger_71",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 441,
+    "event_str_id": "ChargingEvent_72",
+    "charger_int_id": 439,
+    "charger_str_id": "Charger_72",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 447,
+    "event_str_id": "ChargingEvent_73",
+    "charger_int_id": 445,
+    "charger_str_id": "Charger_73",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 453,
+    "event_str_id": "ChargingEvent_74",
+    "charger_int_id": 451,
+    "charger_str_id": "Charger_74",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 459,
+    "event_str_id": "ChargingEvent_75",
+    "charger_int_id": 457,
+    "charger_str_id": "Charger_75",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 465,
+    "event_str_id": "ChargingEvent_76",
+    "charger_int_id": 463,
+    "charger_str_id": "Charger_76",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 471,
+    "event_str_id": "ChargingEvent_77",
+    "charger_int_id": 469,
+    "charger_str_id": "Charger_77",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 477,
+    "event_str_id": "ChargingEvent_78",
+    "charger_int_id": 475,
+    "charger_str_id": "Charger_78",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 483,
+    "event_str_id": "ChargingEvent_79",
+    "charger_int_id": 481,
+    "charger_str_id": "Charger_79",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 489,
+    "event_str_id": "ChargingEvent_80",
+    "charger_int_id": 487,
+    "charger_str_id": "Charger_80",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 495,
+    "event_str_id": "ChargingEvent_81",
+    "charger_int_id": 493,
+    "charger_str_id": "Charger_81",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 501,
+    "event_str_id": "ChargingEvent_82",
+    "charger_int_id": 499,
+    "charger_str_id": "Charger_82",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 507,
+    "event_str_id": "ChargingEvent_83",
+    "charger_int_id": 505,
+    "charger_str_id": "Charger_83",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 513,
+    "event_str_id": "ChargingEvent_84",
+    "charger_int_id": 511,
+    "charger_str_id": "Charger_84",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 519,
+    "event_str_id": "ChargingEvent_85",
+    "charger_int_id": 517,
+    "charger_str_id": "Charger_85",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 525,
+    "event_str_id": "ChargingEvent_86",
+    "charger_int_id": 523,
+    "charger_str_id": "Charger_86",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 531,
+    "event_str_id": "ChargingEvent_87",
+    "charger_int_id": 529,
+    "charger_str_id": "Charger_87",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 537,
+    "event_str_id": "ChargingEvent_88",
+    "charger_int_id": 535,
+    "charger_str_id": "Charger_88",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 543,
+    "event_str_id": "ChargingEvent_89",
+    "charger_int_id": 541,
+    "charger_str_id": "Charger_89",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 549,
+    "event_str_id": "ChargingEvent_90",
+    "charger_int_id": 547,
+    "charger_str_id": "Charger_90",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 555,
+    "event_str_id": "ChargingEvent_91",
+    "charger_int_id": 553,
+    "charger_str_id": "Charger_91",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 561,
+    "event_str_id": "ChargingEvent_92",
+    "charger_int_id": 559,
+    "charger_str_id": "Charger_92",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 567,
+    "event_str_id": "ChargingEvent_93",
+    "charger_int_id": 565,
+    "charger_str_id": "Charger_93",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 573,
+    "event_str_id": "ChargingEvent_94",
+    "charger_int_id": 571,
+    "charger_str_id": "Charger_94",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 579,
+    "event_str_id": "ChargingEvent_95",
+    "charger_int_id": 577,
+    "charger_str_id": "Charger_95",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 585,
+    "event_str_id": "ChargingEvent_96",
+    "charger_int_id": 583,
+    "charger_str_id": "Charger_96",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 591,
+    "event_str_id": "ChargingEvent_97",
+    "charger_int_id": 589,
+    "charger_str_id": "Charger_97",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 597,
+    "event_str_id": "ChargingEvent_98",
+    "charger_int_id": 595,
+    "charger_str_id": "Charger_98",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 603,
+    "event_str_id": "ChargingEvent_99",
+    "charger_int_id": 601,
+    "charger_str_id": "Charger_99",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 609,
+    "event_str_id": "ChargingEvent_100",
+    "charger_int_id": 607,
+    "charger_str_id": "Charger_100",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 615,
+    "event_str_id": "ChargingEvent_101",
+    "charger_int_id": 613,
+    "charger_str_id": "Charger_101",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 621,
+    "event_str_id": "ChargingEvent_102",
+    "charger_int_id": 619,
+    "charger_str_id": "Charger_102",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 627,
+    "event_str_id": "ChargingEvent_103",
+    "charger_int_id": 625,
+    "charger_str_id": "Charger_103",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 633,
+    "event_str_id": "ChargingEvent_104",
+    "charger_int_id": 631,
+    "charger_str_id": "Charger_104",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 639,
+    "event_str_id": "ChargingEvent_105",
+    "charger_int_id": 637,
+    "charger_str_id": "Charger_105",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 645,
+    "event_str_id": "ChargingEvent_106",
+    "charger_int_id": 643,
+    "charger_str_id": "Charger_106",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 651,
+    "event_str_id": "ChargingEvent_107",
+    "charger_int_id": 649,
+    "charger_str_id": "Charger_107",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 657,
+    "event_str_id": "ChargingEvent_108",
+    "charger_int_id": 655,
+    "charger_str_id": "Charger_108",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 663,
+    "event_str_id": "ChargingEvent_109",
+    "charger_int_id": 661,
+    "charger_str_id": "Charger_109",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 669,
+    "event_str_id": "ChargingEvent_110",
+    "charger_int_id": 667,
+    "charger_str_id": "Charger_110",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 675,
+    "event_str_id": "ChargingEvent_111",
+    "charger_int_id": 673,
+    "charger_str_id": "Charger_111",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 681,
+    "event_str_id": "ChargingEvent_112",
+    "charger_int_id": 679,
+    "charger_str_id": "Charger_112",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 687,
+    "event_str_id": "ChargingEvent_113",
+    "charger_int_id": 685,
+    "charger_str_id": "Charger_113",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 693,
+    "event_str_id": "ChargingEvent_114",
+    "charger_int_id": 691,
+    "charger_str_id": "Charger_114",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 699,
+    "event_str_id": "ChargingEvent_115",
+    "charger_int_id": 697,
+    "charger_str_id": "Charger_115",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 705,
+    "event_str_id": "ChargingEvent_116",
+    "charger_int_id": 703,
+    "charger_str_id": "Charger_116",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 711,
+    "event_str_id": "ChargingEvent_117",
+    "charger_int_id": 709,
+    "charger_str_id": "Charger_117",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 717,
+    "event_str_id": "ChargingEvent_118",
+    "charger_int_id": 715,
+    "charger_str_id": "Charger_118",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 723,
+    "event_str_id": "ChargingEvent_119",
+    "charger_int_id": 721,
+    "charger_str_id": "Charger_119",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 729,
+    "event_str_id": "ChargingEvent_120",
+    "charger_int_id": 727,
+    "charger_str_id": "Charger_120",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 735,
+    "event_str_id": "ChargingEvent_121",
+    "charger_int_id": 733,
+    "charger_str_id": "Charger_121",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 741,
+    "event_str_id": "ChargingEvent_122",
+    "charger_int_id": 739,
+    "charger_str_id": "Charger_122",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 747,
+    "event_str_id": "ChargingEvent_123",
+    "charger_int_id": 745,
+    "charger_str_id": "Charger_123",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 753,
+    "event_str_id": "ChargingEvent_124",
+    "charger_int_id": 751,
+    "charger_str_id": "Charger_124",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 759,
+    "event_str_id": "ChargingEvent_125",
+    "charger_int_id": 757,
+    "charger_str_id": "Charger_125",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 765,
+    "event_str_id": "ChargingEvent_126",
+    "charger_int_id": 763,
+    "charger_str_id": "Charger_126",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 771,
+    "event_str_id": "ChargingEvent_127",
+    "charger_int_id": 769,
+    "charger_str_id": "Charger_127",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 777,
+    "event_str_id": "ChargingEvent_128",
+    "charger_int_id": 775,
+    "charger_str_id": "Charger_128",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 783,
+    "event_str_id": "ChargingEvent_129",
+    "charger_int_id": 781,
+    "charger_str_id": "Charger_129",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 789,
+    "event_str_id": "ChargingEvent_130",
+    "charger_int_id": 787,
+    "charger_str_id": "Charger_130",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 795,
+    "event_str_id": "ChargingEvent_131",
+    "charger_int_id": 793,
+    "charger_str_id": "Charger_131",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 801,
+    "event_str_id": "ChargingEvent_132",
+    "charger_int_id": 799,
+    "charger_str_id": "Charger_132",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 807,
+    "event_str_id": "ChargingEvent_133",
+    "charger_int_id": 805,
+    "charger_str_id": "Charger_133",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 813,
+    "event_str_id": "ChargingEvent_134",
+    "charger_int_id": 811,
+    "charger_str_id": "Charger_134",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 819,
+    "event_str_id": "ChargingEvent_135",
+    "charger_int_id": 817,
+    "charger_str_id": "Charger_135",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 825,
+    "event_str_id": "ChargingEvent_136",
+    "charger_int_id": 823,
+    "charger_str_id": "Charger_136",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 831,
+    "event_str_id": "ChargingEvent_137",
+    "charger_int_id": 829,
+    "charger_str_id": "Charger_137",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 837,
+    "event_str_id": "ChargingEvent_138",
+    "charger_int_id": 835,
+    "charger_str_id": "Charger_138",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 843,
+    "event_str_id": "ChargingEvent_139",
+    "charger_int_id": 841,
+    "charger_str_id": "Charger_139",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 849,
+    "event_str_id": "ChargingEvent_140",
+    "charger_int_id": 847,
+    "charger_str_id": "Charger_140",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 855,
+    "event_str_id": "ChargingEvent_141",
+    "charger_int_id": 853,
+    "charger_str_id": "Charger_141",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 861,
+    "event_str_id": "ChargingEvent_142",
+    "charger_int_id": 859,
+    "charger_str_id": "Charger_142",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 867,
+    "event_str_id": "ChargingEvent_143",
+    "charger_int_id": 865,
+    "charger_str_id": "Charger_143",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 873,
+    "event_str_id": "ChargingEvent_144",
+    "charger_int_id": 871,
+    "charger_str_id": "Charger_144",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 879,
+    "event_str_id": "ChargingEvent_145",
+    "charger_int_id": 877,
+    "charger_str_id": "Charger_145",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 885,
+    "event_str_id": "ChargingEvent_146",
+    "charger_int_id": 883,
+    "charger_str_id": "Charger_146",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 891,
+    "event_str_id": "ChargingEvent_147",
+    "charger_int_id": 889,
+    "charger_str_id": "Charger_147",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 897,
+    "event_str_id": "ChargingEvent_148",
+    "charger_int_id": 895,
+    "charger_str_id": "Charger_148",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 903,
+    "event_str_id": "ChargingEvent_149",
+    "charger_int_id": 901,
+    "charger_str_id": "Charger_149",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 909,
+    "event_str_id": "ChargingEvent_150",
+    "charger_int_id": 907,
+    "charger_str_id": "Charger_150",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 915,
+    "event_str_id": "ChargingEvent_151",
+    "charger_int_id": 913,
+    "charger_str_id": "Charger_151",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 921,
+    "event_str_id": "ChargingEvent_152",
+    "charger_int_id": 919,
+    "charger_str_id": "Charger_152",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 927,
+    "event_str_id": "ChargingEvent_153",
+    "charger_int_id": 925,
+    "charger_str_id": "Charger_153",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 933,
+    "event_str_id": "ChargingEvent_154",
+    "charger_int_id": 931,
+    "charger_str_id": "Charger_154",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 939,
+    "event_str_id": "ChargingEvent_155",
+    "charger_int_id": 937,
+    "charger_str_id": "Charger_155",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 945,
+    "event_str_id": "ChargingEvent_156",
+    "charger_int_id": 943,
+    "charger_str_id": "Charger_156",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 951,
+    "event_str_id": "ChargingEvent_157",
+    "charger_int_id": 949,
+    "charger_str_id": "Charger_157",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 957,
+    "event_str_id": "ChargingEvent_158",
+    "charger_int_id": 955,
+    "charger_str_id": "Charger_158",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 963,
+    "event_str_id": "ChargingEvent_159",
+    "charger_int_id": 961,
+    "charger_str_id": "Charger_159",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 969,
+    "event_str_id": "ChargingEvent_160",
+    "charger_int_id": 967,
+    "charger_str_id": "Charger_160",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 975,
+    "event_str_id": "ChargingEvent_161",
+    "charger_int_id": 973,
+    "charger_str_id": "Charger_161",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 981,
+    "event_str_id": "ChargingEvent_162",
+    "charger_int_id": 979,
+    "charger_str_id": "Charger_162",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 987,
+    "event_str_id": "ChargingEvent_163",
+    "charger_int_id": 985,
+    "charger_str_id": "Charger_163",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 993,
+    "event_str_id": "ChargingEvent_164",
+    "charger_int_id": 991,
+    "charger_str_id": "Charger_164",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 999,
+    "event_str_id": "ChargingEvent_165",
+    "charger_int_id": 997,
+    "charger_str_id": "Charger_165",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1005,
+    "event_str_id": "ChargingEvent_166",
+    "charger_int_id": 1003,
+    "charger_str_id": "Charger_166",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1011,
+    "event_str_id": "ChargingEvent_167",
+    "charger_int_id": 1009,
+    "charger_str_id": "Charger_167",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1017,
+    "event_str_id": "ChargingEvent_168",
+    "charger_int_id": 1015,
+    "charger_str_id": "Charger_168",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1023,
+    "event_str_id": "ChargingEvent_169",
+    "charger_int_id": 1021,
+    "charger_str_id": "Charger_169",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1029,
+    "event_str_id": "ChargingEvent_170",
+    "charger_int_id": 1027,
+    "charger_str_id": "Charger_170",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1035,
+    "event_str_id": "ChargingEvent_171",
+    "charger_int_id": 1033,
+    "charger_str_id": "Charger_171",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1041,
+    "event_str_id": "ChargingEvent_172",
+    "charger_int_id": 1039,
+    "charger_str_id": "Charger_172",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1047,
+    "event_str_id": "ChargingEvent_173",
+    "charger_int_id": 1045,
+    "charger_str_id": "Charger_173",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1053,
+    "event_str_id": "ChargingEvent_174",
+    "charger_int_id": 1051,
+    "charger_str_id": "Charger_174",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1059,
+    "event_str_id": "ChargingEvent_175",
+    "charger_int_id": 1057,
+    "charger_str_id": "Charger_175",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1065,
+    "event_str_id": "ChargingEvent_176",
+    "charger_int_id": 1063,
+    "charger_str_id": "Charger_176",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1071,
+    "event_str_id": "ChargingEvent_177",
+    "charger_int_id": 1069,
+    "charger_str_id": "Charger_177",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1077,
+    "event_str_id": "ChargingEvent_178",
+    "charger_int_id": 1075,
+    "charger_str_id": "Charger_178",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1083,
+    "event_str_id": "ChargingEvent_179",
+    "charger_int_id": 1081,
+    "charger_str_id": "Charger_179",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1089,
+    "event_str_id": "ChargingEvent_180",
+    "charger_int_id": 1087,
+    "charger_str_id": "Charger_180",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1095,
+    "event_str_id": "ChargingEvent_181",
+    "charger_int_id": 1093,
+    "charger_str_id": "Charger_181",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1101,
+    "event_str_id": "ChargingEvent_182",
+    "charger_int_id": 1099,
+    "charger_str_id": "Charger_182",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1107,
+    "event_str_id": "ChargingEvent_183",
+    "charger_int_id": 1105,
+    "charger_str_id": "Charger_183",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1113,
+    "event_str_id": "ChargingEvent_184",
+    "charger_int_id": 1111,
+    "charger_str_id": "Charger_184",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1119,
+    "event_str_id": "ChargingEvent_185",
+    "charger_int_id": 1117,
+    "charger_str_id": "Charger_185",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1125,
+    "event_str_id": "ChargingEvent_186",
+    "charger_int_id": 1123,
+    "charger_str_id": "Charger_186",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1131,
+    "event_str_id": "ChargingEvent_187",
+    "charger_int_id": 1129,
+    "charger_str_id": "Charger_187",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1137,
+    "event_str_id": "ChargingEvent_188",
+    "charger_int_id": 1135,
+    "charger_str_id": "Charger_188",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1143,
+    "event_str_id": "ChargingEvent_189",
+    "charger_int_id": 1141,
+    "charger_str_id": "Charger_189",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1149,
+    "event_str_id": "ChargingEvent_190",
+    "charger_int_id": 1147,
+    "charger_str_id": "Charger_190",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1155,
+    "event_str_id": "ChargingEvent_191",
+    "charger_int_id": 1153,
+    "charger_str_id": "Charger_191",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1161,
+    "event_str_id": "ChargingEvent_192",
+    "charger_int_id": 1159,
+    "charger_str_id": "Charger_192",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1167,
+    "event_str_id": "ChargingEvent_193",
+    "charger_int_id": 1165,
+    "charger_str_id": "Charger_193",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1173,
+    "event_str_id": "ChargingEvent_194",
+    "charger_int_id": 1171,
+    "charger_str_id": "Charger_194",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1179,
+    "event_str_id": "ChargingEvent_195",
+    "charger_int_id": 1177,
+    "charger_str_id": "Charger_195",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1185,
+    "event_str_id": "ChargingEvent_196",
+    "charger_int_id": 1183,
+    "charger_str_id": "Charger_196",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1191,
+    "event_str_id": "ChargingEvent_197",
+    "charger_int_id": 1189,
+    "charger_str_id": "Charger_197",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1197,
+    "event_str_id": "ChargingEvent_198",
+    "charger_int_id": 1195,
+    "charger_str_id": "Charger_198",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1203,
+    "event_str_id": "ChargingEvent_199",
+    "charger_int_id": 1201,
+    "charger_str_id": "Charger_199",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1209,
+    "event_str_id": "ChargingEvent_200",
+    "charger_int_id": 1207,
+    "charger_str_id": "Charger_200",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1215,
+    "event_str_id": "ChargingEvent_201",
+    "charger_int_id": 1213,
+    "charger_str_id": "Charger_201",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1221,
+    "event_str_id": "ChargingEvent_202",
+    "charger_int_id": 1219,
+    "charger_str_id": "Charger_202",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1227,
+    "event_str_id": "ChargingEvent_203",
+    "charger_int_id": 1225,
+    "charger_str_id": "Charger_203",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1233,
+    "event_str_id": "ChargingEvent_204",
+    "charger_int_id": 1231,
+    "charger_str_id": "Charger_204",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1239,
+    "event_str_id": "ChargingEvent_205",
+    "charger_int_id": 1237,
+    "charger_str_id": "Charger_205",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1245,
+    "event_str_id": "ChargingEvent_206",
+    "charger_int_id": 1243,
+    "charger_str_id": "Charger_206",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1251,
+    "event_str_id": "ChargingEvent_207",
+    "charger_int_id": 1249,
+    "charger_str_id": "Charger_207",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1257,
+    "event_str_id": "ChargingEvent_208",
+    "charger_int_id": 1255,
+    "charger_str_id": "Charger_208",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1263,
+    "event_str_id": "ChargingEvent_209",
+    "charger_int_id": 1261,
+    "charger_str_id": "Charger_209",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1269,
+    "event_str_id": "ChargingEvent_210",
+    "charger_int_id": 1267,
+    "charger_str_id": "Charger_210",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1275,
+    "event_str_id": "ChargingEvent_211",
+    "charger_int_id": 1273,
+    "charger_str_id": "Charger_211",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1281,
+    "event_str_id": "ChargingEvent_212",
+    "charger_int_id": 1279,
+    "charger_str_id": "Charger_212",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1287,
+    "event_str_id": "ChargingEvent_213",
+    "charger_int_id": 1285,
+    "charger_str_id": "Charger_213",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1293,
+    "event_str_id": "ChargingEvent_214",
+    "charger_int_id": 1291,
+    "charger_str_id": "Charger_214",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1299,
+    "event_str_id": "ChargingEvent_215",
+    "charger_int_id": 1297,
+    "charger_str_id": "Charger_215",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1305,
+    "event_str_id": "ChargingEvent_216",
+    "charger_int_id": 1303,
+    "charger_str_id": "Charger_216",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1311,
+    "event_str_id": "ChargingEvent_217",
+    "charger_int_id": 1309,
+    "charger_str_id": "Charger_217",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1317,
+    "event_str_id": "ChargingEvent_218",
+    "charger_int_id": 1315,
+    "charger_str_id": "Charger_218",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1323,
+    "event_str_id": "ChargingEvent_219",
+    "charger_int_id": 1321,
+    "charger_str_id": "Charger_219",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1329,
+    "event_str_id": "ChargingEvent_220",
+    "charger_int_id": 1327,
+    "charger_str_id": "Charger_220",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1335,
+    "event_str_id": "ChargingEvent_221",
+    "charger_int_id": 1333,
+    "charger_str_id": "Charger_221",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1341,
+    "event_str_id": "ChargingEvent_222",
+    "charger_int_id": 1339,
+    "charger_str_id": "Charger_222",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1347,
+    "event_str_id": "ChargingEvent_223",
+    "charger_int_id": 1345,
+    "charger_str_id": "Charger_223",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1353,
+    "event_str_id": "ChargingEvent_224",
+    "charger_int_id": 1351,
+    "charger_str_id": "Charger_224",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1359,
+    "event_str_id": "ChargingEvent_225",
+    "charger_int_id": 1357,
+    "charger_str_id": "Charger_225",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1365,
+    "event_str_id": "ChargingEvent_226",
+    "charger_int_id": 1363,
+    "charger_str_id": "Charger_226",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1371,
+    "event_str_id": "ChargingEvent_227",
+    "charger_int_id": 1369,
+    "charger_str_id": "Charger_227",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1377,
+    "event_str_id": "ChargingEvent_228",
+    "charger_int_id": 1375,
+    "charger_str_id": "Charger_228",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1383,
+    "event_str_id": "ChargingEvent_229",
+    "charger_int_id": 1381,
+    "charger_str_id": "Charger_229",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1389,
+    "event_str_id": "ChargingEvent_230",
+    "charger_int_id": 1387,
+    "charger_str_id": "Charger_230",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1395,
+    "event_str_id": "ChargingEvent_231",
+    "charger_int_id": 1393,
+    "charger_str_id": "Charger_231",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1401,
+    "event_str_id": "ChargingEvent_232",
+    "charger_int_id": 1399,
+    "charger_str_id": "Charger_232",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1407,
+    "event_str_id": "ChargingEvent_233",
+    "charger_int_id": 1405,
+    "charger_str_id": "Charger_233",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1413,
+    "event_str_id": "ChargingEvent_234",
+    "charger_int_id": 1411,
+    "charger_str_id": "Charger_234",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1419,
+    "event_str_id": "ChargingEvent_235",
+    "charger_int_id": 1417,
+    "charger_str_id": "Charger_235",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1425,
+    "event_str_id": "ChargingEvent_236",
+    "charger_int_id": 1423,
+    "charger_str_id": "Charger_236",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1431,
+    "event_str_id": "ChargingEvent_237",
+    "charger_int_id": 1429,
+    "charger_str_id": "Charger_237",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1437,
+    "event_str_id": "ChargingEvent_238",
+    "charger_int_id": 1435,
+    "charger_str_id": "Charger_238",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1443,
+    "event_str_id": "ChargingEvent_239",
+    "charger_int_id": 1441,
+    "charger_str_id": "Charger_239",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1449,
+    "event_str_id": "ChargingEvent_240",
+    "charger_int_id": 1447,
+    "charger_str_id": "Charger_240",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1455,
+    "event_str_id": "ChargingEvent_241",
+    "charger_int_id": 1453,
+    "charger_str_id": "Charger_241",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1461,
+    "event_str_id": "ChargingEvent_242",
+    "charger_int_id": 1459,
+    "charger_str_id": "Charger_242",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1467,
+    "event_str_id": "ChargingEvent_243",
+    "charger_int_id": 1465,
+    "charger_str_id": "Charger_243",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1473,
+    "event_str_id": "ChargingEvent_244",
+    "charger_int_id": 1471,
+    "charger_str_id": "Charger_244",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1479,
+    "event_str_id": "ChargingEvent_245",
+    "charger_int_id": 1477,
+    "charger_str_id": "Charger_245",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1485,
+    "event_str_id": "ChargingEvent_246",
+    "charger_int_id": 1483,
+    "charger_str_id": "Charger_246",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1491,
+    "event_str_id": "ChargingEvent_247",
+    "charger_int_id": 1489,
+    "charger_str_id": "Charger_247",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1497,
+    "event_str_id": "ChargingEvent_248",
+    "charger_int_id": 1495,
+    "charger_str_id": "Charger_248",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1503,
+    "event_str_id": "ChargingEvent_249",
+    "charger_int_id": 1501,
+    "charger_str_id": "Charger_249",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1509,
+    "event_str_id": "ChargingEvent_250",
+    "charger_int_id": 1507,
+    "charger_str_id": "Charger_250",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1515,
+    "event_str_id": "ChargingEvent_251",
+    "charger_int_id": 1513,
+    "charger_str_id": "Charger_251",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1521,
+    "event_str_id": "ChargingEvent_252",
+    "charger_int_id": 1519,
+    "charger_str_id": "Charger_252",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1527,
+    "event_str_id": "ChargingEvent_253",
+    "charger_int_id": 1525,
+    "charger_str_id": "Charger_253",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1533,
+    "event_str_id": "ChargingEvent_254",
+    "charger_int_id": 1531,
+    "charger_str_id": "Charger_254",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1539,
+    "event_str_id": "ChargingEvent_255",
+    "charger_int_id": 1537,
+    "charger_str_id": "Charger_255",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1545,
+    "event_str_id": "ChargingEvent_256",
+    "charger_int_id": 1543,
+    "charger_str_id": "Charger_256",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1551,
+    "event_str_id": "ChargingEvent_257",
+    "charger_int_id": 1549,
+    "charger_str_id": "Charger_257",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1557,
+    "event_str_id": "ChargingEvent_258",
+    "charger_int_id": 1555,
+    "charger_str_id": "Charger_258",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1563,
+    "event_str_id": "ChargingEvent_259",
+    "charger_int_id": 1561,
+    "charger_str_id": "Charger_259",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1569,
+    "event_str_id": "ChargingEvent_260",
+    "charger_int_id": 1567,
+    "charger_str_id": "Charger_260",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1575,
+    "event_str_id": "ChargingEvent_261",
+    "charger_int_id": 1573,
+    "charger_str_id": "Charger_261",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1581,
+    "event_str_id": "ChargingEvent_262",
+    "charger_int_id": 1579,
+    "charger_str_id": "Charger_262",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1587,
+    "event_str_id": "ChargingEvent_263",
+    "charger_int_id": 1585,
+    "charger_str_id": "Charger_263",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1593,
+    "event_str_id": "ChargingEvent_264",
+    "charger_int_id": 1591,
+    "charger_str_id": "Charger_264",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1599,
+    "event_str_id": "ChargingEvent_265",
+    "charger_int_id": 1597,
+    "charger_str_id": "Charger_265",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1605,
+    "event_str_id": "ChargingEvent_266",
+    "charger_int_id": 1603,
+    "charger_str_id": "Charger_266",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1611,
+    "event_str_id": "ChargingEvent_267",
+    "charger_int_id": 1609,
+    "charger_str_id": "Charger_267",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1617,
+    "event_str_id": "ChargingEvent_268",
+    "charger_int_id": 1615,
+    "charger_str_id": "Charger_268",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1623,
+    "event_str_id": "ChargingEvent_269",
+    "charger_int_id": 1621,
+    "charger_str_id": "Charger_269",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1629,
+    "event_str_id": "ChargingEvent_270",
+    "charger_int_id": 1627,
+    "charger_str_id": "Charger_270",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1635,
+    "event_str_id": "ChargingEvent_271",
+    "charger_int_id": 1633,
+    "charger_str_id": "Charger_271",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1641,
+    "event_str_id": "ChargingEvent_272",
+    "charger_int_id": 1639,
+    "charger_str_id": "Charger_272",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1647,
+    "event_str_id": "ChargingEvent_273",
+    "charger_int_id": 1645,
+    "charger_str_id": "Charger_273",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1653,
+    "event_str_id": "ChargingEvent_274",
+    "charger_int_id": 1651,
+    "charger_str_id": "Charger_274",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1659,
+    "event_str_id": "ChargingEvent_275",
+    "charger_int_id": 1657,
+    "charger_str_id": "Charger_275",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1665,
+    "event_str_id": "ChargingEvent_276",
+    "charger_int_id": 1663,
+    "charger_str_id": "Charger_276",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1671,
+    "event_str_id": "ChargingEvent_277",
+    "charger_int_id": 1669,
+    "charger_str_id": "Charger_277",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1677,
+    "event_str_id": "ChargingEvent_278",
+    "charger_int_id": 1675,
+    "charger_str_id": "Charger_278",
+    "station_int_id": 5,
+    "station_str_id": "Station_1"
+  },
+  {
+    "event_int_id": 1683,
+    "event_str_id": "ChargingEvent_279",
+    "charger_int_id": 1681,
+    "charger_str_id": "Charger_279",
+    "station_int_id": 9,
+    "station_str_id": "Station_3"
+  },
+  {
+    "event_int_id": 1689,
+    "event_str_id": "ChargingEvent_280",
+    "charger_int_id": 1687,
+    "charger_str_id": "Charger_280",
+    "station_int_id": 9,
+    "station_str_id": "Station_3"
+  },
+  {
+    "event_int_id": 1695,
+    "event_str_id": "ChargingEvent_281",
+    "charger_int_id": 1693,
+    "charger_str_id": "Charger_281",
+    "station_int_id": 9,
+    "station_str_id": "Station_3"
+  },
+  {
+    "event_int_id": 1701,
+    "event_str_id": "ChargingEvent_282",
+    "charger_int_id": 1699,
+    "charger_str_id": "Charger_282",
+    "station_int_id": 9,
+    "station_str_id": "Station_3"
+  },
+  {
+    "event_int_id": 1707,
+    "event_str_id": "ChargingEvent_283",
+    "charger_int_id": 1705,
+    "charger_str_id": "Charger_283",
+    "station_int_id": 9,
+    "station_str_id": "Station_3"
+  },
+  {
+    "event_int_id": 1713,
+    "event_str_id": "ChargingEvent_284",
+    "charger_int_id": 1711,
+    "charger_str_id": "Charger_284",
+    "station_int_id": 9,
+    "station_str_id": "Station_3"
+  },
+  {
+    "event_int_id": 1719,
+    "event_str_id": "ChargingEvent_285",
+    "charger_int_id": 1717,
+    "charger_str_id": "Charger_285",
+    "station_int_id": 9,
+    "station_str_id": "Station_3"
+  },
+  {
+    "event_int_id": 1725,
+    "event_str_id": "ChargingEvent_286",
+    "charger_int_id": 1723,
+    "charger_str_id": "Charger_286",
+    "station_int_id": 9,
+    "station_str_id": "Station_3"
+  },
+  {
+    "event_int_id": 1731,
+    "event_str_id": "ChargingEvent_287",
+    "charger_int_id": 1729,
+    "charger_str_id": "Charger_287",
+    "station_int_id": 9,
+    "station_str_id": "Station_3"
+  },
+  {
+    "event_int_id": 1737,
+    "event_str_id": "ChargingEvent_288",
+    "charger_int_id": 1735,
+    "charger_str_id": "Charger_288",
+    "station_int_id": 9,
+    "station_str_id": "Station_3"
+  },
+  {
+    "event_int_id": 1743,
+    "event_str_id": "ChargingEvent_289",
+    "charger_int_id": 1741,
+    "charger_str_id": "Charger_289",
+    "station_int_id": 9,
+    "station_str_id": "Station_3"
+  },
+  {
+    "event_int_id": 1749,
+    "event_str_id": "ChargingEvent_290",
+    "charger_int_id": 1747,
+    "charger_str_id": "Charger_290",
+    "station_int_id": 9,
+    "station_str_id": "Station_3"
+  },
+  {
+    "event_int_id": 1755,
+    "event_str_id": "ChargingEvent_291",
+    "charger_int_id": 1753,
+    "charger_str_id": "Charger_291",
+    "station_int_id": 9,
+    "station_str_id": "Station_3"
+  },
+  {
+    "event_int_id": 1761,
+    "event_str_id": "ChargingEvent_292",
+    "charger_int_id": 1759,
+    "charger_str_id": "Charger_292",
+    "station_int_id": 9,
+    "station_str_id": "Station_3"
+  },
+  {
+    "event_int_id": 1767,
+    "event_str_id": "ChargingEvent_293",
+    "charger_int_id": 1765,
+    "charger_str_id": "Charger_293",
+    "station_int_id": 9,
+    "station_str_id": "Station_3"
+  },
+  {
+    "event_int_id": 1773,
+    "event_str_id": "ChargingEvent_294",
+    "charger_int_id": 1771,
+    "charger_str_id": "Charger_294",
+    "station_int_id": 9,
+    "station_str_id": "Station_3"
+  },
+  {
+    "event_int_id": 1779,
+    "event_str_id": "ChargingEvent_295",
+    "charger_int_id": 1777,
+    "charger_str_id": "Charger_295",
+    "station_int_id": 9,
+    "station_str_id": "Station_3"
+  },
+  {
+    "event_int_id": 1785,
+    "event_str_id": "ChargingEvent_296",
+    "charger_int_id": 1783,
+    "charger_str_id": "Charger_296",
+    "station_int_id": 9,
+    "station_str_id": "Station_3"
+  },
+  {
+    "event_int_id": 1791,
+    "event_str_id": "ChargingEvent_297",
+    "charger_int_id": 1789,
+    "charger_str_id": "Charger_297",
+    "station_int_id": 7,
+    "station_str_id": "Station_2"
+  },
+  {
+    "event_int_id": 1797,
+    "event_str_id": "ChargingEvent_298",
+    "charger_int_id": 1795,
+    "charger_str_id": "Charger_298",
+    "station_int_id": 7,
+    "station_str_id": "Station_2"
+  },
+  {
+    "event_int_id": 1803,
+    "event_str_id": "ChargingEvent_299",
+    "charger_int_id": 1801,
+    "charger_str_id": "Charger_299",
+    "station_int_id": 7,
+    "station_str_id": "Station_2"
+  },
+  {
+    "event_int_id": 1809,
+    "event_str_id": "ChargingEvent_300",
+    "charger_int_id": 1807,
+    "charger_str_id": "Charger_300",
+    "station_int_id": 7,
+    "station_str_id": "Station_2"
+  },
+  {
+    "event_int_id": 1815,
+    "event_str_id": "ChargingEvent_301",
+    "charger_int_id": 1813,
+    "charger_str_id": "Charger_301",
+    "station_int_id": 7,
+    "station_str_id": "Station_2"
+  },
+  {
+    "event_int_id": 1821,
+    "event_str_id": "ChargingEvent_302",
+    "charger_int_id": 1819,
+    "charger_str_id": "Charger_302",
+    "station_int_id": 7,
+    "station_str_id": "Station_2"
+  },
+  {
+    "event_int_id": 1827,
+    "event_str_id": "ChargingEvent_303",
+    "charger_int_id": 1825,
+    "charger_str_id": "Charger_303",
+    "station_int_id": 7,
+    "station_str_id": "Station_2"
+  },
+  {
+    "event_int_id": 1833,
+    "event_str_id": "ChargingEvent_304",
+    "charger_int_id": 1831,
+    "charger_str_id": "Charger_304",
+    "station_int_id": 7,
+    "station_str_id": "Station_2"
+  },
+  {
+    "event_int_id": 1839,
+    "event_str_id": "ChargingEvent_305",
+    "charger_int_id": 1837,
+    "charger_str_id": "Charger_305",
+    "station_int_id": 7,
+    "station_str_id": "Station_2"
+  },
+  {
+    "event_int_id": 1845,
+    "event_str_id": "ChargingEvent_306",
+    "charger_int_id": 1843,
+    "charger_str_id": "Charger_306",
+    "station_int_id": 7,
+    "station_str_id": "Station_2"
+  },
+  {
+    "event_int_id": 1851,
+    "event_str_id": "ChargingEvent_307",
+    "charger_int_id": 1849,
+    "charger_str_id": "Charger_307",
+    "station_int_id": 7,
+    "station_str_id": "Station_2"
+  },
+  {
+    "event_int_id": 1857,
+    "event_str_id": "ChargingEvent_308",
+    "charger_int_id": 1855,
+    "charger_str_id": "Charger_308",
+    "station_int_id": 7,
+    "station_str_id": "Station_2"
+  },
+  {
+    "event_int_id": 1863,
+    "event_str_id": "ChargingEvent_309",
+    "charger_int_id": 1861,
+    "charger_str_id": "Charger_309",
+    "station_int_id": 7,
+    "station_str_id": "Station_2"
+  },
+  {
+    "event_int_id": 1869,
+    "event_str_id": "ChargingEvent_310",
+    "charger_int_id": 1867,
+    "charger_str_id": "Charger_310",
+    "station_int_id": 7,
+    "station_str_id": "Station_2"
+  },
+  {
+    "event_int_id": 1875,
+    "event_str_id": "ChargingEvent_311",
+    "charger_int_id": 1873,
+    "charger_str_id": "Charger_311",
+    "station_int_id": 7,
+    "station_str_id": "Station_2"
+  },
+  {
+    "event_int_id": 1881,
+    "event_str_id": "ChargingEvent_312",
+    "charger_int_id": 1879,
+    "charger_str_id": "Charger_312",
+    "station_int_id": 7,
+    "station_str_id": "Station_2"
+  },
+  {
+    "event_int_id": 1887,
+    "event_str_id": "ChargingEvent_313",
+    "charger_int_id": 1885,
+    "charger_str_id": "Charger_313",
+    "station_int_id": 7,
+    "station_str_id": "Station_2"
+  },
+  {
+    "event_int_id": 1893,
+    "event_str_id": "ChargingEvent_314",
+    "charger_int_id": 1891,
+    "charger_str_id": "Charger_314",
+    "station_int_id": 7,
+    "station_str_id": "Station_2"
+  },
+  {
+    "event_int_id": 1899,
+    "event_str_id": "ChargingEvent_315",
+    "charger_int_id": 1897,
+    "charger_str_id": "Charger_315",
+    "station_int_id": 7,
+    "station_str_id": "Station_2"
+  }
+]

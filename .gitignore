@@ -1,0 +1,12 @@
+
+# large data / generated files
+仿真数据/
+mydownload/
+spider_data/
+
+# model/checkpoint files
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors

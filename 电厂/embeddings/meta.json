@@ -1,0 +1,22 @@
+{
+  "num_records": 315,
+  "latent_dim": 64,
+  "modalities": [
+    "event",
+    "charger",
+    "station"
+  ],
+  "input_dims": {
+    "event": 5,
+    "charger": 6,
+    "station": 3
+  },
+  "source_kg": "/home/tsq/KG/code/电厂/grid_kg.json",
+  "checkpoint": "/home/tsq/KG/code/电厂/best_model.pt",
+  "files": {
+    "event": "event_embeddings.npy",
+    "charger": "charger_embeddings.npy",
+    "station": "station_embeddings.npy"
+  },
+  "note": "第 i 行向量对应 embedding_index.json 第 i 条记录的节点 ID"
+}

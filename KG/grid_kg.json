@@ -1,0 +1,4852 @@
+{
+    "RelationType": [
+        "LOCATED_IN",
+        "HAS_STATE",
+        "BELONGS_TO",
+        "CHARGE_AT",
+        "OCCURS_AT",
+        "UNDER_WEATHER",
+        "HAS_DAYTYPE",
+        "HAS_PARKING",
+        "AFFECTED_BY",
+        "OCCUPIES"
+    ],
+    "Entities": {
+        "0": {
+            "id": "Region_1",
+            "type": "REGION",
+            "attributes": {
+                "src_relation_ids": [],
+                "tar_relation_ids": [
+                    4
+                ],
+                "city": "Shanghai",
+                "country": "CN"
+            }
+        },
+        "1": {
+            "id": "Region_2",
+            "type": "REGION",
+            "attributes": {
+                "src_relation_ids": [],
+                "tar_relation_ids": [],
+                "city": "Beijing",
+                "country": "CN"
+            }
+        },
+        "2": {
+            "id": "Region_3",
+            "type": "REGION",
+            "attributes": {
+                "src_relation_ids": [],
+                "tar_relation_ids": [],
+                "city": "Guangzhou",
+                "country": "CN"
+            }
+        },
+        "3": {
+            "id": "GridNode_1",
+            "type": "GRID_NODE",
+            "attributes": {
+                "src_relation_ids": [
+                    4
+                ],
+                "tar_relation_ids": [
+                    6,
+                    8,
+                    10,
+                    12
+                ],
+                "voltage_level": "Transmission",
+                "max_capacity_MW": 10000,
+                "carbon_factor": 0.5
+            }
+        },
+        "5": {
+            "id": "Station_1",
+            "type": "STATION",
+            "attributes": {
+                "src_relation_ids": [
+                    6
+                ],
+                "tar_relation_ids": [],
+                "location": "HIGHWAY",
+                "location_code": 0,
+                "num_port": 50,
+                "available_ports": 50,
+                "max_power_kW": 1200
+            }
+        },
+        "7": {
+            "id": "Station_2",
+            "type": "STATION",
+            "attributes": {
+                "src_relation_ids": [
+                    8
+                ],
+                "tar_relation_ids": [],
+                "location": "RESIDENTIAL",
+                "location_code": 1,
+                "num_port": 50,
+                "available_ports": 50,
+                "max_power_kW": 1200
+            }
+        },
+        "9": {
+            "id": "Station_3",
+            "type": "STATION",
+            "attributes": {
+                "src_relation_ids": [
+                    10
+                ],
+                "tar_relation_ids": [],
+                "location": "OFFICE",
+                "location_code": 3,
+                "num_port": 50,
+                "available_ports": 50,
+                "max_power_kW": 1200
+            }
+        },
+        "11": {
+            "id": "Station_4",
+            "type": "STATION",
+            "attributes": {
+                "src_relation_ids": [
+                    12
+                ],
+                "tar_relation_ids": [
+                    14,
+                    20,
+                    26,
+                    32,
+                    38,
+                    44,
+                    50,
+                    56,
+                    62,
+                    68,
+                    74,
+                    80,
+                    86,
+                    92,
+                    98,
+                    104,
+                    110,
+                    116,
+                    122,
+                    128,
+                    134,
+                    140,
+                    146,
+                    152,
+                    158,
+                    164,
+                    170,
+                    176,
+                    182,
+                    188,
+                    194,
+                    200,
+                    206,
+                    212,
+                    218,
+                    224,
+                    230,
+                    236,
+                    242,
+                    248,
+                    254,
+                    260,
+                    266,
+                    272,
+                    278,
+                    284,
+                    290,
+                    296,
+                    302,
+                    308,
+                    314,
+                    320,
+                    326,
+                    332,
+                    338,
+                    344,
+                    350,
+                    356,
+                    362,
+                    368,
+                    374,
+                    380,
+                    386,
+                    392,
+                    398,
+                    404,
+                    410,
+                    416,
+                    422
+                ],
+                "location": "COMMERCIAL",
+                "location_code": 2,
+                "num_port": 50,
+                "available_ports": 50,
+                "max_power_kW": 1200
+            }
+        },
+        "13": {
+            "id": "Charger_1",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    14
+                ],
+                "tar_relation_ids": [
+                    16,
+                    18
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 120,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 196.131793404067,
+                "voltage_V": 444.454214773768
+            }
+        },
+        "15": {
+            "id": "ChargingEvent_1",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    16
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "83.9614166271184",
+                "target_soc": "83.9614166271184",
+                "planned_stay_h": 1.62985582538942,
+                "actual_stay_h": "0.137690186013153",
+                "overstay_s": "126.68466964735",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "17": {
+            "id": "ParkingEvent_1",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    18
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.137690186013153
+            }
+        },
+        "19": {
+            "id": "Charger_2",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    20
+                ],
+                "tar_relation_ids": [
+                    22,
+                    24
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 120,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 203.379657132234,
+                "voltage_V": 441.224693424142
+            }
+        },
+        "21": {
+            "id": "ChargingEvent_2",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    22
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "100",
+                "target_soc": "100",
+                "planned_stay_h": 4.2,
+                "actual_stay_h": "0.365470045290111",
+                "overstay_s": "609.6921630444",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "23": {
+            "id": "ParkingEvent_2",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    24
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.365470045290111
+            }
+        },
+        "25": {
+            "id": "Charger_3",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    26
+                ],
+                "tar_relation_ids": [
+                    28,
+                    30
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 120,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 199.437891773449,
+                "voltage_V": 442.824054921462
+            }
+        },
+        "27": {
+            "id": "ChargingEvent_3",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    28
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "85.8610117052719",
+                "target_soc": "85.8610117052719",
+                "planned_stay_h": 2.67328294245313,
+                "actual_stay_h": "0.154927354711374",
+                "overstay_s": "269.738476960945",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "29": {
+            "id": "ParkingEvent_3",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    30
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.154927354711374
+            }
+        },
+        "31": {
+            "id": "Charger_4",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    32
+                ],
+                "tar_relation_ids": [
+                    34,
+                    36
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 11.1268297919706,
+                "voltage_V": 433.470090434368
+            }
+        },
+        "33": {
+            "id": "ChargingEvent_4",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    34
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "80.0036398673093",
+                "target_soc": "80.0036398673093",
+                "planned_stay_h": 2.55935535892552,
+                "actual_stay_h": "1.58091606158383",
+                "overstay_s": "306.297821701773",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "35": {
+            "id": "ParkingEvent_4",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    36
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 1.58091606158383
+            }
+        },
+        "37": {
+            "id": "Charger_5",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    38
+                ],
+                "tar_relation_ids": [
+                    40,
+                    42
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 11.0850416520641,
+                "voltage_V": 432.298315233254
+            }
+        },
+        "39": {
+            "id": "ChargingEvent_5",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    40
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "82.4934233529323",
+                "target_soc": "94.1542078572776",
+                "planned_stay_h": 1.76927023081537,
+                "actual_stay_h": "1.76888888888889",
+                "overstay_s": "0",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "41": {
+            "id": "ParkingEvent_5",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    42
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 1.76888888888889
+            }
+        },
+        "43": {
+            "id": "Charger_6",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    44
+                ],
+                "tar_relation_ids": [
+                    46,
+                    48
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 10.8589117572661,
+                "voltage_V": 428.118865362501
+            }
+        },
+        "45": {
+            "id": "ChargingEvent_6",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    46
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "58.3418047919827",
+                "target_soc": "91.7576546184037",
+                "planned_stay_h": 1.60145945680514,
+                "actual_stay_h": "1.60111111111111",
+                "overstay_s": "0",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "47": {
+            "id": "ParkingEvent_6",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    48
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 1.60111111111111
+            }
+        },
+        "49": {
+            "id": "Charger_7",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    50
+                ],
+                "tar_relation_ids": [
+                    52,
+                    54
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 11.8298636148091,
+                "voltage_V": 434.252783278681
+            }
+        },
+        "51": {
+            "id": "ChargingEvent_7",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    52
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "80.7275290503394",
+                "target_soc": "80.7275290503394",
+                "planned_stay_h": 2.2613745767159,
+                "actual_stay_h": "1.38748366063409",
+                "overstay_s": "183.941178282736",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "53": {
+            "id": "ParkingEvent_7",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    54
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 1.38748366063409
+            }
+        },
+        "55": {
+            "id": "Charger_8",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    56
+                ],
+                "tar_relation_ids": [
+                    58,
+                    60
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 11.1095020478375,
+                "voltage_V": 435.126902312753
+            }
+        },
+        "57": {
+            "id": "ChargingEvent_8",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    58
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "100",
+                "target_soc": "100",
+                "planned_stay_h": 1.74252486922033,
+                "actual_stay_h": "1.74252486922033",
+                "overstay_s": "1101.55426431729",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "59": {
+            "id": "ParkingEvent_8",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    60
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 1.74252486922033
+            }
+        },
+        "61": {
+            "id": "Charger_9",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    62
+                ],
+                "tar_relation_ids": [
+                    64,
+                    66
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 11.2977517839427,
+                "voltage_V": 430.546393218587
+            }
+        },
+        "63": {
+            "id": "ChargingEvent_9",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    64
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "72.0745996812598",
+                "target_soc": "100",
+                "planned_stay_h": 2.16795393163103,
+                "actual_stay_h": "2.1675",
+                "overstay_s": "0",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "65": {
+            "id": "ParkingEvent_9",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    66
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 2.1675
+            }
+        },
+        "67": {
+            "id": "Charger_10",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    68
+                ],
+                "tar_relation_ids": [
+                    70,
+                    72
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 11.8188912931332,
+                "voltage_V": 427.764182230853
+            }
+        },
+        "69": {
+            "id": "ChargingEvent_10",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    70
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "62.0568146933443",
+                "target_soc": "97.9156031666809",
+                "planned_stay_h": 2.0,
+                "actual_stay_h": "1.99972222222222",
+                "overstay_s": "0",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "71": {
+            "id": "ParkingEvent_10",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    72
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 1.99972222222222
+            }
+        },
+        "73": {
+            "id": "Charger_11",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    74
+                ],
+                "tar_relation_ids": [
+                    76,
+                    78
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 250,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 404.863658569058,
+                "voltage_V": 447.994119655244
+            }
+        },
+        "75": {
+            "id": "ChargingEvent_11",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    76
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "92.3016655648915",
+                "target_soc": "92.3016655648915",
+                "planned_stay_h": 1.86102665657029,
+                "actual_stay_h": "0.157102338135804",
+                "overstay_s": "285.568417288893",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "77": {
+            "id": "ParkingEvent_11",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    78
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.157102338135804
+            }
+        },
+        "79": {
+            "id": "Charger_12",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    80
+                ],
+                "tar_relation_ids": [
+                    82,
+                    84
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 250,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 418.611852819672,
+                "voltage_V": 450.401973034064
+            }
+        },
+        "81": {
+            "id": "ChargingEvent_12",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    82
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "86.0333158905071",
+                "target_soc": "86.0333158905071",
+                "planned_stay_h": 2.64168306871167,
+                "actual_stay_h": "0.177971435208924",
+                "overstay_s": "266.697166752125",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "83": {
+            "id": "ParkingEvent_12",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    84
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.177971435208924
+            }
+        },
+        "85": {
+            "id": "Charger_13",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    86
+                ],
+                "tar_relation_ids": [
+                    88,
+                    90
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 250,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 402.389848445452,
+                "voltage_V": 449.298824426508
+            }
+        },
+        "87": {
+            "id": "ChargingEvent_13",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    88
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "72.5325605618706",
+                "target_soc": "72.5325605618706",
+                "planned_stay_h": 1.25981395733529,
+                "actual_stay_h": "0.100930686152815",
+                "overstay_s": "176.350470150135",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "89": {
+            "id": "ParkingEvent_13",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    90
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.100930686152815
+            }
+        },
+        "91": {
+            "id": "Charger_14",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    92
+                ],
+                "tar_relation_ids": [
+                    94,
+                    96
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 250,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 413.295368953648,
+                "voltage_V": 449.331567001663
+            }
+        },
+        "93": {
+            "id": "ChargingEvent_14",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    94
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "88.4689880560188",
+                "target_soc": "88.4689880560188",
+                "planned_stay_h": 1.44599249596909,
+                "actual_stay_h": "0.140955832198897",
+                "overstay_s": "83.4409959160276",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "95": {
+            "id": "ParkingEvent_14",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    96
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.140955832198897
+            }
+        },
+        "97": {
+            "id": "Charger_15",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    98
+                ],
+                "tar_relation_ids": [
+                    100,
+                    102
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 250,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 420.948260743912,
+                "voltage_V": 456.062783725839
+            }
+        },
+        "99": {
+            "id": "ChargingEvent_15",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    100
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "97",
+                "target_soc": "97",
+                "planned_stay_h": 1.58300585733007,
+                "actual_stay_h": "0.563373241350352",
+                "overstay_s": "1778.14366886127",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "101": {
+            "id": "ParkingEvent_15",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    102
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.563373241350352
+            }
+        },
+        "103": {
+            "id": "Charger_16",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    104
+                ],
+                "tar_relation_ids": [
+                    106,
+                    108
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 60,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 95.1502139215849,
+                "voltage_V": 435.865572288835
+            }
+        },
+        "105": {
+            "id": "ChargingEvent_16",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    106
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "96.7089292859559",
+                "target_soc": "96.7089292859559",
+                "planned_stay_h": 1.21590424245536,
+                "actual_stay_h": "0.211944444444444",
+                "overstay_s": "108",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "107": {
+            "id": "ParkingEvent_16",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    108
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.211944444444444
+            }
+        },
+        "109": {
+            "id": "Charger_17",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    110
+                ],
+                "tar_relation_ids": [
+                    112,
+                    114
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 60,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 98.7776530464338,
+                "voltage_V": 433.905697492515
+            }
+        },
+        "111": {
+            "id": "ChargingEvent_17",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    112
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "80.9812175606808",
+                "target_soc": "80.9812175606808",
+                "planned_stay_h": 2.05363342803583,
+                "actual_stay_h": "0.353537406839013",
+                "overstay_s": "392.734664620445",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "113": {
+            "id": "ParkingEvent_17",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    114
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.353537406839013
+            }
+        },
+        "115": {
+            "id": "Charger_18",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    116
+                ],
+                "tar_relation_ids": [
+                    118,
+                    120
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 60,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 99.4349089134678,
+                "voltage_V": 437.009805612332
+            }
+        },
+        "117": {
+            "id": "ChargingEvent_18",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    118
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "90.1990415624629",
+                "target_soc": "90.1990415624629",
+                "planned_stay_h": 1.56015048635261,
+                "actual_stay_h": "0.37383577100485",
+                "overstay_s": "197.808775617461",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "119": {
+            "id": "ParkingEvent_18",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    120
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.37383577100485
+            }
+        },
+        "121": {
+            "id": "Charger_19",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    122
+                ],
+                "tar_relation_ids": [
+                    124,
+                    126
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 60,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 98.4929070322824,
+                "voltage_V": 435.943388494735
+            }
+        },
+        "123": {
+            "id": "ChargingEvent_19",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    124
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "96.3215688880213",
+                "target_soc": "96.3215688880213",
+                "planned_stay_h": 2.20546193422527,
+                "actual_stay_h": "0.695261705975477",
+                "overstay_s": "946.942141511715",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "125": {
+            "id": "ParkingEvent_19",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    126
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.695261705975477
+            }
+        },
+        "127": {
+            "id": "Charger_20",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    128
+                ],
+                "tar_relation_ids": [
+                    130,
+                    132
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 60,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 98.7299654778141,
+                "voltage_V": 437.60185056455
+            }
+        },
+        "129": {
+            "id": "ChargingEvent_20",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    130
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "76.6330361078208",
+                "target_soc": "76.6330361078208",
+                "planned_stay_h": 1.58666684597206,
+                "actual_stay_h": "0.285136872229205",
+                "overstay_s": "240.492740025137",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "131": {
+            "id": "ParkingEvent_20",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    132
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.285136872229205
+            }
+        },
+        "133": {
+            "id": "Charger_21",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    134
+                ],
+                "tar_relation_ids": [
+                    136,
+                    138
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 11.633590289924,
+                "voltage_V": 432.900319073666
+            }
+        },
+        "135": {
+            "id": "ChargingEvent_21",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    136
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "89.9021522362185",
+                "target_soc": "89.9021522362185",
+                "planned_stay_h": 2.63118981240808,
+                "actual_stay_h": "2.3742480197808",
+                "overstay_s": "271.292871210879",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "137": {
+            "id": "ParkingEvent_21",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    138
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 2.3742480197808
+            }
+        },
+        "139": {
+            "id": "Charger_22",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    140
+                ],
+                "tar_relation_ids": [
+                    142,
+                    144
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 11.0097544945885,
+                "voltage_V": 434.550674857419
+            }
+        },
+        "141": {
+            "id": "ChargingEvent_22",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    142
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "90.2912574377985",
+                "target_soc": "100",
+                "planned_stay_h": 1.66835362180316,
+                "actual_stay_h": "1.66805555555556",
+                "overstay_s": "0",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "143": {
+            "id": "ParkingEvent_22",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    144
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 1.66805555555556
+            }
+        },
+        "145": {
+            "id": "Charger_23",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    146
+                ],
+                "tar_relation_ids": [
+                    148,
+                    150
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 11.6060970893405,
+                "voltage_V": 432.26497431868
+            }
+        },
+        "147": {
+            "id": "ChargingEvent_23",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    148
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "98.3608600628535",
+                "target_soc": "100",
+                "planned_stay_h": 2.29814351282494,
+                "actual_stay_h": "2.29777777777778",
+                "overstay_s": "0",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "149": {
+            "id": "ParkingEvent_23",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    150
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 2.29777777777778
+            }
+        },
+        "151": {
+            "id": "Charger_24",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    152
+                ],
+                "tar_relation_ids": [
+                    154,
+                    156
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 11.5513900934245,
+                "voltage_V": 433.895251019406
+            }
+        },
+        "153": {
+            "id": "ChargingEvent_24",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    154
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "74.035264375191",
+                "target_soc": "92.5669029202681",
+                "planned_stay_h": 1.34838791938717,
+                "actual_stay_h": "1.34805555555556",
+                "overstay_s": "0",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "155": {
+            "id": "ParkingEvent_24",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    156
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 1.34805555555556
+            }
+        },
+        "157": {
+            "id": "Charger_25",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    158
+                ],
+                "tar_relation_ids": [
+                    160,
+                    162
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 11.1480349550241,
+                "voltage_V": 433.795446120073
+            }
+        },
+        "159": {
+            "id": "ChargingEvent_25",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    160
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "84.0380342926671",
+                "target_soc": "100",
+                "planned_stay_h": 1.32175917835223,
+                "actual_stay_h": "1.32138888888889",
+                "overstay_s": "0",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "161": {
+            "id": "ParkingEvent_25",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    162
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 1.32138888888889
+            }
+        },
+        "163": {
+            "id": "Charger_26",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    164
+                ],
+                "tar_relation_ids": [
+                    166,
+                    168
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 11.5362586618142,
+                "voltage_V": 431.206335150866
+            }
+        },
+        "165": {
+            "id": "ChargingEvent_26",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    166
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "76.9314979380474",
+                "target_soc": "100",
+                "planned_stay_h": 1.64958671537195,
+                "actual_stay_h": "1.64916666666667",
+                "overstay_s": "0",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "167": {
+            "id": "ParkingEvent_26",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    168
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 1.64916666666667
+            }
+        },
+        "169": {
+            "id": "Charger_27",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    170
+                ],
+                "tar_relation_ids": [
+                    172,
+                    174
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 11.9236937479203,
+                "voltage_V": 431.363922871725
+            }
+        },
+        "171": {
+            "id": "ChargingEvent_27",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    172
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "78.5774082540741",
+                "target_soc": "89.5610326332032",
+                "planned_stay_h": 2.88784377451308,
+                "actual_stay_h": "2.8875",
+                "overstay_s": "0",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "173": {
+            "id": "ParkingEvent_27",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    174
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 2.8875
+            }
+        },
+        "175": {
+            "id": "Charger_28",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    176
+                ],
+                "tar_relation_ids": [
+                    178,
+                    180
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 11.5128765546135,
+                "voltage_V": 431.148358700733
+            }
+        },
+        "177": {
+            "id": "ChargingEvent_28",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    178
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "79.9942288030615",
+                "target_soc": "79.9942288030615",
+                "planned_stay_h": 1.95705051220783,
+                "actual_stay_h": "1.8449050199837",
+                "overstay_s": "119.65807194132",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "179": {
+            "id": "ParkingEvent_28",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    180
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 1.8449050199837
+            }
+        },
+        "181": {
+            "id": "Charger_29",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    182
+                ],
+                "tar_relation_ids": [
+                    184,
+                    186
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 11.2406310182139,
+                "voltage_V": 433.151560114404
+            }
+        },
+        "183": {
+            "id": "ChargingEvent_29",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    184
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "100",
+                "target_soc": "100",
+                "planned_stay_h": 2.11709895485398,
+                "actual_stay_h": "2.11709895485398",
+                "overstay_s": "905.346944746115",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "185": {
+            "id": "ParkingEvent_29",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    186
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 2.11709895485398
+            }
+        },
+        "187": {
+            "id": "Charger_30",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    188
+                ],
+                "tar_relation_ids": [
+                    190,
+                    192
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 60,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 98.364923138755,
+                "voltage_V": 437.811013604074
+            }
+        },
+        "189": {
+            "id": "ChargingEvent_30",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    190
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "100",
+                "target_soc": "100",
+                "planned_stay_h": 1.87902557919333,
+                "actual_stay_h": "0.4229365433189",
+                "overstay_s": "191.57155594804",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "191": {
+            "id": "ParkingEvent_30",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    192
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.4229365433189
+            }
+        },
+        "193": {
+            "id": "Charger_31",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    194
+                ],
+                "tar_relation_ids": [
+                    196,
+                    198
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 60,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 94.0664033275351,
+                "voltage_V": 433.005072613357
+            }
+        },
+        "195": {
+            "id": "ChargingEvent_31",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    196
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "79.5461486707397",
+                "target_soc": "79.5461486707397",
+                "planned_stay_h": 2.04797295379559,
+                "actual_stay_h": "0.288515967621046",
+                "overstay_s": "211.657483435764",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "197": {
+            "id": "ParkingEvent_31",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    198
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.288515967621046
+            }
+        },
+        "199": {
+            "id": "Charger_32",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    200
+                ],
+                "tar_relation_ids": [
+                    202,
+                    204
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 60,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.18,
+                "current_A": 98.2269703640842,
+                "voltage_V": 436.402172161305
+            }
+        },
+        "201": {
+            "id": "ChargingEvent_32",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    202
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "78.6525615099987",
+                "target_soc": "78.6525615099987",
+                "planned_stay_h": 1.56621825613894,
+                "actual_stay_h": "0.281487574844673",
+                "overstay_s": "55.3552694408215",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "203": {
+            "id": "ParkingEvent_32",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    204
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.281487574844673
+            }
+        },
+        "205": {
+            "id": "Charger_33",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    206
+                ],
+                "tar_relation_ids": [
+                    208,
+                    210
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 60,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 100.692691008982,
+                "voltage_V": 435.713820431788
+            }
+        },
+        "207": {
+            "id": "ChargingEvent_33",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    208
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "94.7573995715219",
+                "target_soc": "94.7573995715219",
+                "planned_stay_h": 1.68054009627387,
+                "actual_stay_h": "0.392447357165016",
+                "overstay_s": "189.810485794059",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "209": {
+            "id": "ParkingEvent_33",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    210
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.392447357165016
+            }
+        },
+        "211": {
+            "id": "Charger_34",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    212
+                ],
+                "tar_relation_ids": [
+                    214,
+                    216
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 60,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 99.3023926060199,
+                "voltage_V": 436.628346316948
+            }
+        },
+        "213": {
+            "id": "ChargingEvent_34",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    214
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "75.8318526247281",
+                "target_soc": "75.8318526247281",
+                "planned_stay_h": 1.3606769096672,
+                "actual_stay_h": "0.106018475118003",
+                "overstay_s": "26.6665104248126",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "215": {
+            "id": "ParkingEvent_34",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    216
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.106018475118003
+            }
+        },
+        "217": {
+            "id": "Charger_35",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    218
+                ],
+                "tar_relation_ids": [
+                    220,
+                    222
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 60,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 97.3341234613033,
+                "voltage_V": 435.047031797123
+            }
+        },
+        "219": {
+            "id": "ChargingEvent_35",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    220
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "89.5749742631212",
+                "target_soc": "89.5749742631212",
+                "planned_stay_h": 1.40528453473272,
+                "actual_stay_h": "0.358674240705543",
+                "overstay_s": "304.227266539954",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "221": {
+            "id": "ParkingEvent_35",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    222
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.358674240705543
+            }
+        },
+        "223": {
+            "id": "Charger_36",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    224
+                ],
+                "tar_relation_ids": [
+                    226,
+                    228
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 60,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.18,
+                "current_A": 95.796082868468,
+                "voltage_V": 438.363471502533
+            }
+        },
+        "225": {
+            "id": "ChargingEvent_36",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    226
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "80.6453858009429",
+                "target_soc": "80.6453858009429",
+                "planned_stay_h": 1.44548142114254,
+                "actual_stay_h": "0.272374237933389",
+                "overstay_s": "202.547256560199",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "227": {
+            "id": "ParkingEvent_36",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    228
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.272374237933389
+            }
+        },
+        "229": {
+            "id": "Charger_37",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    230
+                ],
+                "tar_relation_ids": [
+                    232,
+                    234
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 120,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 192.271924354647,
+                "voltage_V": 434.837639127106
+            }
+        },
+        "231": {
+            "id": "ChargingEvent_37",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    232
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "100",
+                "target_soc": "100",
+                "planned_stay_h": 1.82765206670392,
+                "actual_stay_h": "0.612280323265511",
+                "overstay_s": "1110.20916375584",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "233": {
+            "id": "ParkingEvent_37",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    234
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.612280323265511
+            }
+        },
+        "235": {
+            "id": "Charger_38",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    236
+                ],
+                "tar_relation_ids": [
+                    238,
+                    240
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 120,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 195.484256908891,
+                "voltage_V": 442.138191628879
+            }
+        },
+        "237": {
+            "id": "ChargingEvent_38",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    238
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "97",
+                "target_soc": "97",
+                "planned_stay_h": 1.96665979754606,
+                "actual_stay_h": "0.296082432905845",
+                "overstay_s": "456.896758461041",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "239": {
+            "id": "ParkingEvent_38",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    240
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.296082432905845
+            }
+        },
+        "241": {
+            "id": "Charger_39",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    242
+                ],
+                "tar_relation_ids": [
+                    244,
+                    246
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 120,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 194.043761420397,
+                "voltage_V": 442.494762621673
+            }
+        },
+        "243": {
+            "id": "ChargingEvent_39",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    244
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "100",
+                "target_soc": "100",
+                "planned_stay_h": 1.12267411204907,
+                "actual_stay_h": "0.422123211152167",
+                "overstay_s": "1142.6435601478",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "245": {
+            "id": "ParkingEvent_39",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    246
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.422123211152167
+            }
+        },
+        "247": {
+            "id": "Charger_40",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    248
+                ],
+                "tar_relation_ids": [
+                    250,
+                    252
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 120,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 192.168478254805,
+                "voltage_V": 443.792722925789
+            }
+        },
+        "249": {
+            "id": "ChargingEvent_40",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    250
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "100",
+                "target_soc": "100",
+                "planned_stay_h": 1.34960800410676,
+                "actual_stay_h": "0.492873135029723",
+                "overstay_s": "987.343286107004",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "251": {
+            "id": "ParkingEvent_40",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    252
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.492873135029723
+            }
+        },
+        "253": {
+            "id": "Charger_41",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    254
+                ],
+                "tar_relation_ids": [
+                    256,
+                    258
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 120,
+                "voltage_class_V": 750.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 195.000580045685,
+                "voltage_V": 445.529243166258
+            }
+        },
+        "255": {
+            "id": "ChargingEvent_41",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    256
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "100",
+                "target_soc": "100",
+                "planned_stay_h": 1.31206071402177,
+                "actual_stay_h": "0.283994703232153",
+                "overstay_s": "444.380931635752",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "257": {
+            "id": "ParkingEvent_41",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    258
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.283994703232153
+            }
+        },
+        "259": {
+            "id": "Charger_42",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    260
+                ],
+                "tar_relation_ids": [
+                    262,
+                    264
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 120,
+                "voltage_class_V": 750.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 195.667566374256,
+                "voltage_V": 437.629341435527
+            }
+        },
+        "261": {
+            "id": "ChargingEvent_42",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    262
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "100",
+                "target_soc": "100",
+                "planned_stay_h": 1.83792601262559,
+                "actual_stay_h": "0.139166666666667",
+                "overstay_s": "108",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "263": {
+            "id": "ParkingEvent_42",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    264
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.139166666666667
+            }
+        },
+        "265": {
+            "id": "Charger_43",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    266
+                ],
+                "tar_relation_ids": [
+                    268,
+                    270
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 120,
+                "voltage_class_V": 750.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 204.768346062915,
+                "voltage_V": 442.095723245358
+            }
+        },
+        "267": {
+            "id": "ChargingEvent_43",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    268
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "100",
+                "target_soc": "100",
+                "planned_stay_h": 1.79149495538895,
+                "actual_stay_h": "0.479979614856974",
+                "overstay_s": "914.926613485106",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "269": {
+            "id": "ParkingEvent_43",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    270
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.479979614856974
+            }
+        },
+        "271": {
+            "id": "Charger_44",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    272
+                ],
+                "tar_relation_ids": [
+                    274,
+                    276
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 120,
+                "voltage_class_V": 750.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 195.604184343766,
+                "voltage_V": 444.204672701889
+            }
+        },
+        "273": {
+            "id": "ChargingEvent_44",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    274
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "91.1705902971484",
+                "target_soc": "91.1705902971484",
+                "planned_stay_h": 1.69951241907016,
+                "actual_stay_h": "0.261295656177665",
+                "overstay_s": "289.664362239594",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "275": {
+            "id": "ParkingEvent_44",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    276
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.261295656177665
+            }
+        },
+        "277": {
+            "id": "Charger_45",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    278
+                ],
+                "tar_relation_ids": [
+                    280,
+                    282
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 120,
+                "voltage_class_V": 750.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 197.697286991965,
+                "voltage_V": 441.359840350809
+            }
+        },
+        "279": {
+            "id": "ChargingEvent_45",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    280
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "91.5152423777902",
+                "target_soc": "91.5152423777902",
+                "planned_stay_h": 1.16321809706867,
+                "actual_stay_h": "0.284852434411438",
+                "overstay_s": "211.468763881178",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "281": {
+            "id": "ParkingEvent_45",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    282
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.284852434411438
+            }
+        },
+        "283": {
+            "id": "Charger_46",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    284
+                ],
+                "tar_relation_ids": [
+                    286,
+                    288
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 250,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 394.697623575227,
+                "voltage_V": 448.656223122503
+            }
+        },
+        "285": {
+            "id": "ChargingEvent_46",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    286
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "100",
+                "target_soc": "100",
+                "planned_stay_h": 1.84586215883777,
+                "actual_stay_h": "0.0988888888888889",
+                "overstay_s": "108",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "287": {
+            "id": "ParkingEvent_46",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    288
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.0988888888888889
+            }
+        },
+        "289": {
+            "id": "Charger_47",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    290
+                ],
+                "tar_relation_ids": [
+                    292,
+                    294
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 250,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 413.680926934202,
+                "voltage_V": 454.353748398627
+            }
+        },
+        "291": {
+            "id": "ChargingEvent_47",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    292
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "75.3329719852224",
+                "target_soc": "75.3329719852224",
+                "planned_stay_h": 1.58483598808039,
+                "actual_stay_h": "0.0893931814467296",
+                "overstay_s": "154.815453208227",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "293": {
+            "id": "ParkingEvent_47",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    294
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.0893931814467296
+            }
+        },
+        "295": {
+            "id": "Charger_48",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    296
+                ],
+                "tar_relation_ids": [
+                    298,
+                    300
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 250,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 403.430613574703,
+                "voltage_V": 449.437839240386
+            }
+        },
+        "297": {
+            "id": "ChargingEvent_48",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    298
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "97",
+                "target_soc": "97",
+                "planned_stay_h": 1.91603359387954,
+                "actual_stay_h": "0.377188810739395",
+                "overstay_s": "960.879718661822",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "299": {
+            "id": "ParkingEvent_48",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    300
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.377188810739395
+            }
+        },
+        "301": {
+            "id": "Charger_49",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    302
+                ],
+                "tar_relation_ids": [
+                    304,
+                    306
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 250,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.18,
+                "current_A": 409.985167946132,
+                "voltage_V": 449.4413397054
+            }
+        },
+        "303": {
+            "id": "ChargingEvent_49",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    304
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "100",
+                "target_soc": "100",
+                "planned_stay_h": 1.71725097893347,
+                "actual_stay_h": "0.271599827355698",
+                "overstay_s": "718.759378480511",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "305": {
+            "id": "ParkingEvent_49",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    306
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.271599827355698
+            }
+        },
+        "307": {
+            "id": "Charger_50",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    308
+                ],
+                "tar_relation_ids": [
+                    310,
+                    312
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 11.8011895115496,
+                "voltage_V": 432.911723552962
+            }
+        },
+        "309": {
+            "id": "ChargingEvent_50",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    310
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "77.8266446205333",
+                "target_soc": "100",
+                "planned_stay_h": 2.23775947131077,
+                "actual_stay_h": "2.23722222222222",
+                "overstay_s": "0",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "311": {
+            "id": "ParkingEvent_50",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    312
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 2.23722222222222
+            }
+        },
+        "313": {
+            "id": "Charger_51",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    314
+                ],
+                "tar_relation_ids": [
+                    316,
+                    318
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 11.0188421875765,
+                "voltage_V": 430.193369396797
+            }
+        },
+        "315": {
+            "id": "ChargingEvent_51",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    316
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "89.8955561705531",
+                "target_soc": "90.3075254536371",
+                "planned_stay_h": 3.46998576610563,
+                "actual_stay_h": "3.46944444444444",
+                "overstay_s": "0",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "317": {
+            "id": "ParkingEvent_51",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    318
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 3.46944444444444
+            }
+        },
+        "319": {
+            "id": "Charger_52",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    320
+                ],
+                "tar_relation_ids": [
+                    322,
+                    324
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 11.5499170485918,
+                "voltage_V": 434.422341466833
+            }
+        },
+        "321": {
+            "id": "ChargingEvent_52",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    322
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "79.9565196312431",
+                "target_soc": "100",
+                "planned_stay_h": 1.1419478462583,
+                "actual_stay_h": "1.14166666666667",
+                "overstay_s": "0",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "323": {
+            "id": "ParkingEvent_52",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    324
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 1.14166666666667
+            }
+        },
+        "325": {
+            "id": "Charger_53",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    326
+                ],
+                "tar_relation_ids": [
+                    328,
+                    330
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 11.5647733519981,
+                "voltage_V": 432.143466078414
+            }
+        },
+        "327": {
+            "id": "ChargingEvent_53",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    328
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "63.8048502209911",
+                "target_soc": "99.1117110731664",
+                "planned_stay_h": 1.25948059909395,
+                "actual_stay_h": "1.25916666666667",
+                "overstay_s": "0",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "329": {
+            "id": "ParkingEvent_53",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    330
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 1.25916666666667
+            }
+        },
+        "331": {
+            "id": "Charger_54",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    332
+                ],
+                "tar_relation_ids": [
+                    334,
+                    336
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 11.6802132952291,
+                "voltage_V": 429.594429724823
+            }
+        },
+        "333": {
+            "id": "ChargingEvent_54",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    334
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "86.0301266272328",
+                "target_soc": "87.1899019312461",
+                "planned_stay_h": 2.35448817166625,
+                "actual_stay_h": "2.35416666666667",
+                "overstay_s": "0",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "335": {
+            "id": "ParkingEvent_54",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    336
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 2.35416666666667
+            }
+        },
+        "337": {
+            "id": "Charger_55",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    338
+                ],
+                "tar_relation_ids": [
+                    340,
+                    342
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 10.7314905658966,
+                "voltage_V": 431.189427549024
+            }
+        },
+        "339": {
+            "id": "ChargingEvent_55",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    340
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "86.6522335589336",
+                "target_soc": "88.7126307330585",
+                "planned_stay_h": 1.82450523401154,
+                "actual_stay_h": "1.82416666666667",
+                "overstay_s": "0",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "341": {
+            "id": "ParkingEvent_55",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    342
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 1.82416666666667
+            }
+        },
+        "343": {
+            "id": "Charger_56",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    344
+                ],
+                "tar_relation_ids": [
+                    346,
+                    348
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 7,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 11.316741277217,
+                "voltage_V": 431.584826927109
+            }
+        },
+        "345": {
+            "id": "ChargingEvent_56",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    346
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "68.3430049421636",
+                "target_soc": "76",
+                "planned_stay_h": 1.56328025824369,
+                "actual_stay_h": "1.56277777777778",
+                "overstay_s": "0",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "347": {
+            "id": "ParkingEvent_56",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    348
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 1.56277777777778
+            }
+        },
+        "349": {
+            "id": "Charger_57",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    350
+                ],
+                "tar_relation_ids": [
+                    352,
+                    354
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 11,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 17.3438994634775,
+                "voltage_V": 429.505173810355
+            }
+        },
+        "351": {
+            "id": "ChargingEvent_57",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    352
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "84.1019131574369",
+                "target_soc": "95.7388596359784",
+                "planned_stay_h": 2.11038453444454,
+                "actual_stay_h": "2.11",
+                "overstay_s": "0",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "353": {
+            "id": "ParkingEvent_57",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    354
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 2.11
+            }
+        },
+        "355": {
+            "id": "Charger_58",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    356
+                ],
+                "tar_relation_ids": [
+                    358,
+                    360
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 11,
+                "voltage_class_V": 220.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 18.5384383412727,
+                "voltage_V": 426.497640573871
+            }
+        },
+        "357": {
+            "id": "ChargingEvent_58",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    358
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "85.399150253804",
+                "target_soc": "85.399150253804",
+                "planned_stay_h": 3.42641562042958,
+                "actual_stay_h": "2.59218528477808",
+                "overstay_s": "179.867025201102",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "359": {
+            "id": "ParkingEvent_58",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    360
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 2.59218528477808
+            }
+        },
+        "361": {
+            "id": "Charger_59",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    362
+                ],
+                "tar_relation_ids": [
+                    364,
+                    366
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 120,
+                "voltage_class_V": 750.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 185.893566082548,
+                "voltage_V": 442.17499322132
+            }
+        },
+        "363": {
+            "id": "ChargingEvent_59",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    364
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "78.5480832639999",
+                "target_soc": "78.5480832639999",
+                "planned_stay_h": 1.63253764035684,
+                "actual_stay_h": "0.185030593586122",
+                "overstay_s": "223.11013691004",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "365": {
+            "id": "ParkingEvent_59",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    366
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.185030593586122
+            }
+        },
+        "367": {
+            "id": "Charger_60",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    368
+                ],
+                "tar_relation_ids": [
+                    370,
+                    372
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 120,
+                "voltage_class_V": 750.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 200.005064999861,
+                "voltage_V": 444.52872389109
+            }
+        },
+        "369": {
+            "id": "ChargingEvent_60",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    370
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "92.2302022105087",
+                "target_soc": "92.2302022105087",
+                "planned_stay_h": 1.74362259615712,
+                "actual_stay_h": "0.171739193349239",
+                "overstay_s": "198.261096057261",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "371": {
+            "id": "ParkingEvent_60",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    372
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.171739193349239
+            }
+        },
+        "373": {
+            "id": "Charger_61",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    374
+                ],
+                "tar_relation_ids": [
+                    376,
+                    378
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 120,
+                "voltage_class_V": 750.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 200.995188654513,
+                "voltage_V": 440.747929679422
+            }
+        },
+        "375": {
+            "id": "ChargingEvent_61",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    376
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "92.5404700562001",
+                "target_soc": "92.5404700562001",
+                "planned_stay_h": 0.8,
+                "actual_stay_h": "0.186441468728292",
+                "overstay_s": "265.189287421852",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "377": {
+            "id": "ParkingEvent_61",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    378
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.186441468728292
+            }
+        },
+        "379": {
+            "id": "Charger_62",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    380
+                ],
+                "tar_relation_ids": [
+                    382,
+                    384
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 120,
+                "voltage_class_V": 750.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 185.526624790754,
+                "voltage_V": 441.23216953909
+            }
+        },
+        "381": {
+            "id": "ChargingEvent_62",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    382
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "82.3527647910476",
+                "target_soc": "82.3527647910476",
+                "planned_stay_h": 1.46400368458227,
+                "actual_stay_h": "0.231666379938345",
+                "overstay_s": "258.998967778043",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "383": {
+            "id": "ParkingEvent_62",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    384
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.231666379938345
+            }
+        },
+        "385": {
+            "id": "Charger_63",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    386
+                ],
+                "tar_relation_ids": [
+                    388,
+                    390
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 120,
+                "voltage_class_V": 750.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 205.491912254138,
+                "voltage_V": 444.338833009212
+            }
+        },
+        "387": {
+            "id": "ChargingEvent_63",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    388
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "100",
+                "target_soc": "100",
+                "planned_stay_h": 2.32032788996004,
+                "actual_stay_h": "0.462488245438744",
+                "overstay_s": "894.957683579477",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "389": {
+            "id": "ParkingEvent_63",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    390
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.462488245438744
+            }
+        },
+        "391": {
+            "id": "Charger_64",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    392
+                ],
+                "tar_relation_ids": [
+                    394,
+                    396
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 60,
+                "voltage_class_V": 750.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 98.2785685968968,
+                "voltage_V": 439.485997448839
+            }
+        },
+        "393": {
+            "id": "ChargingEvent_64",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    394
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "100",
+                "target_soc": "100",
+                "planned_stay_h": 2.14224100890961,
+                "actual_stay_h": "0.773975862093205",
+                "overstay_s": "1363.31310353554",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "395": {
+            "id": "ParkingEvent_64",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    396
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.773975862093205
+            }
+        },
+        "397": {
+            "id": "Charger_65",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    398
+                ],
+                "tar_relation_ids": [
+                    400,
+                    402
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 60,
+                "voltage_class_V": 750.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 96.3989817842222,
+                "voltage_V": 433.74575655212
+            }
+        },
+        "399": {
+            "id": "ChargingEvent_65",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    400
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "85.7562241195374",
+                "target_soc": "85.7562241195374",
+                "planned_stay_h": 2.58423196038698,
+                "actual_stay_h": "0.303156483190017",
+                "overstay_s": "222.36333948406",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "401": {
+            "id": "ParkingEvent_65",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    402
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.303156483190017
+            }
+        },
+        "403": {
+            "id": "Charger_66",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    404
+                ],
+                "tar_relation_ids": [
+                    406,
+                    408
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 60,
+                "voltage_class_V": 750.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 96.7644907333743,
+                "voltage_V": 438.322356605064
+            }
+        },
+        "405": {
+            "id": "ChargingEvent_66",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    406
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "84.6076405767225",
+                "target_soc": "84.6076405767225",
+                "planned_stay_h": 2.0,
+                "actual_stay_h": "0.454518577365914",
+                "overstay_s": "441.26687851729",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "407": {
+            "id": "ParkingEvent_66",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    408
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.454518577365914
+            }
+        },
+        "409": {
+            "id": "Charger_67",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    410
+                ],
+                "tar_relation_ids": [
+                    412,
+                    414
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 120,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.14,
+                "current_A": 199.514279293895,
+                "voltage_V": 439.970144858212
+            }
+        },
+        "411": {
+            "id": "ChargingEvent_67",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    412
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "76.5728680818231",
+                "target_soc": "76.5728680818231",
+                "planned_stay_h": 1.83713752025515,
+                "actual_stay_h": "0.168978681791962",
+                "overstay_s": "312.323254451065",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "413": {
+            "id": "ParkingEvent_67",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    414
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.168978681791962
+            }
+        },
+        "415": {
+            "id": "Charger_68",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    416
+                ],
+                "tar_relation_ids": [
+                    418,
+                    420
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 120,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.46,
+                "current_A": 189.239124873026,
+                "voltage_V": 439.24453714051
+            }
+        },
+        "417": {
+            "id": "ChargingEvent_68",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    418
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "89.4682363584788",
+                "target_soc": "89.4682363584788",
+                "planned_stay_h": 2.41887941644336,
+                "actual_stay_h": "0.167499684114495",
+                "overstay_s": "141.998862812182",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "419": {
+            "id": "ParkingEvent_68",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    420
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.167499684114495
+            }
+        },
+        "421": {
+            "id": "Charger_69",
+            "type": "CHARGER",
+            "attributes": {
+                "src_relation_ids": [
+                    422
+                ],
+                "tar_relation_ids": [
+                    424,
+                    426
+                ],
+                "charger_type": "FAST",
+                "charger_type_code": 1,
+                "rated_power_kW": 120,
+                "voltage_class_V": 1000.0,
+                "is_occupied": false,
+                "is_interference": false,
+                "tariff_CNY_per_kWh": 1.18,
+                "current_A": 193.043493545235,
+                "voltage_V": 436.783723529005
+            }
+        },
+        "423": {
+            "id": "ChargingEvent_69",
+            "type": "CHARGING",
+            "attributes": {
+                "src_relation_ids": [
+                    424
+                ],
+                "tar_relation_ids": [],
+                "weather": 0,
+                "workday": 0,
+                "is_holiday": 0,
+                "current_soc": "81.1842855735025",
+                "target_soc": "81.1842855735025",
+                "planned_stay_h": 1.13569171223386,
+                "actual_stay_h": "0.16116970194018",
+                "overstay_s": "129.210926984648",
+                "energy_consumed_kwh": 0,
+                "carbon_emission_kgCO2e": 0,
+                "carbon_cost": 0
+            }
+        },
+        "425": {
+            "id": "ParkingEvent_69",
+            "type": "PARKING",
+            "attributes": {
+                "src_relation_ids": [
+                    426
+                ],
+                "tar_relation_ids": [],
+                "parking_grace_h": 2.0,
+                "actual_stay_h": 0.16116970194018
+            }
+        }
+    },
+    "Events": {},
+    "Relations": {
+        "4": {
+            "id": "0200728b3be7998b529b58e2aeb0d3de",
+            "type": "LOCATED_IN",
+            "source_id": 3,
+            "target_id": 0
+        },
+        "6": {
+            "id": "6e591d8c5d945a58a6b585ed68ceed56",
+            "type": "LOCATED_IN",
+            "source_id": 5,
+            "target_id": 3
+        },
+        "8": {
+            "id": "d0cb8d9150fd0292ba954db8cfb5e144",
+            "type": "LOCATED_IN",
+            "source_id": 7,
+            "target_id": 3
+        },
+        "10": {
+            "id": "dc4e75c0da8abdb51f3417f6dab336a2",
+            "type": "LOCATED_IN",
+            "source_id": 9,
+            "target_id": 3
+        },
+        "12": {
+            "id": "9493b46c76111c04dae3e35a12109d87",
+            "type": "LOCATED_IN",
+            "source_id": 11,
+            "target_id": 3
+        },
+        "14": {
+            "id": "49619e11057444d05dccf2fe1c0eefc9",
+            "type": "LOCATED_IN",
+            "source_id": 13,
+            "target_id": 11
+        },
+        "16": {
+            "id": "688a0498baa4a5867d7e41465415d484",
+            "type": "OCCURS_AT",
+            "source_id": 15,
+            "target_id": 13
+        },
+        "20": {
+            "id": "c0dc51857cbb44a927512676ac1d26ca",
+            "type": "LOCATED_IN",
+            "source_id": 19,
+            "target_id": 11
+        },
+        "22": {
+            "id": "60a9b9a55b766b6017b6732039411245",
+            "type": "OCCURS_AT",
+            "source_id": 21,
+            "target_id": 19
+        },
+        "26": {
+            "id": "7b89a06501bc4672f7fa478316ea7cbd",
+            "type": "LOCATED_IN",
+            "source_id": 25,
+            "target_id": 11
+        },
+        "28": {
+            "id": "0fd2b3a3a79113194ff7b0801cd37396",
+            "type": "OCCURS_AT",
+            "source_id": 27,
+            "target_id": 25
+        },
+        "32": {
+            "id": "19f6d16913b9801788cc179b57924d65",
+            "type": "LOCATED_IN",
+            "source_id": 31,
+            "target_id": 11
+        },
+        "34": {
+            "id": "3f839d9161b0fde9260f426d74dc7c74",
+            "type": "OCCURS_AT",
+            "source_id": 33,
+            "target_id": 31
+        },
+        "38": {
+            "id": "70807328b2a65e12ce73b280ffe34366",
+            "type": "LOCATED_IN",
+            "source_id": 37,
+            "target_id": 11
+        },
+        "40": {
+            "id": "84292e326a6fb9da511da007d008cbfe",
+            "type": "OCCURS_AT",
+            "source_id": 39,
+            "target_id": 37
+        },
+        "44": {
+            "id": "c005964fac8e52397baa98c006442bda",
+            "type": "LOCATED_IN",
+            "source_id": 43,
+            "target_id": 11
+        },
+        "46": {
+            "id": "7c51e79a9a9e237c63a578139eb5f4e3",
+            "type": "OCCURS_AT",
+            "source_id": 45,
+            "target_id": 43
+        },
+        "50": {
+            "id": "06effe75023f4d24f3d2a361b9f9422c",
+            "type": "LOCATED_IN",
+            "source_id": 49,
+            "target_id": 11
+        },
+        "52": {
+            "id": "73426bcee09d24667bcfd97593ea4862",
+            "type": "OCCURS_AT",
+            "source_id": 51,
+            "target_id": 49
+        },
+        "56": {
+            "id": "efc7fba4161b4ca3d67a7ff6f3805719",
+            "type": "LOCATED_IN",
+            "source_id": 55,
+            "target_id": 11
+        },
+        "58": {
+            "id": "2a638ab15b4b7c51c8bb6d3d0245c39f",
+            "type": "OCCURS_AT",
+            "source_id": 57,
+            "target_id": 55
+        },
+        "62": {
+            "id": "4980b465853b186bf97527a023faa0c2",
+            "type": "LOCATED_IN",
+            "source_id": 61,
+            "target_id": 11
+        },
+        "64": {
+            "id": "242c73dd0dd33c63159ef2db5388f3e5",
+            "type": "OCCURS_AT",
+            "source_id": 63,
+            "target_id": 61
+        },
+        "68": {
+            "id": "5e3cdbac19f7c785430ea95472b66116",
+            "type": "LOCATED_IN",
+            "source_id": 67,
+            "target_id": 11
+        },
+        "70": {
+            "id": "57da629f15a526f17e551eb1cb15f727",
+            "type": "OCCURS_AT",
+            "source_id": 69,
+            "target_id": 67
+        },
+        "74": {
+            "id": "c26054eb78a1609c887eab31fcec1937",
+            "type": "LOCATED_IN",
+            "source_id": 73,
+            "target_id": 11
+        },
+        "76": {
+            "id": "a51df4fa0d8334fdf6e32a4171acc5da",
+            "type": "OCCURS_AT",
+            "source_id": 75,
+            "target_id": 73
+        },
+        "80": {
+            "id": "c4e827545ebd80be2754d6107f10c413",
+            "type": "LOCATED_IN",
+            "source_id": 79,
+            "target_id": 11
+        },
+        "82": {
+            "id": "4bf8881205f21de7909cfd74c62bfdcb",
+            "type": "OCCURS_AT",
+            "source_id": 81,
+            "target_id": 79
+        },
+        "86": {
+            "id": "188889bb8a34f286828db765f15c3cc4",
+            "type": "LOCATED_IN",
+            "source_id": 85,
+            "target_id": 11
+        },
+        "88": {
+            "id": "a354308b576cc307df1df801706f66a5",
+            "type": "OCCURS_AT",
+            "source_id": 87,
+            "target_id": 85
+        },
+        "92": {
+            "id": "69bdf64c51261844f0b38a7e50bc905c",
+            "type": "LOCATED_IN",
+            "source_id": 91,
+            "target_id": 11
+        },
+        "94": {
+            "id": "4f13c439170d55fba8cc63d53abdb401",
+            "type": "OCCURS_AT",
+            "source_id": 93,
+            "target_id": 91
+        },
+        "98": {
+            "id": "05ae5b238e6eac765e62935cd8208739",
+            "type": "LOCATED_IN",
+            "source_id": 97,
+            "target_id": 11
+        },
+        "100": {
+            "id": "83ae61d2ebdb3be381b6690de94921ea",
+            "type": "OCCURS_AT",
+            "source_id": 99,
+            "target_id": 97
+        },
+        "104": {
+            "id": "19e29e33b209ecf2aef3c2157dcdb4e9",
+            "type": "LOCATED_IN",
+            "source_id": 103,
+            "target_id": 11
+        },
+        "106": {
+            "id": "cba40d4396861c8a7efd740653e2d83f",
+            "type": "OCCURS_AT",
+            "source_id": 105,
+            "target_id": 103
+        },
+        "110": {
+            "id": "8525ee0ae9f44cef6e8686696018146a",
+            "type": "LOCATED_IN",
+            "source_id": 109,
+            "target_id": 11
+        },
+        "112": {
+            "id": "b636e68d4619e82ea4cf46d1e488a559",
+            "type": "OCCURS_AT",
+            "source_id": 111,
+            "target_id": 109
+        },
+        "116": {
+            "id": "db7aaffd9d6541ba81fb3f0c8bf75d0a",
+            "type": "LOCATED_IN",
+            "source_id": 115,
+            "target_id": 11
+        },
+        "118": {
+            "id": "d10b886fccce411ffbaac82befa721b0",
+            "type": "OCCURS_AT",
+            "source_id": 117,
+            "target_id": 115
+        },
+        "122": {
+            "id": "2bff994db29709f6853b564ec6ccc16c",
+            "type": "LOCATED_IN",
+            "source_id": 121,
+            "target_id": 11
+        },
+        "124": {
+            "id": "e4777914e773c5a398358b1ea9b17afc",
+            "type": "OCCURS_AT",
+            "source_id": 123,
+            "target_id": 121
+        },
+        "128": {
+            "id": "d217739246494fd1a9b3cfeceb44024b",
+            "type": "LOCATED_IN",
+            "source_id": 127,
+            "target_id": 11
+        },
+        "130": {
+            "id": "2e6fe4ee9181bfa53e4bb7fe9e75b684",
+            "type": "OCCURS_AT",
+            "source_id": 129,
+            "target_id": 127
+        },
+        "134": {
+            "id": "d6782ade0c92577e69b6ae08a1126609",
+            "type": "LOCATED_IN",
+            "source_id": 133,
+            "target_id": 11
+        },
+        "136": {
+            "id": "0ed7a34c642231f92d1672d45d4c2644",
+            "type": "OCCURS_AT",
+            "source_id": 135,
+            "target_id": 133
+        },
+        "140": {
+            "id": "1cbd579dd2f01df386bd5551c3232eae",
+            "type": "LOCATED_IN",
+            "source_id": 139,
+            "target_id": 11
+        },
+        "142": {
+            "id": "e56b4e7f141c91e22405f37adab0cc2f",
+            "type": "OCCURS_AT",
+            "source_id": 141,
+            "target_id": 139
+        },
+        "146": {
+            "id": "ca713b7087cb56587f8a09984b1ac87a",
+            "type": "LOCATED_IN",
+            "source_id": 145,
+            "target_id": 11
+        },
+        "148": {
+            "id": "4c0eedb692148a24706a57c1be4e0125",
+            "type": "OCCURS_AT",
+            "source_id": 147,
+            "target_id": 145
+        },
+        "152": {
+            "id": "767a5fbcc9dbf91e30d32848abdc2c30",
+            "type": "LOCATED_IN",
+            "source_id": 151,
+            "target_id": 11
+        },
+        "154": {
+            "id": "40a1bac7ddb18fd1371549210b53986d",
+            "type": "OCCURS_AT",
+            "source_id": 153,
+            "target_id": 151
+        },
+        "158": {
+            "id": "1a454e1b127bdb805c34bcbf396828ed",
+            "type": "LOCATED_IN",
+            "source_id": 157,
+            "target_id": 11
+        },
+        "160": {
+            "id": "b8fe130bd0abd9c5bdd1e8333d295f19",
+            "type": "OCCURS_AT",
+            "source_id": 159,
+            "target_id": 157
+        },
+        "164": {
+            "id": "6de23dbbca74460217c2a266e7c3cd40",
+            "type": "LOCATED_IN",
+            "source_id": 163,
+            "target_id": 11
+        },
+        "166": {
+            "id": "fa3eb67dbc8784700fd2a76e8e06bc1a",
+            "type": "OCCURS_AT",
+            "source_id": 165,
+            "target_id": 163
+        },
+        "170": {
+            "id": "55b53b051b352c510e3a201531ca16a4",
+            "type": "LOCATED_IN",
+            "source_id": 169,
+            "target_id": 11
+        },
+        "172": {
+            "id": "90fba1d6543862401acca076baae2b0d",
+            "type": "OCCURS_AT",
+            "source_id": 171,
+            "target_id": 169
+        },
+        "176": {
+            "id": "5446db2e1131806f0fdd9a6ad364d37c",
+            "type": "LOCATED_IN",
+            "source_id": 175,
+            "target_id": 11
+        },
+        "178": {
+            "id": "fd07b96c140713630e9b4ca99155a13c",
+            "type": "OCCURS_AT",
+            "source_id": 177,
+            "target_id": 175
+        },
+        "182": {
+            "id": "5bf93333fc1b114f808c038f5a704ba9",
+            "type": "LOCATED_IN",
+            "source_id": 181,
+            "target_id": 11
+        },
+        "184": {
+            "id": "c0ba8d544eee754ff7c1a52d0ae71347",
+            "type": "OCCURS_AT",
+            "source_id": 183,
+            "target_id": 181
+        },
+        "188": {
+            "id": "4cd416bd6ea1c412f67b0ad279e5ba7b",
+            "type": "LOCATED_IN",
+            "source_id": 187,
+            "target_id": 11
+        },
+        "190": {
+            "id": "94cd063f333767b6882eea5a1bb427f6",
+            "type": "OCCURS_AT",
+            "source_id": 189,
+            "target_id": 187
+        },
+        "194": {
+            "id": "53a4e381eea93ff0e3d5e0da123a4401",
+            "type": "LOCATED_IN",
+            "source_id": 193,
+            "target_id": 11
+        },
+        "196": {
+            "id": "da52a385cd919d0751f3fd1781babf52",
+            "type": "OCCURS_AT",
+            "source_id": 195,
+            "target_id": 193
+        },
+        "200": {
+            "id": "c10bb31481b37eee85a9fc74aba96763",
+            "type": "LOCATED_IN",
+            "source_id": 199,
+            "target_id": 11
+        },
+        "202": {
+            "id": "9763796ce2ddad49ca9ecdfd17b75108",
+            "type": "OCCURS_AT",
+            "source_id": 201,
+            "target_id": 199
+        },
+        "206": {
+            "id": "df6b25819d2b7b90948081a1c1b7d71f",
+            "type": "LOCATED_IN",
+            "source_id": 205,
+            "target_id": 11
+        },
+        "208": {
+            "id": "035f2eec2294ebe533b539e08c213f85",
+            "type": "OCCURS_AT",
+            "source_id": 207,
+            "target_id": 205
+        },
+        "212": {
+            "id": "400731eaf2fed280b13237228f4414c9",
+            "type": "LOCATED_IN",
+            "source_id": 211,
+            "target_id": 11
+        },
+        "214": {
+            "id": "4178f3a23202574c90b3269f07ff33e5",
+            "type": "OCCURS_AT",
+            "source_id": 213,
+            "target_id": 211
+        },
+        "218": {
+            "id": "40d991d28b15b835c09efeaeff195dad",
+            "type": "LOCATED_IN",
+            "source_id": 217,
+            "target_id": 11
+        },
+        "220": {
+            "id": "1f4ae8be45c8ce24651ca4f2aea7c160",
+            "type": "OCCURS_AT",
+            "source_id": 219,
+            "target_id": 217
+        },
+        "224": {
+            "id": "76878fbc7f3da69759df827d841c3835",
+            "type": "LOCATED_IN",
+            "source_id": 223,
+            "target_id": 11
+        },
+        "226": {
+            "id": "0f5e90d1a0e249c5412885ded95a2fc6",
+            "type": "OCCURS_AT",
+            "source_id": 225,
+            "target_id": 223
+        },
+        "230": {
+            "id": "b61fe468075e3167f8bb8033b8152a62",
+            "type": "LOCATED_IN",
+            "source_id": 229,
+            "target_id": 11
+        },
+        "232": {
+            "id": "a6eec6a838e49dbbf258d5ed6eb43abe",
+            "type": "OCCURS_AT",
+            "source_id": 231,
+            "target_id": 229
+        },
+        "236": {
+            "id": "92220f823a3582f31635bd6ff4742c92",
+            "type": "LOCATED_IN",
+            "source_id": 235,
+            "target_id": 11
+        },
+        "238": {
+            "id": "464c9a0a84a75db8f2d81dcf0b478d89",
+            "type": "OCCURS_AT",
+            "source_id": 237,
+            "target_id": 235
+        },
+        "242": {
+            "id": "cb98a5aa31b55bfa95ef64da4f1c69e0",
+            "type": "LOCATED_IN",
+            "source_id": 241,
+            "target_id": 11
+        },
+        "244": {
+            "id": "079138a686bc65922458746d37746eb2",
+            "type": "OCCURS_AT",
+            "source_id": 243,
+            "target_id": 241
+        },
+        "248": {
+            "id": "ad362ba4b7d910c9a1a590afd017ca75",
+            "type": "LOCATED_IN",
+            "source_id": 247,
+            "target_id": 11
+        },
+        "250": {
+            "id": "da30ddb8a8eac641b0c384f126a38773",
+            "type": "OCCURS_AT",
+            "source_id": 249,
+            "target_id": 247
+        },
+        "254": {
+            "id": "1592fd3c5bfc0c7b0ee5d327bb227c64",
+            "type": "LOCATED_IN",
+            "source_id": 253,
+            "target_id": 11
+        },
+        "256": {
+            "id": "ed89ffb1be917d0444cc2fe53c5d692a",
+            "type": "OCCURS_AT",
+            "source_id": 255,
+            "target_id": 253
+        },
+        "260": {
+            "id": "aeaff89333b5b09a33d116a1889e7097",
+            "type": "LOCATED_IN",
+            "source_id": 259,
+            "target_id": 11
+        },
+        "262": {
+            "id": "4ac10616babc981b6fdb702ef6fb3dae",
+            "type": "OCCURS_AT",
+            "source_id": 261,
+            "target_id": 259
+        },
+        "266": {
+            "id": "629fc9c2f140fff5f4065887e391ee99",
+            "type": "LOCATED_IN",
+            "source_id": 265,
+            "target_id": 11
+        },
+        "268": {
+            "id": "488027e66c5344a69660a17463ff9f15",
+            "type": "OCCURS_AT",
+            "source_id": 267,
+            "target_id": 265
+        },
+        "272": {
+            "id": "ce16782bd0b1795a479d76c343244cd1",
+            "type": "LOCATED_IN",
+            "source_id": 271,
+            "target_id": 11
+        },
+        "274": {
+            "id": "e62d16f7aa8fd4fd9af2c61aeafcc755",
+            "type": "OCCURS_AT",
+            "source_id": 273,
+            "target_id": 271
+        },
+        "278": {
+            "id": "c765776d39125e78ef84bc9e34af81d5",
+            "type": "LOCATED_IN",
+            "source_id": 277,
+            "target_id": 11
+        },
+        "280": {
+            "id": "01367305e1deedbc393e3c132f142b92",
+            "type": "OCCURS_AT",
+            "source_id": 279,
+            "target_id": 277
+        },
+        "284": {
+            "id": "7b36647fc2f80f5df7c4ceefc308a29c",
+            "type": "LOCATED_IN",
+            "source_id": 283,
+            "target_id": 11
+        },
+        "286": {
+            "id": "8e2e4c1dfe1c8a384d04c23f5eb5255e",
+            "type": "OCCURS_AT",
+            "source_id": 285,
+            "target_id": 283
+        },
+        "290": {
+            "id": "1109d1ddc7ff4826dd98430de7d5fe34",
+            "type": "LOCATED_IN",
+            "source_id": 289,
+            "target_id": 11
+        },
+        "292": {
+            "id": "30a3453cd518844e2008b63ebcea8f6a",
+            "type": "OCCURS_AT",
+            "source_id": 291,
+            "target_id": 289
+        },
+        "296": {
+            "id": "000fe70cd6ea81293cef5217c5160ea9",
+            "type": "LOCATED_IN",
+            "source_id": 295,
+            "target_id": 11
+        },
+        "298": {
+            "id": "2464da2b24c4caa6098b4c549ba1e24f",
+            "type": "OCCURS_AT",
+            "source_id": 297,
+            "target_id": 295
+        },
+        "302": {
+            "id": "4e462ea4f7f97122c9c322a659c6ebab",
+            "type": "LOCATED_IN",
+            "source_id": 301,
+            "target_id": 11
+        },
+        "304": {
+            "id": "bb9245613754d279e5db8f0936533bd6",
+            "type": "OCCURS_AT",
+            "source_id": 303,
+            "target_id": 301
+        },
+        "308": {
+            "id": "63a4f96a4b46f7d5854c5602c69fba9e",
+            "type": "LOCATED_IN",
+            "source_id": 307,
+            "target_id": 11
+        },
+        "310": {
+            "id": "85d72df0e6fd9d4b86fc25c0714f1cb6",
+            "type": "OCCURS_AT",
+            "source_id": 309,
+            "target_id": 307
+        },
+        "314": {
+            "id": "4ade1f8be39f5d3125bf4799c6d2050e",
+            "type": "LOCATED_IN",
+            "source_id": 313,
+            "target_id": 11
+        },
+        "316": {
+            "id": "53f2407979b62df0f35d2695ad2f0b9a",
+            "type": "OCCURS_AT",
+            "source_id": 315,
+            "target_id": 313
+        },
+        "320": {
+            "id": "a9870c6c535160c8aa2d336c8edfba33",
+            "type": "LOCATED_IN",
+            "source_id": 319,
+            "target_id": 11
+        },
+        "322": {
+            "id": "a4412261b80b4554a7b09812f2607186",
+            "type": "OCCURS_AT",
+            "source_id": 321,
+            "target_id": 319
+        },
+        "326": {
+            "id": "7144b0830549018b7f0a6feea2c825b0",
+            "type": "LOCATED_IN",
+            "source_id": 325,
+            "target_id": 11
+        },
+        "328": {
+            "id": "ea7b93036eac0bc43a3f2ae633e9036b",
+            "type": "OCCURS_AT",
+            "source_id": 327,
+            "target_id": 325
+        },
+        "332": {
+            "id": "01e6376ffa6c7da99e90c6f331931038",
+            "type": "LOCATED_IN",
+            "source_id": 331,
+            "target_id": 11
+        },
+        "334": {
+            "id": "4f9930341a809fb6ae3a251b219039eb",
+            "type": "OCCURS_AT",
+            "source_id": 333,
+            "target_id": 331
+        },
+        "338": {
+            "id": "18e2391a49c0114717bfca5654d7b13d",
+            "type": "LOCATED_IN",
+            "source_id": 337,
+            "target_id": 11
+        },
+        "340": {
+            "id": "fa06cb2e363a80b07f07dee314c38005",
+            "type": "OCCURS_AT",
+            "source_id": 339,
+            "target_id": 337
+        },
+        "344": {
+            "id": "4c5edd026f2b3f1d168af56287f6fcaa",
+            "type": "LOCATED_IN",
+            "source_id": 343,
+            "target_id": 11
+        },
+        "346": {
+            "id": "ff1dc3aed9cf3fe14d7ea711142ab42b",
+            "type": "OCCURS_AT",
+            "source_id": 345,
+            "target_id": 343
+        },
+        "350": {
+            "id": "97f40594f9401ed0ac578047896d963e",
+            "type": "LOCATED_IN",
+            "source_id": 349,
+            "target_id": 11
+        },
+        "352": {
+            "id": "d261d64838519a4e5e739004bbff42f3",
+            "type": "OCCURS_AT",
+            "source_id": 351,
+            "target_id": 349
+        },
+        "356": {
+            "id": "0ae2fd98bcdd9f9a2be7eff2a352e419",
+            "type": "LOCATED_IN",
+            "source_id": 355,
+            "target_id": 11
+        },
+        "358": {
+            "id": "4784b9e4e3e3b288deb637c2236f70a0",
+            "type": "OCCURS_AT",
+            "source_id": 357,
+            "target_id": 355
+        },
+        "362": {
+            "id": "ddd004338f022f8cdecf845082c7f183",
+            "type": "LOCATED_IN",
+            "source_id": 361,
+            "target_id": 11
+        },
+        "364": {
+            "id": "97b0708c1c911cad9744a28cbe5bb95e",
+            "type": "OCCURS_AT",
+            "source_id": 363,
+            "target_id": 361
+        },
+        "368": {
+            "id": "3db1346b67173a31ce65524840bf4484",
+            "type": "LOCATED_IN",
+            "source_id": 367,
+            "target_id": 11
+        },
+        "370": {
+            "id": "aff8b7c0b584534cdfeaecabfe76d576",
+            "type": "OCCURS_AT",
+            "source_id": 369,
+            "target_id": 367
+        },
+        "374": {
+            "id": "d289d185a8b7f6131d8fc728dbf55f1f",
+            "type": "LOCATED_IN",
+            "source_id": 373,
+            "target_id": 11
+        },
+        "376": {
+            "id": "37ac2f55162968dded113d1a6feea6c4",
+            "type": "OCCURS_AT",
+            "source_id": 375,
+            "target_id": 373
+        },
+        "380": {
+            "id": "1e9d3e62aa5fddc2928859bb1c3c977c",
+            "type": "LOCATED_IN",
+            "source_id": 379,
+            "target_id": 11
+        },
+        "382": {
+            "id": "62acaa2f3e256627236bb1af58c1eaa3",
+            "type": "OCCURS_AT",
+            "source_id": 381,
+            "target_id": 379
+        },
+        "386": {
+            "id": "0580f37f17e3c8f18388181214c099d9",
+            "type": "LOCATED_IN",
+            "source_id": 385,
+            "target_id": 11
+        },
+        "388": {
+            "id": "3d6a0d32f7d7004c112dc029c68d476f",
+            "type": "OCCURS_AT",
+            "source_id": 387,
+            "target_id": 385
+        },
+        "392": {
+            "id": "a06acf38616499752f3cd60bbcdce5b8",
+            "type": "LOCATED_IN",
+            "source_id": 391,
+            "target_id": 11
+        },
+        "394": {
+            "id": "abe92b040c9b82403c50293b310276ce",
+            "type": "OCCURS_AT",
+            "source_id": 393,
+            "target_id": 391
+        },
+        "398": {
+            "id": "eff0ac1952913e1d0786357e315ff582",
+            "type": "LOCATED_IN",
+            "source_id": 397,
+            "target_id": 11
+        },
+        "400": {
+            "id": "e1ffc2fc0b3cbb153c6f319dfe480703",
+            "type": "OCCURS_AT",
+            "source_id": 399,
+            "target_id": 397
+        },
+        "404": {
+            "id": "aac158ef5406d37c55b2c2539bd0f147",
+            "type": "LOCATED_IN",
+            "source_id": 403,
+            "target_id": 11
+        },
+        "406": {
+            "id": "c8793557526d165c9a286569f8f08537",
+            "type": "OCCURS_AT",
+            "source_id": 405,
+            "target_id": 403
+        },
+        "410": {
+            "id": "889090dac845d62bbab6dc92996e295f",
+            "type": "LOCATED_IN",
+            "source_id": 409,
+            "target_id": 11
+        },
+        "412": {
+            "id": "69daa2af94d3e9b0f9eba7fdbe8ad74f",
+            "type": "OCCURS_AT",
+            "source_id": 411,
+            "target_id": 409
+        },
+        "416": {
+            "id": "65ec8bd7f51a9f64bc3de2a4180def59",
+            "type": "LOCATED_IN",
+            "source_id": 415,
+            "target_id": 11
+        },
+        "418": {
+            "id": "8817225e88c45e1aaef75d2ae66004c5",
+            "type": "OCCURS_AT",
+            "source_id": 417,
+            "target_id": 415
+        },
+        "422": {
+            "id": "08a948d8bfccd283324cfb2d8023b863",
+            "type": "LOCATED_IN",
+            "source_id": 421,
+            "target_id": 11
+        },
+        "424": {
+            "id": "28bf885c3a0569ce4253dfc78a9bcdbc",
+            "type": "OCCURS_AT",
+            "source_id": 423,
+            "target_id": 421
+        }
+    }
+}
