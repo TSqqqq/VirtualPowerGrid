@@ -1,0 +1,970 @@
+{
+  "audit_id": "W07M04_DISPATCH_RUNTIME_AUDIT",
+  "input_file": "weekly_artifacts/week_07_2026-06-13_to_2026-06-19/m03_rule_driven_dispatch_demo/dispatch_decision_result.json",
+  "runtime_contract_file": "dispatch_runtime_contract_w07m04.json",
+  "summary": {
+    "case_count": 5,
+    "candidate_action_count": 21,
+    "selected_action_consistency": 5,
+    "shape_check_count": 36,
+    "shape_pass_count": 29,
+    "shape_block_count": 7,
+    "outcome_write_count": 56,
+    "known_shape_count": 36,
+    "known_outcome_count": 56,
+    "audit_issue_count": 0
+  },
+  "cases": [
+    {
+      "case_id": "W07M03_OFFICE_001",
+      "scene": "Office",
+      "node_count": 7,
+      "edge_count": 6,
+      "candidate_action_count": 4,
+      "selected_action_id": "release_overstay_parking",
+      "selected_is_best_feasible": true,
+      "case_issues": [],
+      "action_audit": [
+        {
+          "action_id": "charge_now",
+          "action_name": "立即充电至目标 SOC",
+          "blocked": false,
+          "score_total": 19.78,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_SOC_DEPARTURE_SAFE",
+              "source_rule_id": "W07M02_RULE_SOC_SAFE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "satisfy",
+              "issues": []
+            },
+            {
+              "shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING",
+              "source_rule_id": "W07M02_RULE_GREEN_CERT",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "carbon_reward",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_WRITE_COST_TERM",
+              "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_ADD_CARBON_REWARD",
+              "write_to": "DispatchActionContext.carbon_reward",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        },
+        {
+          "action_id": "delay_to_valley",
+          "action_name": "延迟至谷段充电",
+          "blocked": false,
+          "score_total": 56.21,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_STAY_WINDOW_AND_TARIFF",
+              "source_rule_id": "W07M02_RULE_VALLEY_CHARGE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "reward",
+              "issues": []
+            },
+            {
+              "shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING",
+              "source_rule_id": "W07M02_RULE_GREEN_CERT",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "carbon_reward",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_WRITE_COST_TERM",
+              "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_ADD_CARBON_REWARD",
+              "write_to": "DispatchActionContext.carbon_reward",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        },
+        {
+          "action_id": "v2g_peak_discharge",
+          "action_name": "高峰 V2G 放电响应",
+          "blocked": true,
+          "score_total": -999.0,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_SOC_DEPARTURE_SAFE",
+              "source_rule_id": "W07M02_RULE_SOC_SAFE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": false,
+              "effect": "block",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_BLOCK_ACTION",
+              "write_to": "DispatchActionContext.blocked",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        },
+        {
+          "action_id": "release_overstay_parking",
+          "action_name": "释放超时占位车位",
+          "blocked": false,
+          "score_total": 66.58,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_PARKING_OVERSTAY",
+              "source_rule_id": "W07M02_RULE_OVERSTAY_FEE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "cost_avoidance",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_WRITE_REWARD_TERM",
+              "write_to": "DispatchActionContext.reward_terms.estimated_reward_CNY",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case_id": "W07M03_COMMERCIAL_001",
+      "scene": "Commercial",
+      "node_count": 6,
+      "edge_count": 5,
+      "candidate_action_count": 4,
+      "selected_action_id": "release_overstay_parking",
+      "selected_is_best_feasible": true,
+      "case_issues": [],
+      "action_audit": [
+        {
+          "action_id": "charge_now",
+          "action_name": "立即充电至目标 SOC",
+          "blocked": false,
+          "score_total": 45.21,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_SOC_DEPARTURE_SAFE",
+              "source_rule_id": "W07M02_RULE_SOC_SAFE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "satisfy",
+              "issues": []
+            },
+            {
+              "shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING",
+              "source_rule_id": "W07M02_RULE_GREEN_CERT",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "carbon_reward",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_WRITE_COST_TERM",
+              "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_ADD_CARBON_REWARD",
+              "write_to": "DispatchActionContext.carbon_reward",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        },
+        {
+          "action_id": "delay_to_valley",
+          "action_name": "延迟至谷段充电",
+          "blocked": true,
+          "score_total": -999.0,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_SOC_DEPARTURE_SAFE",
+              "source_rule_id": "W07M02_RULE_SOC_SAFE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": false,
+              "effect": "block",
+              "issues": []
+            },
+            {
+              "shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING",
+              "source_rule_id": "W07M02_RULE_GREEN_CERT",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "carbon_reward",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_BLOCK_ACTION",
+              "write_to": "DispatchActionContext.blocked",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_COST_TERM",
+              "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_ADD_CARBON_REWARD",
+              "write_to": "DispatchActionContext.carbon_reward",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        },
+        {
+          "action_id": "v2g_peak_discharge",
+          "action_name": "高峰 V2G 放电响应",
+          "blocked": true,
+          "score_total": -999.0,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_SOC_DEPARTURE_SAFE",
+              "source_rule_id": "W07M02_RULE_SOC_SAFE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": false,
+              "effect": "block",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_BLOCK_ACTION",
+              "write_to": "DispatchActionContext.blocked",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        },
+        {
+          "action_id": "release_overstay_parking",
+          "action_name": "释放超时占位车位",
+          "blocked": false,
+          "score_total": 56.16,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_PARKING_OVERSTAY",
+              "source_rule_id": "W07M02_RULE_OVERSTAY_FEE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "cost_avoidance",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_WRITE_REWARD_TERM",
+              "write_to": "DispatchActionContext.reward_terms.estimated_reward_CNY",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case_id": "W07M03_RESIDENTIAL_001",
+      "scene": "Residential",
+      "node_count": 6,
+      "edge_count": 5,
+      "candidate_action_count": 4,
+      "selected_action_id": "delay_to_valley",
+      "selected_is_best_feasible": true,
+      "case_issues": [],
+      "action_audit": [
+        {
+          "action_id": "charge_now",
+          "action_name": "立即充电至目标 SOC",
+          "blocked": false,
+          "score_total": 46.84,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_SOC_DEPARTURE_SAFE",
+              "source_rule_id": "W07M02_RULE_SOC_SAFE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "satisfy",
+              "issues": []
+            },
+            {
+              "shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING",
+              "source_rule_id": "W07M02_RULE_GREEN_CERT",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "carbon_reward",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_WRITE_COST_TERM",
+              "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_ADD_CARBON_REWARD",
+              "write_to": "DispatchActionContext.carbon_reward",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        },
+        {
+          "action_id": "delay_to_valley",
+          "action_name": "延迟至谷段充电",
+          "blocked": false,
+          "score_total": 66.57,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_STAY_WINDOW_AND_TARIFF",
+              "source_rule_id": "W07M02_RULE_VALLEY_CHARGE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "reward",
+              "issues": []
+            },
+            {
+              "shape_id": "SHAPE_STAY_WINDOW_AND_TARIFF",
+              "source_rule_id": "W07M02_RULE_VALLEY_CHARGE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "scene_bonus",
+              "issues": []
+            },
+            {
+              "shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING",
+              "source_rule_id": "W07M02_RULE_GREEN_CERT",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "carbon_reward",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_WRITE_COST_TERM",
+              "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_ADD_CARBON_REWARD",
+              "write_to": "DispatchActionContext.carbon_reward",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        },
+        {
+          "action_id": "v2g_peak_discharge",
+          "action_name": "高峰 V2G 放电响应",
+          "blocked": true,
+          "score_total": -999.0,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_SOC_DEPARTURE_SAFE",
+              "source_rule_id": "W07M02_RULE_SOC_SAFE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": false,
+              "effect": "block",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_BLOCK_ACTION",
+              "write_to": "DispatchActionContext.blocked",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        },
+        {
+          "action_id": "release_overstay_parking",
+          "action_name": "释放超时占位车位",
+          "blocked": false,
+          "score_total": 60.02,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_PARKING_OVERSTAY",
+              "source_rule_id": "W07M02_RULE_OVERSTAY_FEE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "cost_avoidance",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_WRITE_REWARD_TERM",
+              "write_to": "DispatchActionContext.reward_terms.estimated_reward_CNY",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case_id": "W07M03_HIGHWAY_001",
+      "scene": "Highway",
+      "node_count": 7,
+      "edge_count": 6,
+      "candidate_action_count": 5,
+      "selected_action_id": "safety_fast_charge",
+      "selected_is_best_feasible": true,
+      "case_issues": [],
+      "action_audit": [
+        {
+          "action_id": "charge_now",
+          "action_name": "立即充电至目标 SOC",
+          "blocked": false,
+          "score_total": -4.98,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_SOC_DEPARTURE_SAFE",
+              "source_rule_id": "W07M02_RULE_SOC_SAFE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "satisfy",
+              "issues": []
+            },
+            {
+              "shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING",
+              "source_rule_id": "W07M02_RULE_GREEN_CERT",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "carbon_reward",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_WRITE_COST_TERM",
+              "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_ADD_CARBON_REWARD",
+              "write_to": "DispatchActionContext.carbon_reward",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        },
+        {
+          "action_id": "delay_to_valley",
+          "action_name": "延迟至谷段充电",
+          "blocked": true,
+          "score_total": -999.0,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_SOC_DEPARTURE_SAFE",
+              "source_rule_id": "W07M02_RULE_SOC_SAFE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": false,
+              "effect": "block",
+              "issues": []
+            },
+            {
+              "shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING",
+              "source_rule_id": "W07M02_RULE_GREEN_CERT",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "carbon_reward",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_BLOCK_ACTION",
+              "write_to": "DispatchActionContext.blocked",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_COST_TERM",
+              "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_ADD_CARBON_REWARD",
+              "write_to": "DispatchActionContext.carbon_reward",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        },
+        {
+          "action_id": "v2g_peak_discharge",
+          "action_name": "高峰 V2G 放电响应",
+          "blocked": true,
+          "score_total": -999.0,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_SOC_DEPARTURE_SAFE",
+              "source_rule_id": "W07M02_RULE_SOC_SAFE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": false,
+              "effect": "block",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_BLOCK_ACTION",
+              "write_to": "DispatchActionContext.blocked",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        },
+        {
+          "action_id": "release_overstay_parking",
+          "action_name": "释放超时占位车位",
+          "blocked": false,
+          "score_total": 48.64,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_PARKING_OVERSTAY",
+              "source_rule_id": "W07M02_RULE_OVERSTAY_FEE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "cost_avoidance",
+              "issues": []
+            },
+            {
+              "shape_id": "SHAPE_SOC_DEPARTURE_SAFE",
+              "source_rule_id": "W07M02_RULE_SOC_SAFE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "priority_adjust",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_WRITE_REWARD_TERM",
+              "write_to": "DispatchActionContext.reward_terms.estimated_reward_CNY",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        },
+        {
+          "action_id": "safety_fast_charge",
+          "action_name": "安全优先快充至最低离站 SOC",
+          "blocked": false,
+          "score_total": 53.03,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_SOC_DEPARTURE_SAFE",
+              "source_rule_id": "W07M02_RULE_SOC_SAFE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "satisfy",
+              "issues": []
+            },
+            {
+              "shape_id": "SHAPE_SOC_DEPARTURE_SAFE",
+              "source_rule_id": "W07M02_RULE_SOC_SAFE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "scene_bonus",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_WRITE_COST_TERM",
+              "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        }
+      ]
+    },
+    {
+      "case_id": "W07M03_V2GPEAK_001",
+      "scene": "V2GPeak",
+      "node_count": 7,
+      "edge_count": 6,
+      "candidate_action_count": 4,
+      "selected_action_id": "v2g_peak_discharge",
+      "selected_is_best_feasible": true,
+      "case_issues": [],
+      "action_audit": [
+        {
+          "action_id": "charge_now",
+          "action_name": "立即充电至目标 SOC",
+          "blocked": false,
+          "score_total": 52.88,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_SOC_DEPARTURE_SAFE",
+              "source_rule_id": "W07M02_RULE_SOC_SAFE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "satisfy",
+              "issues": []
+            },
+            {
+              "shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING",
+              "source_rule_id": "W07M02_RULE_GREEN_CERT",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "carbon_reward",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_WRITE_COST_TERM",
+              "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_ADD_CARBON_REWARD",
+              "write_to": "DispatchActionContext.carbon_reward",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        },
+        {
+          "action_id": "delay_to_valley",
+          "action_name": "延迟至谷段充电",
+          "blocked": true,
+          "score_total": -999.0,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_SOC_DEPARTURE_SAFE",
+              "source_rule_id": "W07M02_RULE_SOC_SAFE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": false,
+              "effect": "block",
+              "issues": []
+            },
+            {
+              "shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING",
+              "source_rule_id": "W07M02_RULE_GREEN_CERT",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "carbon_reward",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_BLOCK_ACTION",
+              "write_to": "DispatchActionContext.blocked",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_COST_TERM",
+              "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_ADD_CARBON_REWARD",
+              "write_to": "DispatchActionContext.carbon_reward",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        },
+        {
+          "action_id": "v2g_peak_discharge",
+          "action_name": "高峰 V2G 放电响应",
+          "blocked": false,
+          "score_total": 84.52,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_V2G_SOC_AND_AUTH",
+              "source_rule_id": "W07M02_RULE_V2G_PEAK_REWARD",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "reward",
+              "issues": []
+            },
+            {
+              "shape_id": "SHAPE_DEMAND_RESPONSE_VALID_RATIO",
+              "source_rule_id": "W07M02_RULE_DR_VALID",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "satisfy",
+              "issues": []
+            },
+            {
+              "shape_id": "SHAPE_V2G_SOC_AND_AUTH",
+              "source_rule_id": "W07M02_RULE_V2G_PEAK_REWARD",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "scene_bonus",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_WRITE_REWARD_TERM",
+              "write_to": "DispatchActionContext.reward_terms.estimated_reward_CNY",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_MARK_SETTLEMENT_ELIGIBLE",
+              "write_to": "DemandResponseEvent.settlement_eligible",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        },
+        {
+          "action_id": "release_overstay_parking",
+          "action_name": "释放超时占位车位",
+          "blocked": false,
+          "score_total": 56.16,
+          "shape_audit": [
+            {
+              "shape_id": "SHAPE_PARKING_OVERSTAY",
+              "source_rule_id": "W07M02_RULE_OVERSTAY_FEE",
+              "known_shape": true,
+              "target_overlap": true,
+              "passed": true,
+              "effect": "cost_avoidance",
+              "issues": []
+            }
+          ],
+          "outcome_audit": [
+            {
+              "outcome_binding": "OUTCOME_WRITE_REWARD_TERM",
+              "write_to": "DispatchActionContext.reward_terms.estimated_reward_CNY",
+              "known_binding": true,
+              "issues": []
+            },
+            {
+              "outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE",
+              "write_to": "DispatchActionContext.score_total",
+              "known_binding": true,
+              "issues": []
+            }
+          ],
+          "issues": []
+        }
+      ]
+    }
+  ]
+}

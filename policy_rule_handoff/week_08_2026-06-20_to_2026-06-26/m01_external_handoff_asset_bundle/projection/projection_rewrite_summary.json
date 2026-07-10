@@ -1,0 +1,85 @@
+{
+  "bundle_counts": {
+    "outcomes": 79,
+    "policy_facts": 95,
+    "policy_rules": 79,
+    "shapes": 79
+  },
+  "callback_counts": {
+    "calculate_carbon_allowance_balance": 14,
+    "calculate_carbon_inclusion_reward": 10,
+    "calculate_green_certificate_settlement": 21,
+    "calculate_market_settlement_adjustment": 5,
+    "calculate_parking_overstay_fee": 10,
+    "calculate_policy_reward": 2,
+    "calculate_response_validity_and_settlement": 4,
+    "calculate_v2g_net_reward": 14,
+    "check_policy_eligibility": 5,
+    "check_v2g_dispatch_eligibility": 1,
+    "evaluate_policy_constraint": 5,
+    "update_reserve_capacity_requirement": 4
+  },
+  "created_at": "2026-06-17T13:26:05.594813+00:00",
+  "dispatch_interface_counts": {
+    "cost_terms": 9,
+    "eligibility_checks": 14,
+    "hard_constraints": 16,
+    "reward_terms": 21,
+    "settlement_terms": 30,
+    "state_updates": 5
+  },
+  "projection_status_counts": {
+    "direct_projection": 73,
+    "extension_needed": 22
+  },
+  "representative_projection_ids": [
+    "W07M02_PRJ_0002",
+    "W07M02_PRJ_0017",
+    "W07M02_PRJ_0050",
+    "W07M02_PRJ_0065",
+    "W07M02_PRJ_0075",
+    "W07M02_PRJ_0084"
+  ],
+  "rewritten_rule_type_counts": {
+    "PolicyFact": 16,
+    "PolicyRuleHard": 48,
+    "PolicyRuleSoft": 31
+  },
+  "source_card_type_counts": {
+    "PolicyFact": 26,
+    "PolicyRuleHard": 38,
+    "PolicyRuleSoft": 31
+  },
+  "source_library": "weekly_artifacts/week_07_2026-06-13_to_2026-06-19/m01_rule_library_300_alignment/stage1_rule_card_library_w07m01_supplement_95.csv",
+  "summary_id": "W07M02_SUPPLEMENT_PROJECTION_SUMMARY_001",
+  "target_entity_counts": {
+    "Aggregator": 26,
+    "CarbonAsset": 28,
+    "CarbonInclusionAsset": 10,
+    "DispatchPolicyProfile": 12,
+    "DistributedResource": 25,
+    "GreenCertificateAsset": 21,
+    "GreenPowerAsset": 21,
+    "MarketParticipant": 45,
+    "OwnerPreference": 22,
+    "PolicyAwareCharger": 35,
+    "PowerUser": 16,
+    "Station": 24,
+    "Vehicle": 48,
+    "VirtualPowerPlant": 51
+  },
+  "target_event_counts": {
+    "CarbonInclusionTransaction": 10,
+    "CarbonMarketTransaction": 28,
+    "ChargingEvent": 37,
+    "DemandResponseEvent": 26,
+    "DispatchPlanEvent": 38,
+    "GreenCertificateSettlementEvent": 21,
+    "GreenPowerTransaction": 21,
+    "MeasurementCurveEvent": 15,
+    "ParkingEvent": 24,
+    "SettlementResult": 58,
+    "V2GDischargeEvent": 25
+  },
+  "total_projection_cards": 95
+}

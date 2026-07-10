@@ -1,0 +1,893 @@
+{
+  "items": [
+    {
+      "callback_hint": {
+        "callback_name": "calculate_green_certificate_settlement",
+        "inputs": [
+          "target_entity_state",
+          "target_event_state",
+          "policy_signal",
+          "numeric_signals"
+        ],
+        "outputs": [
+          "policy_check_result",
+          "dispatch_cost_reward_or_state_update"
+        ]
+      },
+      "condition_if": "IF GreenPowerTransaction enters settlement, clearing, allowance compliance or subsidy calculation.",
+      "dispatch_interface": "settlement_terms",
+      "effect_then": "THEN calculate settlement or compliance result according to “绿证核算中，1个绿证单位对应1000千瓦时可再生能源电量。”；保留数值信号：1000千瓦时.",
+      "kg_projection": {
+        "outcomes": [
+          {
+            "callback_name": "calculate_green_certificate_settlement",
+            "message": "THEN calculate settlement or compliance result according to “绿证核算中，1个绿证单位对应1000千瓦时可再生能源电量。”；保留数值信号：1000千瓦时.",
+            "outcome_id": "W07M02_OUTCOME_0002",
+            "outcome_mode": "TRIGGER_CALLBACK",
+            "parameters": {
+              "dispatch_interface": "settlement_terms",
+              "numeric_signals": [
+                "1000千瓦时"
+              ],
+              "source_rule_id": "w07m01_supplement_002",
+              "target_entities": [
+                "GreenPowerAsset",
+                "GreenCertificateAsset",
+                "MarketParticipant"
+              ],
+              "target_events": [
+                "GreenPowerTransaction",
+                "GreenCertificateSettlementEvent",
+                "SettlementResult"
+              ]
+            }
+          }
+        ],
+        "policy_facts": [
+          {
+            "confidence": 0.85,
+            "effective_end": "",
+            "effective_start": "",
+            "fact_name": "单个绿证对应1000度可再生能源电量投影信号",
+            "field_mapping": {
+              "dispatch_interface": "settlement_terms",
+              "numeric_signals": [
+                "1000千瓦时"
+              ],
+              "policy_signal_id": "w07m01_supplement_002",
+              "policy_signal_title": "单个绿证对应1000度可再生能源电量",
+              "projection_status": "direct_projection",
+              "source_topic_bucket": "green_certificate"
+            },
+            "policy_id": "W07M02_FACT_0002",
+            "source_clause_text": "绿证核算中，1个绿证单位对应1000千瓦时可再生能源电量。",
+            "source_doc_id": "W07SRC002",
+            "target_filter": {
+              "scope": "national",
+              "source_doc_id": "W07SRC002"
+            },
+            "target_type": "SETTLEMENT_RESULT"
+          }
+        ],
+        "policy_rules": [
+          {
+            "confidence": 0.85,
+            "evaluation_mode": "all",
+            "outcome_binding_ids": [
+              "W07M02_OUTCOME_0002"
+            ],
+            "policy_id": "W07M02_RULE_0002",
+            "rule_name": "单个绿证对应1000度可再生能源电量增量调度投影规则",
+            "rule_strength": "HARD",
+            "shape_ids": [
+              "W07M02_SHAPE_0002"
+            ],
+            "source_clause_text": "绿证核算中，1个绿证单位对应1000千瓦时可再生能源电量。",
+            "source_doc_id": "W07SRC002",
+            "target_type": "SETTLEMENT_RESULT"
+          }
+        ],
+        "shapes": [
+          {
+            "conjunction": "all",
+            "description": "检查“单个绿证对应1000度可再生能源电量”对应的新增调度上下文是否已在图谱对象中记录。",
+            "field_checks": [
+              {
+                "field": "settlement_context_available",
+                "operator": "exists"
+              }
+            ],
+            "shape_id": "W07M02_SHAPE_0002",
+            "target_filter": {},
+            "target_type": "SETTLEMENT_RESULT",
+            "violation_message": "缺少执行“单个绿证对应1000度可再生能源电量”所需的新增图谱字段或事件上下文。"
+          }
+        ]
+      },
+      "manual_review_note": "Week07 增量补充规则按 Week06 投影 schema 改写；用于 300+ 规则库、图谱扩展和调度 demo。",
+      "numeric_signals": [
+        "1000千瓦时"
+      ],
+      "priority_tier": "S",
+      "projection_id": "W07M02_PRJ_0002",
+      "projection_status": "direct_projection",
+      "rewrite_confidence": 0.85,
+      "rewritten_rule_type": "PolicyRuleHard",
+      "schema_extension_hints": [
+        {
+          "blocker_reason": "新增规则涉及绿证、碳普惠、V2G、SOC、超时占位和需求响应结算，基础 KG 需要增量字段和 callback 承接。",
+          "candidate_name": "GreenPowerAsset",
+          "dispatch_relevance": "用于把“单个绿证对应1000度可再生能源电量”接入 settlement_terms 调度接口。",
+          "suggested_event_context": "GreenPowerTransaction",
+          "suggested_fields": {
+            "green_certificate_price": "float",
+            "green_certificate_quantity": "float",
+            "green_certificate_status": "string",
+            "settlement_applicable": "boolean",
+            "settlement_numeric_signals": "array<string>",
+            "settlement_rule_id": "string",
+            "settlement_source_doc_id": "string"
+          },
+          "suggested_host_entity": "GreenPowerAsset"
+        }
+      ],
+      "scope": "national",
+      "source_applicability_statement": "适用于将绿色电量转换为绿证数量，并进入绿证结算和绿色调度目标。",
+      "source_card_type": "PolicyFact",
+      "source_doc_id": "W07SRC002",
+      "source_rule_id": "w07m01_supplement_002",
+      "source_rule_text_canonical": "绿证核算中，1个绿证单位对应1000千瓦时可再生能源电量。",
+      "source_rule_title": "单个绿证对应1000度可再生能源电量",
+      "source_title": "可再生能源绿色电力证书全覆盖工作政策解读",
+      "target_entities": [
+        "GreenPowerAsset",
+        "GreenCertificateAsset",
+        "MarketParticipant"
+      ],
+      "target_events": [
+        "GreenPowerTransaction",
+        "GreenCertificateSettlementEvent",
+        "SettlementResult"
+      ],
+      "topic_bucket": "green_certificate"
+    },
+    {
+      "callback_hint": {
+        "callback_name": "calculate_carbon_allowance_balance",
+        "inputs": [
+          "target_entity_state",
+          "target_event_state",
+          "policy_signal",
+          "numeric_signals"
+        ],
+        "outputs": [
+          "policy_check_result",
+          "dispatch_cost_reward_or_state_update"
+        ]
+      },
+      "condition_if": "IF CarbonMarketTransaction enters settlement, clearing, allowance compliance or subsidy calculation.",
+      "dispatch_interface": "settlement_terms",
+      "effect_then": "THEN calculate settlement or compliance result according to “重点排放单位应根据核查后的年度排放结果，在规定时限内足额清缴碳排放配额。”.",
+      "kg_projection": {
+        "outcomes": [
+          {
+            "callback_name": "calculate_carbon_allowance_balance",
+            "message": "THEN calculate settlement or compliance result according to “重点排放单位应根据核查后的年度排放结果，在规定时限内足额清缴碳排放配额。”.",
+            "outcome_id": "W07M02_OUTCOME_0017",
+            "outcome_mode": "TRIGGER_CALLBACK",
+            "parameters": {
+              "dispatch_interface": "settlement_terms",
+              "numeric_signals": [],
+              "source_rule_id": "w07m01_supplement_017",
+              "target_entities": [
+                "CarbonAsset",
+                "MarketParticipant"
+              ],
+              "target_events": [
+                "CarbonMarketTransaction",
+                "SettlementResult"
+              ]
+            }
+          }
+        ],
+        "policy_facts": [
+          {
+            "confidence": 0.91,
+            "effective_end": "",
+            "effective_start": "",
+            "fact_name": "重点排放单位需足额清缴碳配额投影信号",
+            "field_mapping": {
+              "dispatch_interface": "settlement_terms",
+              "numeric_signals": [],
+              "policy_signal_id": "w07m01_supplement_017",
+              "policy_signal_title": "重点排放单位需足额清缴碳配额",
+              "projection_status": "direct_projection",
+              "source_topic_bucket": "carbon_market"
+            },
+            "policy_id": "W07M02_FACT_0017",
+            "source_clause_text": "重点排放单位应根据核查后的年度排放结果，在规定时限内足额清缴碳排放配额。",
+            "source_doc_id": "W07SRC003",
+            "target_filter": {
+              "scope": "national",
+              "source_doc_id": "W07SRC003"
+            },
+            "target_type": "SETTLEMENT_RESULT"
+          }
+        ],
+        "policy_rules": [
+          {
+            "confidence": 0.91,
+            "evaluation_mode": "all",
+            "outcome_binding_ids": [
+              "W07M02_OUTCOME_0017"
+            ],
+            "policy_id": "W07M02_RULE_0017",
+            "rule_name": "重点排放单位需足额清缴碳配额增量调度投影规则",
+            "rule_strength": "HARD",
+            "shape_ids": [
+              "W07M02_SHAPE_0017"
+            ],
+            "source_clause_text": "重点排放单位应根据核查后的年度排放结果，在规定时限内足额清缴碳排放配额。",
+            "source_doc_id": "W07SRC003",
+            "target_type": "SETTLEMENT_RESULT"
+          }
+        ],
+        "shapes": [
+          {
+            "conjunction": "all",
+            "description": "检查“重点排放单位需足额清缴碳配额”对应的新增调度上下文是否已在图谱对象中记录。",
+            "field_checks": [
+              {
+                "field": "settlement_context_available",
+                "operator": "exists"
+              }
+            ],
+            "shape_id": "W07M02_SHAPE_0017",
+            "target_filter": {},
+            "target_type": "SETTLEMENT_RESULT",
+            "violation_message": "缺少执行“重点排放单位需足额清缴碳配额”所需的新增图谱字段或事件上下文。"
+          }
+        ]
+      },
+      "manual_review_note": "Week07 增量补充规则按 Week06 投影 schema 改写；用于 300+ 规则库、图谱扩展和调度 demo。",
+      "numeric_signals": [],
+      "priority_tier": "S",
+      "projection_id": "W07M02_PRJ_0017",
+      "projection_status": "direct_projection",
+      "rewrite_confidence": 0.91,
+      "rewritten_rule_type": "PolicyRuleHard",
+      "schema_extension_hints": [
+        {
+          "blocker_reason": "新增规则涉及绿证、碳普惠、V2G、SOC、超时占位和需求响应结算，基础 KG 需要增量字段和 callback 承接。",
+          "candidate_name": "CarbonAsset",
+          "dispatch_relevance": "用于把“重点排放单位需足额清缴碳配额”接入 settlement_terms 调度接口。",
+          "suggested_event_context": "CarbonMarketTransaction",
+          "suggested_fields": {
+            "allowance_compliance_gap": "float",
+            "carbon_allowance_tCO2e": "float",
+            "settlement_applicable": "boolean",
+            "settlement_rule_id": "string",
+            "settlement_source_doc_id": "string",
+            "verified_emission_tCO2e": "float"
+          },
+          "suggested_host_entity": "CarbonAsset"
+        }
+      ],
+      "scope": "national",
+      "source_applicability_statement": "适用于 CarbonAsset 和 MarketParticipant 的履约约束。",
+      "source_card_type": "PolicyRuleHard",
+      "source_doc_id": "W07SRC003",
+      "source_rule_id": "w07m01_supplement_017",
+      "source_rule_text_canonical": "重点排放单位应根据核查后的年度排放结果，在规定时限内足额清缴碳排放配额。",
+      "source_rule_title": "重点排放单位需足额清缴碳配额",
+      "source_title": "碳排放权交易管理暂行条例",
+      "target_entities": [
+        "CarbonAsset",
+        "MarketParticipant"
+      ],
+      "target_events": [
+        "CarbonMarketTransaction",
+        "SettlementResult"
+      ],
+      "topic_bucket": "carbon_market"
+    },
+    {
+      "callback_hint": {
+        "callback_name": "calculate_response_validity_and_settlement",
+        "inputs": [
+          "target_entity_state",
+          "target_event_state",
+          "policy_signal",
+          "numeric_signals"
+        ],
+        "outputs": [
+          "policy_check_result",
+          "dispatch_cost_reward_or_state_update"
+        ]
+      },
+      "condition_if": "IF VirtualPowerPlant participates in DemandResponseEvent and the policy context is active.",
+      "dispatch_interface": "hard_constraints",
+      "effect_then": "THEN enforce the mandatory constraint described by “快速响应和实时响应场景中，实际调节量应按基准功率减实际测量负荷计算。”.",
+      "kg_projection": {
+        "outcomes": [
+          {
+            "callback_name": "calculate_response_validity_and_settlement",
+            "message": "THEN enforce the mandatory constraint described by “快速响应和实时响应场景中，实际调节量应按基准功率减实际测量负荷计算。”.",
+            "outcome_id": "W07M02_OUTCOME_0050",
+            "outcome_mode": "TRIGGER_CALLBACK",
+            "parameters": {
+              "dispatch_interface": "hard_constraints",
+              "numeric_signals": [],
+              "source_rule_id": "w07m01_supplement_050",
+              "target_entities": [
+                "VirtualPowerPlant",
+                "Aggregator",
+                "PowerUser",
+                "DistributedResource"
+              ],
+              "target_events": [
+                "DemandResponseEvent",
+                "SettlementResult",
+                "MeasurementCurveEvent",
+                "DispatchPlanEvent"
+              ]
+            }
+          }
+        ],
+        "policy_facts": [
+          {
+            "confidence": 0.88,
+            "effective_end": "",
+            "effective_start": "",
+            "fact_name": "虚拟电厂有效调节量按基准功率和实测负荷计算投影信号",
+            "field_mapping": {
+              "dispatch_interface": "hard_constraints",
+              "numeric_signals": [],
+              "policy_signal_id": "w07m01_supplement_050",
+              "policy_signal_title": "虚拟电厂有效调节量按基准功率和实测负荷计算",
+              "projection_status": "direct_projection",
+              "source_topic_bucket": "virtual_power_plant"
+            },
+            "policy_id": "W07M02_FACT_0050",
+            "source_clause_text": "快速响应和实时响应场景中，实际调节量应按基准功率减实际测量负荷计算。",
+            "source_doc_id": "W07SRC010",
+            "target_filter": {
+              "scope": "shanghai",
+              "source_doc_id": "W07SRC010"
+            },
+            "target_type": "DEMAND_RESPONSE_EVENT"
+          }
+        ],
+        "policy_rules": [
+          {
+            "confidence": 0.88,
+            "evaluation_mode": "all",
+            "outcome_binding_ids": [
+              "W07M02_OUTCOME_0050"
+            ],
+            "policy_id": "W07M02_RULE_0050",
+            "rule_name": "虚拟电厂有效调节量按基准功率和实测负荷计算增量调度投影规则",
+            "rule_strength": "HARD",
+            "shape_ids": [
+              "W07M02_SHAPE_0050"
+            ],
+            "source_clause_text": "快速响应和实时响应场景中，实际调节量应按基准功率减实际测量负荷计算。",
+            "source_doc_id": "W07SRC010",
+            "target_type": "DEMAND_RESPONSE_EVENT"
+          }
+        ],
+        "shapes": [
+          {
+            "conjunction": "all",
+            "description": "检查“虚拟电厂有效调节量按基准功率和实测负荷计算”对应的新增调度上下文是否已在图谱对象中记录。",
+            "field_checks": [
+              {
+                "field": "constraint_applicable",
+                "operator": "exists"
+              }
+            ],
+            "shape_id": "W07M02_SHAPE_0050",
+            "target_filter": {},
+            "target_type": "DEMAND_RESPONSE_EVENT",
+            "violation_message": "缺少执行“虚拟电厂有效调节量按基准功率和实测负荷计算”所需的新增图谱字段或事件上下文。"
+          }
+        ]
+      },
+      "manual_review_note": "Week07 增量补充规则按 Week06 投影 schema 改写；用于 300+ 规则库、图谱扩展和调度 demo。",
+      "numeric_signals": [],
+      "priority_tier": "S",
+      "projection_id": "W07M02_PRJ_0050",
+      "projection_status": "direct_projection",
+      "rewrite_confidence": 0.88,
+      "rewritten_rule_type": "PolicyRuleHard",
+      "schema_extension_hints": [
+        {
+          "blocker_reason": "新增规则涉及绿证、碳普惠、V2G、SOC、超时占位和需求响应结算，基础 KG 需要增量字段和 callback 承接。",
+          "candidate_name": "VirtualPowerPlant",
+          "dispatch_relevance": "用于把“虚拟电厂有效调节量按基准功率和实测负荷计算”接入 hard_constraints 调度接口。",
+          "suggested_event_context": "DemandResponseEvent",
+          "suggested_fields": {
+            "baseline_power_kW": "float",
+            "constraint_applicable": "boolean",
+            "constraint_rule_id": "string",
+            "constraint_source_doc_id": "string",
+            "effective_response_kW": "float",
+            "measured_load_kW": "float"
+          },
+          "suggested_host_entity": "VirtualPowerPlant"
+        }
+      ],
+      "scope": "shanghai",
+      "source_applicability_statement": "适用于 DemandResponseEvent 的响应量计算。",
+      "source_card_type": "PolicyRuleHard",
+      "source_doc_id": "W07SRC010",
+      "source_rule_id": "w07m01_supplement_050",
+      "source_rule_text_canonical": "快速响应和实时响应场景中，实际调节量应按基准功率减实际测量负荷计算。",
+      "source_rule_title": "虚拟电厂有效调节量按基准功率和实测负荷计算",
+      "source_title": "上海市松江区虚拟电厂精准响应管理办法（试行）",
+      "target_entities": [
+        "VirtualPowerPlant",
+        "Aggregator",
+        "PowerUser",
+        "DistributedResource"
+      ],
+      "target_events": [
+        "DemandResponseEvent",
+        "SettlementResult",
+        "MeasurementCurveEvent",
+        "DispatchPlanEvent"
+      ],
+      "topic_bucket": "virtual_power_plant"
+    },
+    {
+      "callback_hint": {
+        "callback_name": "calculate_parking_overstay_fee",
+        "inputs": [
+          "target_entity_state",
+          "target_event_state",
+          "policy_signal",
+          "numeric_signals"
+        ],
+        "outputs": [
+          "policy_check_result",
+          "dispatch_cost_reward_or_state_update"
+        ]
+      },
+      "condition_if": "IF dispatch scoring reads cost signals for Station/ChargingEvent.",
+      "dispatch_interface": "cost_terms",
+      "effect_then": "THEN use this rule as a cost or penalty term: “Tesla 车辆在开始计费后的20分钟内驶离充电车位时，不收取超时占用费。”；保留数值信号：20分钟.",
+      "kg_projection": {
+        "outcomes": [
+          {
+            "callback_name": "calculate_parking_overstay_fee",
+            "message": "THEN use this rule as a cost or penalty term: “Tesla 车辆在开始计费后的20分钟内驶离充电车位时，不收取超时占用费。”；保留数值信号：20分钟.",
+            "outcome_id": "W07M02_OUTCOME_0065",
+            "outcome_mode": "TRIGGER_CALLBACK",
+            "parameters": {
+              "dispatch_interface": "cost_terms",
+              "numeric_signals": [
+                "20分钟"
+              ],
+              "source_rule_id": "w07m01_supplement_065",
+              "target_entities": [
+                "Station",
+                "PolicyAwareCharger",
+                "Vehicle"
+              ],
+              "target_events": [
+                "ChargingEvent",
+                "ParkingEvent"
+              ]
+            }
+          }
+        ],
+        "policy_facts": [
+          {
+            "confidence": 0.87,
+            "effective_end": "",
+            "effective_start": "",
+            "fact_name": "特斯拉充满后20分钟内驶离免收超时费投影信号",
+            "field_mapping": {
+              "dispatch_interface": "cost_terms",
+              "numeric_signals": [
+                "20分钟"
+              ],
+              "policy_signal_id": "w07m01_supplement_065",
+              "policy_signal_title": "特斯拉充满后20分钟内驶离免收超时费",
+              "projection_status": "direct_projection",
+              "source_topic_bucket": "charging_operation"
+            },
+            "policy_id": "W07M02_FACT_0065",
+            "source_clause_text": "Tesla 车辆在开始计费后的20分钟内驶离充电车位时，不收取超时占用费。",
+            "source_doc_id": "W07SRC012",
+            "target_filter": {
+              "scope": "operator",
+              "source_doc_id": "W07SRC012"
+            },
+            "target_type": "PARKING"
+          }
+        ],
+        "policy_rules": [
+          {
+            "confidence": 0.87,
+            "evaluation_mode": "all",
+            "outcome_binding_ids": [
+              "W07M02_OUTCOME_0065"
+            ],
+            "policy_id": "W07M02_RULE_0065",
+            "rule_name": "特斯拉充满后20分钟内驶离免收超时费增量调度投影规则",
+            "rule_strength": "HARD",
+            "shape_ids": [
+              "W07M02_SHAPE_0065"
+            ],
+            "source_clause_text": "Tesla 车辆在开始计费后的20分钟内驶离充电车位时，不收取超时占用费。",
+            "source_doc_id": "W07SRC012",
+            "target_type": "PARKING"
+          }
+        ],
+        "shapes": [
+          {
+            "conjunction": "all",
+            "description": "检查“特斯拉充满后20分钟内驶离免收超时费”对应的新增调度上下文是否已在图谱对象中记录。",
+            "field_checks": [
+              {
+                "field": "cost_signal_available",
+                "operator": "exists"
+              }
+            ],
+            "shape_id": "W07M02_SHAPE_0065",
+            "target_filter": {},
+            "target_type": "PARKING",
+            "violation_message": "缺少执行“特斯拉充满后20分钟内驶离免收超时费”所需的新增图谱字段或事件上下文。"
+          }
+        ]
+      },
+      "manual_review_note": "Week07 增量补充规则按 Week06 投影 schema 改写；用于 300+ 规则库、图谱扩展和调度 demo。",
+      "numeric_signals": [
+        "20分钟"
+      ],
+      "priority_tier": "D",
+      "projection_id": "W07M02_PRJ_0065",
+      "projection_status": "direct_projection",
+      "rewrite_confidence": 0.87,
+      "rewritten_rule_type": "PolicyRuleHard",
+      "schema_extension_hints": [
+        {
+          "blocker_reason": "新增规则涉及绿证、碳普惠、V2G、SOC、超时占位和需求响应结算，基础 KG 需要增量字段和 callback 承接。",
+          "candidate_name": "Station",
+          "dispatch_relevance": "用于把“特斯拉充满后20分钟内驶离免收超时费”接入 cost_terms 调度接口。",
+          "suggested_event_context": "ChargingEvent",
+          "suggested_fields": {
+            "cost_applicable": "boolean",
+            "cost_numeric_signals": "array<string>",
+            "cost_rule_id": "string",
+            "cost_source_doc_id": "string",
+            "overstay_fee_cap_CNY": "float",
+            "overstay_fee_rate_CNY_per_min": "float",
+            "parking_overstay_minutes": "float"
+          },
+          "suggested_host_entity": "Station"
+        }
+      ],
+      "scope": "operator",
+      "source_applicability_statement": "适用于停车宽限期字段和超时费 callback。",
+      "source_card_type": "PolicyRuleHard",
+      "source_doc_id": "W07SRC012",
+      "source_rule_id": "w07m01_supplement_065",
+      "source_rule_text_canonical": "Tesla 车辆在开始计费后的20分钟内驶离充电车位时，不收取超时占用费。",
+      "source_rule_title": "特斯拉充满后20分钟内驶离免收超时费",
+      "source_title": "特斯拉超级充电站超时占用费",
+      "target_entities": [
+        "Station",
+        "PolicyAwareCharger",
+        "Vehicle"
+      ],
+      "target_events": [
+        "ChargingEvent",
+        "ParkingEvent"
+      ],
+      "topic_bucket": "charging_operation"
+    },
+    {
+      "callback_hint": {
+        "callback_name": "calculate_v2g_net_reward",
+        "inputs": [
+          "target_entity_state",
+          "target_event_state",
+          "policy_signal",
+          "numeric_signals"
+        ],
+        "outputs": [
+          "policy_check_result",
+          "dispatch_cost_reward_or_state_update"
+        ]
+      },
+      "condition_if": "IF Vehicle participates in ChargingEvent and the policy context is active.",
+      "dispatch_interface": "hard_constraints",
+      "effect_then": "THEN enforce the mandatory constraint described by “调度 V2G 放电时应保留车主出行所需 SOC 安全边界，低于安全边界的车辆不得继续放电。”.",
+      "kg_projection": {
+        "outcomes": [
+          {
+            "callback_name": "calculate_v2g_net_reward",
+            "message": "THEN enforce the mandatory constraint described by “调度 V2G 放电时应保留车主出行所需 SOC 安全边界，低于安全边界的车辆不得继续放电。”.",
+            "outcome_id": "W07M02_OUTCOME_0075",
+            "outcome_mode": "TRIGGER_CALLBACK",
+            "parameters": {
+              "dispatch_interface": "hard_constraints",
+              "numeric_signals": [],
+              "source_rule_id": "w07m01_supplement_075",
+              "target_entities": [
+                "Vehicle",
+                "PolicyAwareCharger",
+                "VirtualPowerPlant",
+                "OwnerPreference"
+              ],
+              "target_events": [
+                "ChargingEvent",
+                "V2GDischargeEvent",
+                "DispatchPlanEvent"
+              ]
+            }
+          }
+        ],
+        "policy_facts": [
+          {
+            "confidence": 0.67,
+            "effective_end": "",
+            "effective_start": "",
+            "fact_name": "V2G放电应保留车主出行SOC安全边界投影信号",
+            "field_mapping": {
+              "dispatch_interface": "hard_constraints",
+              "numeric_signals": [],
+              "policy_signal_id": "w07m01_supplement_075",
+              "policy_signal_title": "V2G放电应保留车主出行SOC安全边界",
+              "projection_status": "direct_projection",
+              "source_topic_bucket": "v2g_operation"
+            },
+            "policy_id": "W07M02_FACT_0075",
+            "source_clause_text": "调度 V2G 放电时应保留车主出行所需 SOC 安全边界，低于安全边界的车辆不得继续放电。",
+            "source_doc_id": "W07SRC014",
+            "target_filter": {
+              "scope": "operator",
+              "source_doc_id": "W07SRC014"
+            },
+            "target_type": "CHARGER"
+          }
+        ],
+        "policy_rules": [
+          {
+            "confidence": 0.67,
+            "evaluation_mode": "all",
+            "outcome_binding_ids": [
+              "W07M02_OUTCOME_0075"
+            ],
+            "policy_id": "W07M02_RULE_0075",
+            "rule_name": "V2G放电应保留车主出行SOC安全边界增量调度投影规则",
+            "rule_strength": "SOFT",
+            "shape_ids": [
+              "W07M02_SHAPE_0075"
+            ],
+            "source_clause_text": "调度 V2G 放电时应保留车主出行所需 SOC 安全边界，低于安全边界的车辆不得继续放电。",
+            "source_doc_id": "W07SRC014",
+            "target_type": "CHARGER"
+          }
+        ],
+        "shapes": [
+          {
+            "conjunction": "all",
+            "description": "检查“V2G放电应保留车主出行SOC安全边界”对应的新增调度上下文是否已在图谱对象中记录。",
+            "field_checks": [
+              {
+                "field": "constraint_applicable",
+                "operator": "exists"
+              }
+            ],
+            "shape_id": "W07M02_SHAPE_0075",
+            "target_filter": {},
+            "target_type": "CHARGER",
+            "violation_message": "缺少执行“V2G放电应保留车主出行SOC安全边界”所需的新增图谱字段或事件上下文。"
+          }
+        ]
+      },
+      "manual_review_note": "Week07 增量补充规则按 Week06 投影 schema 改写；用于 300+ 规则库、图谱扩展和调度 demo。",
+      "numeric_signals": [],
+      "priority_tier": "D",
+      "projection_id": "W07M02_PRJ_0075",
+      "projection_status": "direct_projection",
+      "rewrite_confidence": 0.67,
+      "rewritten_rule_type": "PolicyRuleSoft",
+      "schema_extension_hints": [
+        {
+          "blocker_reason": "新增规则涉及绿证、碳普惠、V2G、SOC、超时占位和需求响应结算，基础 KG 需要增量字段和 callback 承接。",
+          "candidate_name": "Vehicle",
+          "dispatch_relevance": "用于把“V2G放电应保留车主出行SOC安全边界”接入 hard_constraints 调度接口。",
+          "suggested_event_context": "ChargingEvent",
+          "suggested_fields": {
+            "constraint_applicable": "boolean",
+            "constraint_rule_id": "string",
+            "constraint_source_doc_id": "string",
+            "current_soc": "float",
+            "expected_departure_time": "datetime",
+            "minimum_departure_soc": "float",
+            "supports_v2g": "boolean",
+            "v2g_available_power_kW": "float"
+          },
+          "suggested_host_entity": "Vehicle"
+        }
+      ],
+      "scope": "operator",
+      "source_applicability_statement": "适用于 V2G 调度硬约束和用户体验约束。",
+      "source_card_type": "PolicyRuleSoft",
+      "source_doc_id": "W07SRC014",
+      "source_rule_id": "w07m01_supplement_075",
+      "source_rule_text_canonical": "调度 V2G 放电时应保留车主出行所需 SOC 安全边界，低于安全边界的车辆不得继续放电。",
+      "source_rule_title": "V2G放电应保留车主出行SOC安全边界",
+      "source_title": "V2G车网互动收益案例",
+      "target_entities": [
+        "Vehicle",
+        "PolicyAwareCharger",
+        "VirtualPowerPlant",
+        "OwnerPreference"
+      ],
+      "target_events": [
+        "ChargingEvent",
+        "V2GDischargeEvent",
+        "DispatchPlanEvent"
+      ],
+      "topic_bucket": "v2g_operation"
+    },
+    {
+      "callback_hint": {
+        "callback_name": "calculate_green_certificate_settlement",
+        "inputs": [
+          "target_entity_state",
+          "target_event_state",
+          "policy_signal",
+          "numeric_signals"
+        ],
+        "outputs": [
+          "policy_check_result",
+          "dispatch_cost_reward_or_state_update"
+        ]
+      },
+      "condition_if": "IF GreenPowerAsset provides flexibility, green value, carbon value or V2G service in GreenPowerTransaction.",
+      "dispatch_interface": "reward_terms",
+      "effect_then": "THEN convert this rule into reward, subsidy, priority score or green preference: “当调度动作产生可核算绿证收益时，可将绿证收益作为成本抵扣项计入目标函数。”.",
+      "kg_projection": {
+        "outcomes": [
+          {
+            "callback_name": null,
+            "message": "THEN convert this rule into reward, subsidy, priority score or green preference: “当调度动作产生可核算绿证收益时，可将绿证收益作为成本抵扣项计入目标函数。”.",
+            "outcome_id": "W07M02_OUTCOME_0084",
+            "outcome_mode": "REWARD_BONUS",
+            "parameters": {
+              "dispatch_interface": "reward_terms",
+              "numeric_signals": [],
+              "source_rule_id": "w07m01_supplement_084",
+              "target_entities": [
+                "GreenPowerAsset",
+                "GreenCertificateAsset",
+                "MarketParticipant",
+                "DispatchPolicyProfile",
+                "Vehicle",
+                "VirtualPowerPlant"
+              ],
+              "target_events": [
+                "GreenPowerTransaction",
+                "GreenCertificateSettlementEvent",
+                "SettlementResult",
+                "DispatchPlanEvent"
+              ]
+            },
+            "score_delta": 0.08
+          }
+        ],
+        "policy_facts": [
+          {
+            "confidence": 0.62,
+            "effective_end": "",
+            "effective_start": "",
+            "fact_name": "绿证收益可抵消部分调度成本投影信号",
+            "field_mapping": {
+              "dispatch_interface": "reward_terms",
+              "numeric_signals": [],
+              "policy_signal_id": "w07m01_supplement_084",
+              "policy_signal_title": "绿证收益可抵消部分调度成本",
+              "projection_status": "direct_projection",
+              "source_topic_bucket": "dispatch_heuristic"
+            },
+            "policy_id": "W07M02_FACT_0084",
+            "source_clause_text": "当调度动作产生可核算绿证收益时，可将绿证收益作为成本抵扣项计入目标函数。",
+            "source_doc_id": "W07SRC015",
+            "target_filter": {
+              "scope": "experience",
+              "source_doc_id": "W07SRC015"
+            },
+            "target_type": "GREEN_CERTIFICATE_SETTLEMENT_EVENT"
+          }
+        ],
+        "policy_rules": [
+          {
+            "confidence": 0.62,
+            "evaluation_mode": "all",
+            "outcome_binding_ids": [
+              "W07M02_OUTCOME_0084"
+            ],
+            "policy_id": "W07M02_RULE_0084",
+            "rule_name": "绿证收益可抵消部分调度成本增量调度投影规则",
+            "rule_strength": "SOFT",
+            "shape_ids": [
+              "W07M02_SHAPE_0084"
+            ],
+            "source_clause_text": "当调度动作产生可核算绿证收益时，可将绿证收益作为成本抵扣项计入目标函数。",
+            "source_doc_id": "W07SRC015",
+            "target_type": "GREEN_CERTIFICATE_SETTLEMENT_EVENT"
+          }
+        ],
+        "shapes": [
+          {
+            "conjunction": "all",
+            "description": "检查“绿证收益可抵消部分调度成本”对应的新增调度上下文是否已在图谱对象中记录。",
+            "field_checks": [
+              {
+                "field": "reward_signal_available",
+                "operator": "exists"
+              }
+            ],
+            "shape_id": "W07M02_SHAPE_0084",
+            "target_filter": {},
+            "target_type": "GREEN_CERTIFICATE_SETTLEMENT_EVENT",
+            "violation_message": "缺少执行“绿证收益可抵消部分调度成本”所需的新增图谱字段或事件上下文。"
+          }
+        ]
+      },
+      "manual_review_note": "Week07 增量补充规则按 Week06 投影 schema 改写；用于 300+ 规则库、图谱扩展和调度 demo。",
+      "numeric_signals": [],
+      "priority_tier": "D",
+      "projection_id": "W07M02_PRJ_0084",
+      "projection_status": "direct_projection",
+      "rewrite_confidence": 0.62,
+      "rewritten_rule_type": "PolicyRuleSoft",
+      "schema_extension_hints": [
+        {
+          "blocker_reason": "新增规则涉及绿证、碳普惠、V2G、SOC、超时占位和需求响应结算，基础 KG 需要增量字段和 callback 承接。",
+          "candidate_name": "GreenPowerAsset",
+          "dispatch_relevance": "用于把“绿证收益可抵消部分调度成本”接入 reward_terms 调度接口。",
+          "suggested_event_context": "GreenPowerTransaction",
+          "suggested_fields": {
+            "green_certificate_price": "float",
+            "green_certificate_quantity": "float",
+            "green_certificate_status": "string",
+            "reward_applicable": "boolean",
+            "reward_rule_id": "string",
+            "reward_source_doc_id": "string"
+          },
+          "suggested_host_entity": "GreenPowerAsset"
+        }
+      ],
+      "scope": "experience",
+      "source_applicability_statement": "适用于 GreenPowerTransaction 与调度收益耦合。",
+      "source_card_type": "PolicyRuleSoft",
+      "source_doc_id": "W07SRC015",
+      "source_rule_id": "w07m01_supplement_084",
+      "source_rule_text_canonical": "当调度动作产生可核算绿证收益时，可将绿证收益作为成本抵扣项计入目标函数。",
+      "source_rule_title": "绿证收益可抵消部分调度成本",
+      "source_title": "EV-VPP 经验性调度规则补充",
+      "target_entities": [
+        "GreenPowerAsset",
+        "GreenCertificateAsset",
+        "MarketParticipant",
+        "DispatchPolicyProfile",
+        "Vehicle",
+        "VirtualPowerPlant"
+      ],
+      "target_events": [
+        "GreenPowerTransaction",
+        "GreenCertificateSettlementEvent",
+        "SettlementResult",
+        "DispatchPlanEvent"
+      ],
+      "topic_bucket": "dispatch_heuristic"
+    }
+  ]
+}

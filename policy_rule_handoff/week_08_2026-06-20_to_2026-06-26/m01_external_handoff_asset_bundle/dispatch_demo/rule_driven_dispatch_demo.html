@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Week07 M03 EV-VPP 图谱规则调度 Demo</title>
+  <style>
+    :root {
+      --ink: #102325;
+      --muted: #647577;
+      --paper: #f5efe4;
+      --card: rgba(255, 255, 255, .78);
+      --line: rgba(16, 35, 37, .14);
+      --green: #197a55;
+      --teal: #1c8a8a;
+      --blue: #245f91;
+      --amber: #c87924;
+      --red: #b24a3e;
+      --shadow: 0 28px 90px rgba(20, 41, 45, .18);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Avenir Next", "Trebuchet MS", "Noto Sans SC", sans-serif;
+      background:
+        radial-gradient(circle at 8% 10%, rgba(255, 206, 126, .46), transparent 28rem),
+        radial-gradient(circle at 82% 4%, rgba(54, 143, 132, .34), transparent 26rem),
+        radial-gradient(circle at 78% 88%, rgba(36, 95, 145, .16), transparent 25rem),
+        linear-gradient(135deg, #f7f0e3 0%, #eaf2ed 48%, #f6ead8 100%);
+    }
+    header {
+      padding: 44px min(5vw, 64px) 20px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    h1 {
+      margin: 0;
+      max-width: 1000px;
+      font-size: clamp(36px, 5.6vw, 78px);
+      line-height: .95;
+      letter-spacing: -.06em;
+    }
+    .lead {
+      max-width: 920px;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.75;
+    }
+    .panel, .sidebar, .stage, .runtime-card, .rule-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.74);
+      border-radius: 30px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+    .panel {
+      padding: 22px;
+      display: grid;
+      gap: 14px;
+    }
+    .kpi {
+      padding: 17px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(25,122,85,.12), rgba(36,95,145,.10));
+      border: 1px solid var(--line);
+    }
+    .kpi span, .eyebrow, .mini-label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .kpi b {
+      display: block;
+      margin-top: 7px;
+      font-size: 28px;
+    }
+    main {
+      padding: 10px min(5vw, 64px) 64px;
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .sidebar {
+      position: sticky;
+      top: 18px;
+      padding: 18px;
+    }
+    .case-button {
+      width: 100%;
+      margin: 8px 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.58);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+    .case-button:hover { transform: translateY(-1px); }
+    .case-button.active {
+      color: white;
+      background: linear-gradient(135deg, #153d3d, #197a55);
+      border-color: rgba(255,255,255,.35);
+    }
+    .case-button strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+    .case-button small { color: inherit; opacity: .78; }
+    .stage {
+      min-height: 720px;
+      overflow: hidden;
+    }
+    .stage-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
+      gap: 24px;
+      padding: clamp(22px, 4vw, 36px);
+      background: linear-gradient(135deg, rgba(255,255,255,.62), rgba(232,244,239,.52));
+      border-bottom: 1px solid var(--line);
+    }
+    h2 {
+      margin: 8px 0 10px;
+      font-size: clamp(26px, 3.2vw, 42px);
+      letter-spacing: -.04em;
+    }
+    .summary-text {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .decision {
+      padding: 22px;
+      border-radius: 25px;
+      color: white;
+      background: linear-gradient(135deg, #123b3d, #197a55);
+      box-shadow: 0 18px 44px rgba(25, 122, 85, .23);
+    }
+    .decision span { color: rgba(255,255,255,.70); }
+    .decision strong {
+      display: block;
+      margin: 11px 0 8px;
+      font-size: 24px;
+      line-height: 1.2;
+    }
+    .decision em { font-style: normal; color: rgba(255,255,255,.82); }
+    .content {
+      padding: clamp(20px, 3vw, 32px);
+      display: grid;
+      gap: 22px;
+    }
+    .state-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(120px, 1fr));
+      gap: 12px;
+    }
+    .state-grid div, .node, .edge, .action-card, .trace-box, .pipeline-step {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.56);
+      border-radius: 18px;
+    }
+    .state-grid div { padding: 14px; }
+    .state-grid b {
+      display: block;
+      margin-top: 7px;
+      font-size: 16px;
+    }
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 12px;
+    }
+    .section-title h3 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -.02em;
+    }
+    .section-title p {
+      margin: 0;
+      max-width: 680px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(120px, 1fr));
+      gap: 10px;
+    }
+    .pipeline-step {
+      padding: 13px;
+      min-height: 96px;
+      position: relative;
+    }
+    .pipeline-step b {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      margin-bottom: 8px;
+      border-radius: 50%;
+      color: white;
+      background: var(--blue);
+      font-size: 13px;
+    }
+    .pipeline-step span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .kg-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(260px, .75fr);
+      gap: 14px;
+    }
+    .nodes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .node {
+      padding: 15px;
+      position: relative;
+      overflow: hidden;
+    }
+    .node::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 5px;
+      background: linear-gradient(var(--green), var(--blue));
+    }
+    .node h4, .action-card h4, .rule-card h4 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .node .type {
+      display: inline-block;
+      margin: 8px 0;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(28,138,138,.12);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .field-list {
+      display: grid;
+      gap: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .edges {
+      display: grid;
+      gap: 9px;
+      align-content: start;
+    }
+    .edge {
+      padding: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .edge b {
+      color: var(--ink);
+      font-size: 13px;
+    }
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .action-card {
+      padding: 15px;
+      cursor: pointer;
+      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+    .action-card:hover { transform: translateY(-1px); }
+    .action-card.active {
+      border-color: rgba(25,122,85,.50);
+      background: rgba(232, 248, 240, .78);
+    }
+    .action-card.blocked {
+      background: rgba(178, 74, 62, .08);
+      opacity: .72;
+    }
+    .action-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .score {
+      flex: 0 0 auto;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: white;
+      background: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .blocked .score { background: var(--red); }
+    .metric {
+      display: grid;
+      grid-template-columns: 46px 40px 1fr;
+      gap: 7px;
+      align-items: center;
+      margin: 9px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .metric i {
+      display: block;
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--amber), var(--green));
+    }
+    .money {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .trace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+    }
+    .trace-box {
+      padding: 16px;
+    }
+    .trace-box h4 {
+      margin: 0 0 10px;
+      font-size: 17px;
+    }
+    .check, .write, .hit {
+      padding: 11px;
+      margin: 9px 0;
+      border-radius: 14px;
+      background: rgba(255,255,255,.58);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .check.pass { border-color: rgba(25,122,85,.28); }
+    .check.fail { border-color: rgba(178,74,62,.35); background: rgba(178,74,62,.07); }
+    .tag {
+      display: inline-block;
+      margin: 0 6px 6px 0;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(36,95,145,.11);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .rules {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .rule-card {
+      padding: 16px;
+    }
+    .rule-card p {
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 13px;
+    }
+    .source-policy_library { background: rgba(25,122,85,.12); color: var(--green); }
+    .source-operator_rule { background: rgba(200,121,36,.14); color: var(--amber); }
+    .source-engineering_heuristic { background: rgba(36,95,145,.12); color: var(--blue); }
+    details {
+      color: var(--muted);
+    }
+    pre {
+      overflow: auto;
+      max-height: 380px;
+      padding: 18px;
+      border-radius: 18px;
+      background: #102325;
+      color: #e9f6ef;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    @media (max-width: 1280px) {
+      main, .hero, .stage-head, .kg-grid, .trace-grid { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .state-grid, .nodes, .action-grid, .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      header { padding-top: 30px; }
+      .state-grid, .nodes, .action-grid, .rules, .pipeline { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Week07 M03 · KG Runtime Slice</p>
+        <h1>规则在图谱中运行，并驱动 EV-VPP 协同调度</h1>
+        <p class="lead">本 demo 将 EV 充电事件映射为图谱对象，再把规则库中的 PolicyRule、运营规则和工程约束转换为 Shape 检查与 OutcomeBinding 写回，展示一次候选动作从生成、校验、评分到选择的完整静态运行切片。</p>
+      </div>
+      <aside class="panel">
+        <div class="kpi"><span>调度案例</span><b id="kpi-case">0</b></div>
+        <div class="kpi"><span>候选动作</span><b id="kpi-action">0</b></div>
+        <div class="kpi"><span>规则信号</span><b id="kpi-rule">0</b></div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+      <p class="eyebrow">Scenarios</p>
+      <div id="case-list"></div>
+      <details>
+        <summary>完整 JSON 数据</summary>
+        <pre id="json-view"></pre>
+      </details>
+    </aside>
+
+    <section class="stage">
+      <div class="stage-head">
+        <div>
+          <p class="eyebrow" id="case-scene"></p>
+          <h2 id="case-title"></h2>
+          <p class="summary-text" id="case-summary"></p>
+        </div>
+        <div class="decision">
+          <span>推荐调度动作</span>
+          <strong id="selected-action"></strong>
+          <em id="selected-score"></em>
+        </div>
+      </div>
+
+      <div class="content">
+        <section>
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Event State</p>
+              <h3>调度事件背景</h3>
+            </div>
+            <p>从 dataset_build 的 EV 事件字段中读取车辆、站点、充电和停车状态，作为图谱运行时的输入状态。</p>
+          </div>
+          <div class="state-grid" id="state-grid"></div>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Runtime Pipeline</p>
+              <h3>规则在图谱中运行</h3>
+            </div>
+            <p>当前页面是静态原型，但数据结构按后续动态图谱 runtime 组织：对象映射、动作上下文、规则筛选、Shape 检查、Outcome 写回和调度选择。</p>
+          </div>
+          <div class="pipeline" id="pipeline"></div>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">KG Runtime View</p>
+              <h3>图谱对象与关系</h3>
+            </div>
+            <p>每个案例都生成 Vehicle、Station、Charger、ChargingEvent、ParkingEvent、DispatchPolicyProfile 等对象；规则按目标对象和动作接口被筛选。</p>
+          </div>
+          <div class="kg-grid">
+            <div class="nodes" id="kg-nodes"></div>
+            <div class="edges" id="kg-edges"></div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Candidate Actions</p>
+              <h3>候选动作评分</h3>
+            </div>
+            <p>点击任一候选动作，可查看其命中的规则、Shape 检查和 OutcomeBinding 写回结果。硬约束失败的动作会被 blocked，不参与最终推荐。</p>
+          </div>
+          <div class="action-grid" id="action-grid"></div>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Shape & OutcomeBinding</p>
+              <h3>当前动作运行轨迹</h3>
+            </div>
+            <p>调度评分不是要求所有规则共用一个公式；规则先写入成本、收益、阻断、结算资格或低碳奖励，再由调度器统一聚合。</p>
+          </div>
+          <div class="trace-grid">
+            <div class="trace-box">
+              <h4>规则命中</h4>
+              <div id="rule-hits"></div>
+            </div>
+            <div class="trace-box">
+              <h4>Shape 检查</h4>
+              <div id="shape-checks"></div>
+            </div>
+            <div class="trace-box">
+              <h4>OutcomeBinding 写回</h4>
+              <div id="outcome-writes"></div>
+            </div>
+            <div class="trace-box">
+              <h4>动作上下文</h4>
+              <div id="action-context"></div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <div>
+              <p class="eyebrow">Policy Rules</p>
+              <h3>参与调度的规则来源</h3>
+            </div>
+            <p>本 demo 不是将 300+ 条规则全部运行，而是选取已投影规则、运营规则和必要工程约束组成调度切片；后续可按 target object 和 dispatch interface 扩展筛选。</p>
+          </div>
+          <div class="rules" id="rules"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script id="demo-data" type="application/json">{"demo_id": "W07M03_RULE_DRIVEN_DISPATCH_DEMO", "scoring_weights": {"economic": 0.32, "grid_support": 0.26, "carbon_reduction": 0.22, "user_comfort": 0.14, "policy_bonus": 0.06}, "policy_signals": [{"rule_id": "W07M02_RULE_SOC_SAFE", "title": "离站 SOC 安全边界", "effect_type": "hard_constraint", "target": "Vehicle / V2GDischargeEvent", "explanation": "若预计离站 SOC 低于最低安全边界，则禁止继续放电或过度延迟充电。", "source_category": "engineering_heuristic", "source_basis": "Week07 新增经验性调度规则，用于补足车主出行安全约束。", "projection_asset": "PolicyRule + Shape", "shape_id": "SHAPE_SOC_DEPARTURE_SAFE", "outcome_binding": "OUTCOME_BLOCK_ACTION"}, {"rule_id": "W07M02_RULE_VALLEY_CHARGE", "title": "低谷时段优先充电", "effect_type": "reward_term", "target": "ChargingEvent", "explanation": "当车辆停留时间允许时，延迟到谷段充电可降低购电成本并减轻峰段负荷。", "source_category": "policy_library", "source_basis": "来自分时电价、需求侧管理和削峰填谷相关规则的调度化改写。", "projection_asset": "PolicyFact + PolicyRuleSoft", "shape_id": "SHAPE_STAY_WINDOW_AND_TARIFF", "outcome_binding": "OUTCOME_ADD_COST_REDUCTION_REWARD"}, {"rule_id": "W07M02_RULE_V2G_PEAK_REWARD", "title": "高峰 V2G 放电收益", "effect_type": "reward_term", "target": "V2GDischargeEvent", "explanation": "车辆具备授权和 SOC 余量时，可在高峰释放电量获得放电收益。", "source_category": "operator_rule", "source_basis": "来自 V2G 运营结算和车网互动示范收益规则的调度化改写。", "projection_asset": "PolicyRule + OutcomeBinding", "shape_id": "SHAPE_V2G_SOC_AND_AUTH", "outcome_binding": "OUTCOME_CALCULATE_V2G_REWARD"}, {"rule_id": "W07M02_RULE_DR_VALID", "title": "需求响应有效性", "effect_type": "hard_constraint", "target": "DemandResponseEvent", "explanation": "实际调节量处于应约量 70%-130% 区间时，响应可进入结算。", "source_category": "policy_library", "source_basis": "来自需求响应有效调节量与结算条件相关政策规则。", "projection_asset": "PolicyRuleHard + Shape", "shape_id": "SHAPE_DEMAND_RESPONSE_VALID_RATIO", "outcome_binding": "OUTCOME_MARK_SETTLEMENT_ELIGIBLE"}, {"rule_id": "W07M02_RULE_OVERSTAY_FEE", "title": "充满后超时占位惩罚", "effect_type": "cost_term", "target": "ParkingEvent", "explanation": "车辆达到目标 SOC 后继续占位时，调度应优先释放车位或计入占位成本。", "source_category": "operator_rule", "source_basis": "来自充电运营平台超时占位费、停车周转规则。", "projection_asset": "PolicyRuleHard + OutcomeBinding", "shape_id": "SHAPE_PARKING_OVERSTAY", "outcome_binding": "OUTCOME_CALCULATE_OVERSTAY_COST"}, {"rule_id": "W07M02_RULE_GREEN_CERT", "title": "绿证与低碳收益", "effect_type": "carbon_reward", "target": "GreenCertificateAsset / DispatchPolicyProfile", "explanation": "绿色电量可折算为绿证或低碳收益，进入调度奖励项。", "source_category": "policy_library", "source_basis": "来自绿证、绿电交易和碳收益相关规则的调度化改写。", "projection_asset": "PolicyFact + OutcomeBinding", "shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING", "outcome_binding": "OUTCOME_ADD_CARBON_REWARD"}], "cases": [{"case_id": "W07M03_OFFICE_001", "scene": "Office", "case_title": "办公区长停留车辆参与午间削峰", "station": {"station_name": "办公园区 VPP 聚合站", "station_type": "办公区公共充电站", "grid_status": "午间负荷上升，晚高峰前需要保留部分可调容量", "carbon_intensity": 0.62, "demand_response_active": true, "target_response_kW": 40.0, "actual_response_kW": 38.0}, "vehicle_state": {"episode_id": "1", "charger_id": "1", "time_of_day": "10:16", "battery_capacity_kWh": 70.0, "current_soc_percent": 45.49, "target_soc_percent": 100.0, "minimum_departure_soc_percent": 55.0, "planned_stay_h": 8.78, "actual_stay_h": 3.22, "parking_grace_h": 8.0, "rated_power_kW": 60.0, "tariff_CNY_per_kWh": 1.36, "energy_gap_kWh": 38.16, "overstay_minutes": 164.8, "weather_code": 2, "human_interference_flag": 0, "departure_code": 1}, "kg_runtime_view": {"nodes": [{"id": "veh:w07m03_office_001", "type": "Vehicle", "label": "EV 1", "fields": {"current_soc_percent": 45.49, "target_soc_percent": 100.0, "minimum_departure_soc_percent": 55.0, "battery_capacity_kWh": 70.0}}, {"id": "station:w07m03_office_001", "type": "Station", "label": "办公园区 VPP 聚合站", "fields": {"station_type": "办公区公共充电站", "carbon_intensity": 0.62, "grid_status": "午间负荷上升，晚高峰前需要保留部分可调容量"}}, {"id": "charger:w07m03_office_001", "type": "Charger", "label": "Charger 1", "fields": {"rated_power_kW": 60.0, "tariff_CNY_per_kWh": 1.36}}, {"id": "event:charging:w07m03_office_001", "type": "ChargingEvent", "label": "ChargingEvent", "fields": {"time_of_day": "10:16", "planned_stay_h": 8.78, "energy_gap_kWh": 38.16}}, {"id": "event:parking:w07m03_office_001", "type": "ParkingEvent", "label": "ParkingEvent", "fields": {"parking_grace_h": 8.0, "overstay_minutes": 164.8}}, {"id": "profile:w07m03_office_001", "type": "DispatchPolicyProfile", "label": "多目标调度画像", "fields": {"economic_weight": 0.32, "grid_support_weight": 0.26, "carbon_weight": 0.22, "comfort_weight": 0.14, "policy_weight": 0.06}}, {"id": "event:dr:w07m03_office_001", "type": "DemandResponseEvent", "label": "DemandResponseEvent", "fields": {"target_response_kW": 40.0, "actual_response_kW": 38.0, "response_ratio": 0.95}}], "edges": [{"source": "veh:w07m03_office_001", "relation": "uses", "target": "charger:w07m03_office_001"}, {"source": "charger:w07m03_office_001", "relation": "located_at", "target": "station:w07m03_office_001"}, {"source": "event:charging:w07m03_office_001", "relation": "for_vehicle", "target": "veh:w07m03_office_001"}, {"source": "event:parking:w07m03_office_001", "relation": "after_or_during", "target": "event:charging:w07m03_office_001"}, {"source": "profile:w07m03_office_001", "relation": "controls_scoring_for", "target": "event:charging:w07m03_office_001"}, {"source": "event:dr:w07m03_office_001", "relation": "requests_flexibility_from", "target": "station:w07m03_office_001"}]}, "runtime_pipeline": ["dataset_build EV 事件字段读取", "映射为 Vehicle / Charger / ChargingEvent / ParkingEvent 等图谱对象", "为每个候选动作生成 DispatchActionContext", "按目标对象和调度接口筛选 PolicyRule 与 Shape", "执行 Shape 字段检查并标记 blocked 或 passed", "触发 OutcomeBinding 写回成本、收益、结算资格和多目标评分", "调度器选择未被硬约束阻断且综合评分最高的动作"], "candidate_actions": [{"action_id": "charge_now", "action_name": "立即充电至目标 SOC", "action_type": "charge", "action_context": {"action_id": "charge_now", "action_type": "charge", "target_event_types": ["ChargingEvent"], "candidate_fields": {"energy_kWh": 38.16, "delay_hours": 0.0, "discharge_kWh": 0.0, "release_minutes": 0.0, "projected_soc_after_discharge_percent": 45.49}}, "blocked": false, "score_total": 19.78, "score_breakdown": {"economic": 0, "grid_support": 36, "carbon_reduction": 20.04, "user_comfort": 82, "policy_bonus": 6}, "cost_reward": {"estimated_cost_CNY": 51.9, "estimated_reward_CNY": 0.0, "net_value_CNY": -51.9, "energy_kWh": 38.16, "discharge_kWh": 0.0, "release_minutes": 0.0}, "rule_hits": [{"rule_id": "W07M02_RULE_SOC_SAFE", "effect": "satisfy", "detail": "立即补能可以保障离站 SOC。", "score_delta": 4}, {"rule_id": "W07M02_RULE_GREEN_CERT", "effect": "carbon_reward", "detail": "绿色电量/绿证收益进入低碳评分。", "score_delta": 1.34}], "projected_state_update": {"projected_soc_after_discharge_percent": 45.49, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 0.0}, "shape_checks": [{"shape_id": "SHAPE_SOC_DEPARTURE_SAFE", "source_rule_id": "W07M02_RULE_SOC_SAFE", "target_type": "Vehicle / V2GDischargeEvent", "fields_checked": ["current_soc_percent", "minimum_departure_soc_percent", "projected_soc_after_discharge_percent"], "passed": true, "effect": "satisfy", "message": "立即补能可以保障离站 SOC。"}, {"shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING", "source_rule_id": "W07M02_RULE_GREEN_CERT", "target_type": "GreenCertificateAsset / ChargingEvent", "fields_checked": ["energy_kWh", "green_cert_bonus_per_kWh"], "passed": true, "effect": "carbon_reward", "message": "绿色电量/绿证收益进入低碳评分。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_WRITE_COST_TERM", "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY", "value": 51.9, "reason": "将电价、能量需求或快充成本写入调度成本项。"}, {"outcome_binding": "OUTCOME_ADD_CARBON_REWARD", "write_to": "DispatchActionContext.carbon_reward", "value": 1.34, "reason": "绿色电量和绿证收益进入低碳评分。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": 19.78, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, {"action_id": "delay_to_valley", "action_name": "延迟至谷段充电", "action_type": "delay_charge", "action_context": {"action_id": "delay_to_valley", "action_type": "delay_charge", "target_event_types": ["ChargingEvent", "DispatchPolicyProfile"], "candidate_fields": {"energy_kWh": 38.16, "delay_hours": 2.5, "discharge_kWh": 0.0, "release_minutes": 0.0, "projected_soc_after_discharge_percent": 45.49}}, "blocked": false, "score_total": 56.21, "score_breakdown": {"economic": 32.21, "grid_support": 82, "carbon_reduction": 64.67, "user_comfort": 68, "policy_bonus": 14.0}, "cost_reward": {"estimated_cost_CNY": 38.16, "estimated_reward_CNY": 0.0, "net_value_CNY": -38.16, "energy_kWh": 38.16, "discharge_kWh": 0.0, "release_minutes": 0.0}, "rule_hits": [{"rule_id": "W07M02_RULE_VALLEY_CHARGE", "effect": "reward", "detail": "可转移到谷段充电，降低成本并避开高峰。", "score_delta": 14}, {"rule_id": "W07M02_RULE_GREEN_CERT", "effect": "carbon_reward", "detail": "绿色电量/绿证收益进入低碳评分。", "score_delta": 1.34}], "projected_state_update": {"projected_soc_after_discharge_percent": 45.49, "load_shifted_to_valley_kWh": 38.16, "v2g_response_kWh": 0.0, "parking_minutes_released": 0.0}, "shape_checks": [{"shape_id": "SHAPE_STAY_WINDOW_AND_TARIFF", "source_rule_id": "W07M02_RULE_VALLEY_CHARGE", "target_type": "ChargingEvent", "fields_checked": ["planned_stay_h", "tariff_CNY_per_kWh", "delay_hours"], "passed": true, "effect": "reward", "message": "可转移到谷段充电，降低成本并避开高峰。"}, {"shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING", "source_rule_id": "W07M02_RULE_GREEN_CERT", "target_type": "GreenCertificateAsset / ChargingEvent", "fields_checked": ["energy_kWh", "green_cert_bonus_per_kWh"], "passed": true, "effect": "carbon_reward", "message": "绿色电量/绿证收益进入低碳评分。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_WRITE_COST_TERM", "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY", "value": 38.16, "reason": "将电价、能量需求或快充成本写入调度成本项。"}, {"outcome_binding": "OUTCOME_ADD_CARBON_REWARD", "write_to": "DispatchActionContext.carbon_reward", "value": 1.34, "reason": "绿色电量和绿证收益进入低碳评分。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": 56.21, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, {"action_id": "v2g_peak_discharge", "action_name": "高峰 V2G 放电响应", "action_type": "v2g_discharge", "action_context": {"action_id": "v2g_peak_discharge", "action_type": "v2g_discharge", "target_event_types": ["V2GDischargeEvent", "DemandResponseEvent", "Vehicle"], "candidate_fields": {"energy_kWh": 0.0, "delay_hours": 0.0, "discharge_kWh": 0.0, "release_minutes": 0.0, "projected_soc_after_discharge_percent": 45.49}}, "blocked": true, "score_total": -999.0, "score_breakdown": {"economic": 65.0, "grid_support": 90, "carbon_reduction": 78, "user_comfort": 78.0, "policy_bonus": 0.0}, "cost_reward": {"estimated_cost_CNY": 0.0, "estimated_reward_CNY": 0.0, "net_value_CNY": 0.0, "energy_kWh": 0.0, "discharge_kWh": 0.0, "release_minutes": 0.0}, "rule_hits": [{"rule_id": "W07M02_RULE_SOC_SAFE", "effect": "block", "detail": "放电后预计 SOC 低于最低离站边界。", "score_delta": -100}], "projected_state_update": {"projected_soc_after_discharge_percent": 45.49, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 0.0}, "shape_checks": [{"shape_id": "SHAPE_SOC_DEPARTURE_SAFE", "source_rule_id": "W07M02_RULE_SOC_SAFE", "target_type": "Vehicle / V2GDischargeEvent", "fields_checked": ["current_soc_percent", "minimum_departure_soc_percent", "projected_soc_after_discharge_percent"], "passed": false, "effect": "block", "message": "放电后预计 SOC 低于最低离站边界。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_BLOCK_ACTION", "write_to": "DispatchActionContext.blocked", "value": true, "reason": "硬约束未通过，候选动作不参与最终选择。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": -999.0, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, {"action_id": "release_overstay_parking", "action_name": "释放超时占位车位", "action_type": "parking_release", "action_context": {"action_id": "release_overstay_parking", "action_type": "parking_release", "target_event_types": ["ParkingEvent", "Charger"], "candidate_fields": {"energy_kWh": 0.0, "delay_hours": 0.0, "discharge_kWh": 0.0, "release_minutes": 164.8, "projected_soc_after_discharge_percent": 45.49}}, "blocked": false, "score_total": 66.58, "score_breakdown": {"economic": 90, "grid_support": 74, "carbon_reduction": 45, "user_comfort": 54, "policy_bonus": 18}, "cost_reward": {"estimated_cost_CNY": 0.0, "estimated_reward_CNY": 200.0, "net_value_CNY": 200.0, "energy_kWh": 0.0, "discharge_kWh": 0.0, "release_minutes": 164.8}, "rule_hits": [{"rule_id": "W07M02_RULE_OVERSTAY_FEE", "effect": "cost_avoidance", "detail": "释放车位可避免继续产生超时占位成本。", "score_delta": 18}], "projected_state_update": {"projected_soc_after_discharge_percent": 45.49, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 164.8}, "shape_checks": [{"shape_id": "SHAPE_PARKING_OVERSTAY", "source_rule_id": "W07M02_RULE_OVERSTAY_FEE", "target_type": "ParkingEvent", "fields_checked": ["overstay_minutes", "overstay_fee_rate_CNY_per_min"], "passed": true, "effect": "cost_avoidance", "message": "释放车位可避免继续产生超时占位成本。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_WRITE_REWARD_TERM", "write_to": "DispatchActionContext.reward_terms.estimated_reward_CNY", "value": 200.0, "reason": "将 V2G 收益、占位成本避免或响应收益写入调度收益项。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": 66.58, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}], "selected_action": {"action_id": "release_overstay_parking", "action_name": "释放超时占位车位", "action_type": "parking_release", "action_context": {"action_id": "release_overstay_parking", "action_type": "parking_release", "target_event_types": ["ParkingEvent", "Charger"], "candidate_fields": {"energy_kWh": 0.0, "delay_hours": 0.0, "discharge_kWh": 0.0, "release_minutes": 164.8, "projected_soc_after_discharge_percent": 45.49}}, "blocked": false, "score_total": 66.58, "score_breakdown": {"economic": 90, "grid_support": 74, "carbon_reduction": 45, "user_comfort": 54, "policy_bonus": 18}, "cost_reward": {"estimated_cost_CNY": 0.0, "estimated_reward_CNY": 200.0, "net_value_CNY": 200.0, "energy_kWh": 0.0, "discharge_kWh": 0.0, "release_minutes": 164.8}, "rule_hits": [{"rule_id": "W07M02_RULE_OVERSTAY_FEE", "effect": "cost_avoidance", "detail": "释放车位可避免继续产生超时占位成本。", "score_delta": 18}], "projected_state_update": {"projected_soc_after_discharge_percent": 45.49, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 164.8}, "shape_checks": [{"shape_id": "SHAPE_PARKING_OVERSTAY", "source_rule_id": "W07M02_RULE_OVERSTAY_FEE", "target_type": "ParkingEvent", "fields_checked": ["overstay_minutes", "overstay_fee_rate_CNY_per_min"], "passed": true, "effect": "cost_avoidance", "message": "释放车位可避免继续产生超时占位成本。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_WRITE_REWARD_TERM", "write_to": "DispatchActionContext.reward_terms.estimated_reward_CNY", "value": 200.0, "reason": "将 V2G 收益、占位成本避免或响应收益写入调度收益项。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": 66.58, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, "decision_summary": {"selected_action_id": "release_overstay_parking", "selected_action_name": "释放超时占位车位", "why_selected": "车辆已产生明显占位，释放车位能降低占位成本并提升站点周转。", "score_total": 66.58}}, {"case_id": "W07M03_COMMERCIAL_001", "scene": "Commercial", "case_title": "商圈快充车辆在排队压力下完成快速补能", "station": {"station_name": "商圈快充协同站", "station_type": "商业综合体快充站", "grid_status": "商圈午后负荷较高，充电排队和车位周转压力并存", "carbon_intensity": 0.58, "demand_response_active": false, "target_response_kW": 0.0, "actual_response_kW": 0.0}, "vehicle_state": {"episode_id": "1", "charger_id": "1", "time_of_day": "11:47", "battery_capacity_kWh": 60.0, "current_soc_percent": 60.34, "target_soc_percent": 83.96, "minimum_departure_soc_percent": 45.0, "planned_stay_h": 1.63, "actual_stay_h": 0.14, "parking_grace_h": 2.0, "rated_power_kW": 120.0, "tariff_CNY_per_kWh": 1.14, "energy_gap_kWh": 14.17, "overstay_minutes": 2.1, "weather_code": 1, "human_interference_flag": 0, "departure_code": 1}, "kg_runtime_view": {"nodes": [{"id": "veh:w07m03_commercial_001", "type": "Vehicle", "label": "EV 1", "fields": {"current_soc_percent": 60.34, "target_soc_percent": 83.96, "minimum_departure_soc_percent": 45.0, "battery_capacity_kWh": 60.0}}, {"id": "station:w07m03_commercial_001", "type": "Station", "label": "商圈快充协同站", "fields": {"station_type": "商业综合体快充站", "carbon_intensity": 0.58, "grid_status": "商圈午后负荷较高，充电排队和车位周转压力并存"}}, {"id": "charger:w07m03_commercial_001", "type": "Charger", "label": "Charger 1", "fields": {"rated_power_kW": 120.0, "tariff_CNY_per_kWh": 1.14}}, {"id": "event:charging:w07m03_commercial_001", "type": "ChargingEvent", "label": "ChargingEvent", "fields": {"time_of_day": "11:47", "planned_stay_h": 1.63, "energy_gap_kWh": 14.17}}, {"id": "event:parking:w07m03_commercial_001", "type": "ParkingEvent", "label": "ParkingEvent", "fields": {"parking_grace_h": 2.0, "overstay_minutes": 2.1}}, {"id": "profile:w07m03_commercial_001", "type": "DispatchPolicyProfile", "label": "多目标调度画像", "fields": {"economic_weight": 0.32, "grid_support_weight": 0.26, "carbon_weight": 0.22, "comfort_weight": 0.14, "policy_weight": 0.06}}], "edges": [{"source": "veh:w07m03_commercial_001", "relation": "uses", "target": "charger:w07m03_commercial_001"}, {"source": "charger:w07m03_commercial_001", "relation": "located_at", "target": "station:w07m03_commercial_001"}, {"source": "event:charging:w07m03_commercial_001", "relation": "for_vehicle", "target": "veh:w07m03_commercial_001"}, {"source": "event:parking:w07m03_commercial_001", "relation": "after_or_during", "target": "event:charging:w07m03_commercial_001"}, {"source": "profile:w07m03_commercial_001", "relation": "controls_scoring_for", "target": "event:charging:w07m03_commercial_001"}]}, "runtime_pipeline": ["dataset_build EV 事件字段读取", "映射为 Vehicle / Charger / ChargingEvent / ParkingEvent 等图谱对象", "为每个候选动作生成 DispatchActionContext", "按目标对象和调度接口筛选 PolicyRule 与 Shape", "执行 Shape 字段检查并标记 blocked 或 passed", "触发 OutcomeBinding 写回成本、收益、结算资格和多目标评分", "调度器选择未被硬约束阻断且综合评分最高的动作"], "candidate_actions": [{"action_id": "charge_now", "action_name": "立即充电至目标 SOC", "action_type": "charge", "action_context": {"action_id": "charge_now", "action_type": "charge", "target_event_types": ["ChargingEvent"], "candidate_fields": {"energy_kWh": 14.17, "delay_hours": 0.0, "discharge_kWh": 0.0, "release_minutes": 0.0, "projected_soc_after_discharge_percent": 60.34}}, "blocked": false, "score_total": 45.21, "score_breakdown": {"economic": 42.54, "grid_support": 48, "carbon_reduction": 33.1, "user_comfort": 82, "policy_bonus": 6}, "cost_reward": {"estimated_cost_CNY": 16.15, "estimated_reward_CNY": 0.0, "net_value_CNY": -16.15, "energy_kWh": 14.17, "discharge_kWh": 0.0, "release_minutes": 0.0}, "rule_hits": [{"rule_id": "W07M02_RULE_SOC_SAFE", "effect": "satisfy", "detail": "立即补能可以保障离站 SOC。", "score_delta": 4}, {"rule_id": "W07M02_RULE_GREEN_CERT", "effect": "carbon_reward", "detail": "绿色电量/绿证收益进入低碳评分。", "score_delta": 0.5}], "projected_state_update": {"projected_soc_after_discharge_percent": 60.34, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 0.0}, "shape_checks": [{"shape_id": "SHAPE_SOC_DEPARTURE_SAFE", "source_rule_id": "W07M02_RULE_SOC_SAFE", "target_type": "Vehicle / V2GDischargeEvent", "fields_checked": ["current_soc_percent", "minimum_departure_soc_percent", "projected_soc_after_discharge_percent"], "passed": true, "effect": "satisfy", "message": "立即补能可以保障离站 SOC。"}, {"shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING", "source_rule_id": "W07M02_RULE_GREEN_CERT", "target_type": "GreenCertificateAsset / ChargingEvent", "fields_checked": ["energy_kWh", "green_cert_bonus_per_kWh"], "passed": true, "effect": "carbon_reward", "message": "绿色电量/绿证收益进入低碳评分。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_WRITE_COST_TERM", "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY", "value": 16.15, "reason": "将电价、能量需求或快充成本写入调度成本项。"}, {"outcome_binding": "OUTCOME_ADD_CARBON_REWARD", "write_to": "DispatchActionContext.carbon_reward", "value": 0.5, "reason": "绿色电量和绿证收益进入低碳评分。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": 45.21, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, {"action_id": "delay_to_valley", "action_name": "延迟至谷段充电", "action_type": "delay_charge", "action_context": {"action_id": "delay_to_valley", "action_type": "delay_charge", "target_event_types": ["ChargingEvent", "DispatchPolicyProfile"], "candidate_fields": {"energy_kWh": 14.17, "delay_hours": 2.5, "discharge_kWh": 0.0, "release_minutes": 0.0, "projected_soc_after_discharge_percent": 60.34}}, "blocked": true, "score_total": -999.0, "score_breakdown": {"economic": 61.0, "grid_support": 82, "carbon_reduction": 62.99, "user_comfort": 68, "policy_bonus": 0.0}, "cost_reward": {"estimated_cost_CNY": 14.17, "estimated_reward_CNY": 0.0, "net_value_CNY": -14.17, "energy_kWh": 14.17, "discharge_kWh": 0.0, "release_minutes": 0.0}, "rule_hits": [{"rule_id": "W07M02_RULE_SOC_SAFE", "effect": "block", "detail": "停留时间不足，延迟后可能无法满足离站 SOC。", "score_delta": -100}, {"rule_id": "W07M02_RULE_GREEN_CERT", "effect": "carbon_reward", "detail": "绿色电量/绿证收益进入低碳评分。", "score_delta": 0.5}], "projected_state_update": {"projected_soc_after_discharge_percent": 60.34, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 0.0}, "shape_checks": [{"shape_id": "SHAPE_SOC_DEPARTURE_SAFE", "source_rule_id": "W07M02_RULE_SOC_SAFE", "target_type": "Vehicle / V2GDischargeEvent", "fields_checked": ["current_soc_percent", "minimum_departure_soc_percent", "projected_soc_after_discharge_percent"], "passed": false, "effect": "block", "message": "停留时间不足，延迟后可能无法满足离站 SOC。"}, {"shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING", "source_rule_id": "W07M02_RULE_GREEN_CERT", "target_type": "GreenCertificateAsset / ChargingEvent", "fields_checked": ["energy_kWh", "green_cert_bonus_per_kWh"], "passed": true, "effect": "carbon_reward", "message": "绿色电量/绿证收益进入低碳评分。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_BLOCK_ACTION", "write_to": "DispatchActionContext.blocked", "value": true, "reason": "硬约束未通过，候选动作不参与最终选择。"}, {"outcome_binding": "OUTCOME_WRITE_COST_TERM", "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY", "value": 14.17, "reason": "将电价、能量需求或快充成本写入调度成本项。"}, {"outcome_binding": "OUTCOME_ADD_CARBON_REWARD", "write_to": "DispatchActionContext.carbon_reward", "value": 0.5, "reason": "绿色电量和绿证收益进入低碳评分。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": -999.0, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, {"action_id": "v2g_peak_discharge", "action_name": "高峰 V2G 放电响应", "action_type": "v2g_discharge", "action_context": {"action_id": "v2g_peak_discharge", "action_type": "v2g_discharge", "target_event_types": ["V2GDischargeEvent", "DemandResponseEvent", "Vehicle"], "candidate_fields": {"energy_kWh": 0.0, "delay_hours": 0.0, "discharge_kWh": 9.2, "release_minutes": 0.0, "projected_soc_after_discharge_percent": 45.0}}, "blocked": true, "score_total": -999.0, "score_breakdown": {"economic": 65.0, "grid_support": 72, "carbon_reduction": 78, "user_comfort": 61.43, "policy_bonus": 0.0}, "cost_reward": {"estimated_cost_CNY": 0.0, "estimated_reward_CNY": 0.0, "net_value_CNY": 0.0, "energy_kWh": 0.0, "discharge_kWh": 9.2, "release_minutes": 0.0}, "rule_hits": [{"rule_id": "W07M02_RULE_SOC_SAFE", "effect": "block", "detail": "该车辆尚未接近目标 SOC，不宜在普通补能场景中优先放电。", "score_delta": -100}], "projected_state_update": {"projected_soc_after_discharge_percent": 45.0, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 0.0}, "shape_checks": [{"shape_id": "SHAPE_SOC_DEPARTURE_SAFE", "source_rule_id": "W07M02_RULE_SOC_SAFE", "target_type": "Vehicle / V2GDischargeEvent", "fields_checked": ["current_soc_percent", "minimum_departure_soc_percent", "projected_soc_after_discharge_percent"], "passed": false, "effect": "block", "message": "该车辆尚未接近目标 SOC，不宜在普通补能场景中优先放电。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_BLOCK_ACTION", "write_to": "DispatchActionContext.blocked", "value": true, "reason": "硬约束未通过，候选动作不参与最终选择。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": -999.0, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, {"action_id": "release_overstay_parking", "action_name": "释放超时占位车位", "action_type": "parking_release", "action_context": {"action_id": "release_overstay_parking", "action_type": "parking_release", "target_event_types": ["ParkingEvent", "Charger"], "candidate_fields": {"energy_kWh": 0.0, "delay_hours": 0.0, "discharge_kWh": 0.0, "release_minutes": 2.1, "projected_soc_after_discharge_percent": 60.34}}, "blocked": false, "score_total": 56.16, "score_breakdown": {"economic": 60.7, "grid_support": 74, "carbon_reduction": 45, "user_comfort": 54, "policy_bonus": 0.53}, "cost_reward": {"estimated_cost_CNY": 0.0, "estimated_reward_CNY": 4.2, "net_value_CNY": 4.2, "energy_kWh": 0.0, "discharge_kWh": 0.0, "release_minutes": 2.1}, "rule_hits": [{"rule_id": "W07M02_RULE_OVERSTAY_FEE", "effect": "cost_avoidance", "detail": "释放车位可避免继续产生超时占位成本。", "score_delta": 0.53}], "projected_state_update": {"projected_soc_after_discharge_percent": 60.34, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 2.1}, "shape_checks": [{"shape_id": "SHAPE_PARKING_OVERSTAY", "source_rule_id": "W07M02_RULE_OVERSTAY_FEE", "target_type": "ParkingEvent", "fields_checked": ["overstay_minutes", "overstay_fee_rate_CNY_per_min"], "passed": true, "effect": "cost_avoidance", "message": "释放车位可避免继续产生超时占位成本。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_WRITE_REWARD_TERM", "write_to": "DispatchActionContext.reward_terms.estimated_reward_CNY", "value": 4.2, "reason": "将 V2G 收益、占位成本避免或响应收益写入调度收益项。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": 56.16, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}], "selected_action": {"action_id": "release_overstay_parking", "action_name": "释放超时占位车位", "action_type": "parking_release", "action_context": {"action_id": "release_overstay_parking", "action_type": "parking_release", "target_event_types": ["ParkingEvent", "Charger"], "candidate_fields": {"energy_kWh": 0.0, "delay_hours": 0.0, "discharge_kWh": 0.0, "release_minutes": 2.1, "projected_soc_after_discharge_percent": 60.34}}, "blocked": false, "score_total": 56.16, "score_breakdown": {"economic": 60.7, "grid_support": 74, "carbon_reduction": 45, "user_comfort": 54, "policy_bonus": 0.53}, "cost_reward": {"estimated_cost_CNY": 0.0, "estimated_reward_CNY": 4.2, "net_value_CNY": 4.2, "energy_kWh": 0.0, "discharge_kWh": 0.0, "release_minutes": 2.1}, "rule_hits": [{"rule_id": "W07M02_RULE_OVERSTAY_FEE", "effect": "cost_avoidance", "detail": "释放车位可避免继续产生超时占位成本。", "score_delta": 0.53}], "projected_state_update": {"projected_soc_after_discharge_percent": 60.34, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 2.1}, "shape_checks": [{"shape_id": "SHAPE_PARKING_OVERSTAY", "source_rule_id": "W07M02_RULE_OVERSTAY_FEE", "target_type": "ParkingEvent", "fields_checked": ["overstay_minutes", "overstay_fee_rate_CNY_per_min"], "passed": true, "effect": "cost_avoidance", "message": "释放车位可避免继续产生超时占位成本。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_WRITE_REWARD_TERM", "write_to": "DispatchActionContext.reward_terms.estimated_reward_CNY", "value": 4.2, "reason": "将 V2G 收益、占位成本避免或响应收益写入调度收益项。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": 56.16, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, "decision_summary": {"selected_action_id": "release_overstay_parking", "selected_action_name": "释放超时占位车位", "why_selected": "车辆已产生明显占位，释放车位能降低占位成本并提升站点周转。", "score_total": 56.16}}, {"case_id": "W07M03_RESIDENTIAL_001", "scene": "Residential", "case_title": "居民区夜间车辆延迟至谷段充电", "station": {"station_name": "居民区夜间慢充站", "station_type": "居民区公共慢充站", "grid_status": "夜间可转移充电空间较大，适合延迟至谷段", "carbon_intensity": 0.48, "demand_response_active": false, "target_response_kW": 0.0, "actual_response_kW": 0.0}, "vehicle_state": {"episode_id": "4", "charger_id": "4", "time_of_day": "18:26", "battery_capacity_kWh": 70.0, "current_soc_percent": 52.45, "target_soc_percent": 100.0, "minimum_departure_soc_percent": 50.0, "planned_stay_h": 14.08, "actual_stay_h": 4.11, "parking_grace_h": 1.5, "rated_power_kW": 7.0, "tariff_CNY_per_kWh": 1.3, "energy_gap_kWh": 33.29, "overstay_minutes": 33.9, "weather_code": 2, "human_interference_flag": 0, "departure_code": 1}, "kg_runtime_view": {"nodes": [{"id": "veh:w07m03_residential_001", "type": "Vehicle", "label": "EV 4", "fields": {"current_soc_percent": 52.45, "target_soc_percent": 100.0, "minimum_departure_soc_percent": 50.0, "battery_capacity_kWh": 70.0}}, {"id": "station:w07m03_residential_001", "type": "Station", "label": "居民区夜间慢充站", "fields": {"station_type": "居民区公共慢充站", "carbon_intensity": 0.48, "grid_status": "夜间可转移充电空间较大，适合延迟至谷段"}}, {"id": "charger:w07m03_residential_001", "type": "Charger", "label": "Charger 4", "fields": {"rated_power_kW": 7.0, "tariff_CNY_per_kWh": 1.3}}, {"id": "event:charging:w07m03_residential_001", "type": "ChargingEvent", "label": "ChargingEvent", "fields": {"time_of_day": "18:26", "planned_stay_h": 14.08, "energy_gap_kWh": 33.29}}, {"id": "event:parking:w07m03_residential_001", "type": "ParkingEvent", "label": "ParkingEvent", "fields": {"parking_grace_h": 1.5, "overstay_minutes": 33.9}}, {"id": "profile:w07m03_residential_001", "type": "DispatchPolicyProfile", "label": "多目标调度画像", "fields": {"economic_weight": 0.32, "grid_support_weight": 0.26, "carbon_weight": 0.22, "comfort_weight": 0.14, "policy_weight": 0.06}}], "edges": [{"source": "veh:w07m03_residential_001", "relation": "uses", "target": "charger:w07m03_residential_001"}, {"source": "charger:w07m03_residential_001", "relation": "located_at", "target": "station:w07m03_residential_001"}, {"source": "event:charging:w07m03_residential_001", "relation": "for_vehicle", "target": "veh:w07m03_residential_001"}, {"source": "event:parking:w07m03_residential_001", "relation": "after_or_during", "target": "event:charging:w07m03_residential_001"}, {"source": "profile:w07m03_residential_001", "relation": "controls_scoring_for", "target": "event:charging:w07m03_residential_001"}]}, "runtime_pipeline": ["dataset_build EV 事件字段读取", "映射为 Vehicle / Charger / ChargingEvent / ParkingEvent 等图谱对象", "为每个候选动作生成 DispatchActionContext", "按目标对象和调度接口筛选 PolicyRule 与 Shape", "执行 Shape 字段检查并标记 blocked 或 passed", "触发 OutcomeBinding 写回成本、收益、结算资格和多目标评分", "调度器选择未被硬约束阻断且综合评分最高的动作"], "candidate_actions": [{"action_id": "charge_now", "action_name": "立即充电至目标 SOC", "action_type": "charge", "action_context": {"action_id": "charge_now", "action_type": "charge", "target_event_types": ["ChargingEvent"], "candidate_fields": {"energy_kWh": 7.0, "delay_hours": 0.0, "discharge_kWh": 0.0, "release_minutes": 0.0, "projected_soc_after_discharge_percent": 52.45}}, "blocked": false, "score_total": 46.84, "score_breakdown": {"economic": 54.53, "grid_support": 36, "carbon_reduction": 37.22, "user_comfort": 82, "policy_bonus": 6}, "cost_reward": {"estimated_cost_CNY": 9.1, "estimated_reward_CNY": 0.0, "net_value_CNY": -9.1, "energy_kWh": 7.0, "discharge_kWh": 0.0, "release_minutes": 0.0}, "rule_hits": [{"rule_id": "W07M02_RULE_SOC_SAFE", "effect": "satisfy", "detail": "立即补能可以保障离站 SOC。", "score_delta": 4}, {"rule_id": "W07M02_RULE_GREEN_CERT", "effect": "carbon_reward", "detail": "绿色电量/绿证收益进入低碳评分。", "score_delta": 0.25}], "projected_state_update": {"projected_soc_after_discharge_percent": 52.45, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 0.0}, "shape_checks": [{"shape_id": "SHAPE_SOC_DEPARTURE_SAFE", "source_rule_id": "W07M02_RULE_SOC_SAFE", "target_type": "Vehicle / V2GDischargeEvent", "fields_checked": ["current_soc_percent", "minimum_departure_soc_percent", "projected_soc_after_discharge_percent"], "passed": true, "effect": "satisfy", "message": "立即补能可以保障离站 SOC。"}, {"shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING", "source_rule_id": "W07M02_RULE_GREEN_CERT", "target_type": "GreenCertificateAsset / ChargingEvent", "fields_checked": ["energy_kWh", "green_cert_bonus_per_kWh"], "passed": true, "effect": "carbon_reward", "message": "绿色电量/绿证收益进入低碳评分。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_WRITE_COST_TERM", "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY", "value": 9.1, "reason": "将电价、能量需求或快充成本写入调度成本项。"}, {"outcome_binding": "OUTCOME_ADD_CARBON_REWARD", "write_to": "DispatchActionContext.carbon_reward", "value": 0.25, "reason": "绿色电量和绿证收益进入低碳评分。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": 46.84, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, {"action_id": "delay_to_valley", "action_name": "延迟至谷段充电", "action_type": "delay_charge", "action_context": {"action_id": "delay_to_valley", "action_type": "delay_charge", "target_event_types": ["ChargingEvent", "DispatchPolicyProfile"], "candidate_fields": {"energy_kWh": 33.29, "delay_hours": 2.5, "discharge_kWh": 0.0, "release_minutes": 0.0, "projected_soc_after_discharge_percent": 52.45}}, "blocked": false, "score_total": 66.57, "score_breakdown": {"economic": 50.05, "grid_support": 92, "carbon_reduction": 72.33, "user_comfort": 68, "policy_bonus": 20.0}, "cost_reward": {"estimated_cost_CNY": 33.29, "estimated_reward_CNY": 0.0, "net_value_CNY": -33.29, "energy_kWh": 33.29, "discharge_kWh": 0.0, "release_minutes": 0.0}, "rule_hits": [{"rule_id": "W07M02_RULE_VALLEY_CHARGE", "effect": "reward", "detail": "可转移到谷段充电，降低成本并避开高峰。", "score_delta": 14}, {"rule_id": "W07M02_RULE_VALLEY_CHARGE", "effect": "scene_bonus", "detail": "居民区长停留夜间车辆更适合转移到谷段慢充。", "score_delta": 10}, {"rule_id": "W07M02_RULE_GREEN_CERT", "effect": "carbon_reward", "detail": "绿色电量/绿证收益进入低碳评分。", "score_delta": 1.17}], "projected_state_update": {"projected_soc_after_discharge_percent": 52.45, "load_shifted_to_valley_kWh": 33.29, "v2g_response_kWh": 0.0, "parking_minutes_released": 0.0}, "shape_checks": [{"shape_id": "SHAPE_STAY_WINDOW_AND_TARIFF", "source_rule_id": "W07M02_RULE_VALLEY_CHARGE", "target_type": "ChargingEvent", "fields_checked": ["planned_stay_h", "tariff_CNY_per_kWh", "delay_hours"], "passed": true, "effect": "reward", "message": "可转移到谷段充电，降低成本并避开高峰。"}, {"shape_id": "SHAPE_STAY_WINDOW_AND_TARIFF", "source_rule_id": "W07M02_RULE_VALLEY_CHARGE", "target_type": "ChargingEvent", "fields_checked": ["planned_stay_h", "tariff_CNY_per_kWh", "delay_hours"], "passed": true, "effect": "scene_bonus", "message": "居民区长停留夜间车辆更适合转移到谷段慢充。"}, {"shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING", "source_rule_id": "W07M02_RULE_GREEN_CERT", "target_type": "GreenCertificateAsset / ChargingEvent", "fields_checked": ["energy_kWh", "green_cert_bonus_per_kWh"], "passed": true, "effect": "carbon_reward", "message": "绿色电量/绿证收益进入低碳评分。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_WRITE_COST_TERM", "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY", "value": 33.29, "reason": "将电价、能量需求或快充成本写入调度成本项。"}, {"outcome_binding": "OUTCOME_ADD_CARBON_REWARD", "write_to": "DispatchActionContext.carbon_reward", "value": 1.17, "reason": "绿色电量和绿证收益进入低碳评分。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": 66.57, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, {"action_id": "v2g_peak_discharge", "action_name": "高峰 V2G 放电响应", "action_type": "v2g_discharge", "action_context": {"action_id": "v2g_peak_discharge", "action_type": "v2g_discharge", "target_event_types": ["V2GDischargeEvent", "DemandResponseEvent", "Vehicle"], "candidate_fields": {"energy_kWh": 0.0, "delay_hours": 0.0, "discharge_kWh": 1.72, "release_minutes": 0.0, "projected_soc_after_discharge_percent": 50.0}}, "blocked": true, "score_total": -999.0, "score_breakdown": {"economic": 65.0, "grid_support": 72, "carbon_reduction": 78, "user_comfort": 74.91, "policy_bonus": 0.0}, "cost_reward": {"estimated_cost_CNY": 0.0, "estimated_reward_CNY": 0.0, "net_value_CNY": 0.0, "energy_kWh": 0.0, "discharge_kWh": 1.72, "release_minutes": 0.0}, "rule_hits": [{"rule_id": "W07M02_RULE_SOC_SAFE", "effect": "block", "detail": "该车辆尚未接近目标 SOC，不宜在普通补能场景中优先放电。", "score_delta": -100}], "projected_state_update": {"projected_soc_after_discharge_percent": 50.0, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 0.0}, "shape_checks": [{"shape_id": "SHAPE_SOC_DEPARTURE_SAFE", "source_rule_id": "W07M02_RULE_SOC_SAFE", "target_type": "Vehicle / V2GDischargeEvent", "fields_checked": ["current_soc_percent", "minimum_departure_soc_percent", "projected_soc_after_discharge_percent"], "passed": false, "effect": "block", "message": "该车辆尚未接近目标 SOC，不宜在普通补能场景中优先放电。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_BLOCK_ACTION", "write_to": "DispatchActionContext.blocked", "value": true, "reason": "硬约束未通过，候选动作不参与最终选择。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": -999.0, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, {"action_id": "release_overstay_parking", "action_name": "释放超时占位车位", "action_type": "parking_release", "action_context": {"action_id": "release_overstay_parking", "action_type": "parking_release", "target_event_types": ["ParkingEvent", "Charger"], "candidate_fields": {"energy_kWh": 0.0, "delay_hours": 0.0, "discharge_kWh": 0.0, "release_minutes": 33.9, "projected_soc_after_discharge_percent": 52.45}}, "blocked": false, "score_total": 60.02, "score_breakdown": {"economic": 71.3, "grid_support": 74, "carbon_reduction": 45, "user_comfort": 54, "policy_bonus": 8.47}, "cost_reward": {"estimated_cost_CNY": 0.0, "estimated_reward_CNY": 67.8, "net_value_CNY": 67.8, "energy_kWh": 0.0, "discharge_kWh": 0.0, "release_minutes": 33.9}, "rule_hits": [{"rule_id": "W07M02_RULE_OVERSTAY_FEE", "effect": "cost_avoidance", "detail": "释放车位可避免继续产生超时占位成本。", "score_delta": 8.47}], "projected_state_update": {"projected_soc_after_discharge_percent": 52.45, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 33.9}, "shape_checks": [{"shape_id": "SHAPE_PARKING_OVERSTAY", "source_rule_id": "W07M02_RULE_OVERSTAY_FEE", "target_type": "ParkingEvent", "fields_checked": ["overstay_minutes", "overstay_fee_rate_CNY_per_min"], "passed": true, "effect": "cost_avoidance", "message": "释放车位可避免继续产生超时占位成本。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_WRITE_REWARD_TERM", "write_to": "DispatchActionContext.reward_terms.estimated_reward_CNY", "value": 67.8, "reason": "将 V2G 收益、占位成本避免或响应收益写入调度收益项。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": 60.02, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}], "selected_action": {"action_id": "delay_to_valley", "action_name": "延迟至谷段充电", "action_type": "delay_charge", "action_context": {"action_id": "delay_to_valley", "action_type": "delay_charge", "target_event_types": ["ChargingEvent", "DispatchPolicyProfile"], "candidate_fields": {"energy_kWh": 33.29, "delay_hours": 2.5, "discharge_kWh": 0.0, "release_minutes": 0.0, "projected_soc_after_discharge_percent": 52.45}}, "blocked": false, "score_total": 66.57, "score_breakdown": {"economic": 50.05, "grid_support": 92, "carbon_reduction": 72.33, "user_comfort": 68, "policy_bonus": 20.0}, "cost_reward": {"estimated_cost_CNY": 33.29, "estimated_reward_CNY": 0.0, "net_value_CNY": -33.29, "energy_kWh": 33.29, "discharge_kWh": 0.0, "release_minutes": 0.0}, "rule_hits": [{"rule_id": "W07M02_RULE_VALLEY_CHARGE", "effect": "reward", "detail": "可转移到谷段充电，降低成本并避开高峰。", "score_delta": 14}, {"rule_id": "W07M02_RULE_VALLEY_CHARGE", "effect": "scene_bonus", "detail": "居民区长停留夜间车辆更适合转移到谷段慢充。", "score_delta": 10}, {"rule_id": "W07M02_RULE_GREEN_CERT", "effect": "carbon_reward", "detail": "绿色电量/绿证收益进入低碳评分。", "score_delta": 1.17}], "projected_state_update": {"projected_soc_after_discharge_percent": 52.45, "load_shifted_to_valley_kWh": 33.29, "v2g_response_kWh": 0.0, "parking_minutes_released": 0.0}, "shape_checks": [{"shape_id": "SHAPE_STAY_WINDOW_AND_TARIFF", "source_rule_id": "W07M02_RULE_VALLEY_CHARGE", "target_type": "ChargingEvent", "fields_checked": ["planned_stay_h", "tariff_CNY_per_kWh", "delay_hours"], "passed": true, "effect": "reward", "message": "可转移到谷段充电，降低成本并避开高峰。"}, {"shape_id": "SHAPE_STAY_WINDOW_AND_TARIFF", "source_rule_id": "W07M02_RULE_VALLEY_CHARGE", "target_type": "ChargingEvent", "fields_checked": ["planned_stay_h", "tariff_CNY_per_kWh", "delay_hours"], "passed": true, "effect": "scene_bonus", "message": "居民区长停留夜间车辆更适合转移到谷段慢充。"}, {"shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING", "source_rule_id": "W07M02_RULE_GREEN_CERT", "target_type": "GreenCertificateAsset / ChargingEvent", "fields_checked": ["energy_kWh", "green_cert_bonus_per_kWh"], "passed": true, "effect": "carbon_reward", "message": "绿色电量/绿证收益进入低碳评分。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_WRITE_COST_TERM", "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY", "value": 33.29, "reason": "将电价、能量需求或快充成本写入调度成本项。"}, {"outcome_binding": "OUTCOME_ADD_CARBON_REWARD", "write_to": "DispatchActionContext.carbon_reward", "value": 1.17, "reason": "绿色电量和绿证收益进入低碳评分。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": 66.57, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, "decision_summary": {"selected_action_id": "delay_to_valley", "selected_action_name": "延迟至谷段充电", "why_selected": "停留窗口允许转移负荷，谷段电价较低，同时改善电网友好和低碳评分。", "score_total": 66.57}}, {"case_id": "W07M03_HIGHWAY_001", "scene": "Highway", "case_title": "高速低 SOC 车辆优先保障出行安全", "station": {"station_name": "高速服务区超快充站", "station_type": "高速服务区快充站", "grid_status": "补能时效优先，SOC 安全约束优先级最高", "carbon_intensity": 0.66, "demand_response_active": true, "target_response_kW": 80.0, "actual_response_kW": 62.0}, "vehicle_state": {"episode_id": "15", "charger_id": "2", "time_of_day": "12:41", "battery_capacity_kWh": 75.0, "current_soc_percent": 11.03, "target_soc_percent": 81.14, "minimum_departure_soc_percent": 60.0, "planned_stay_h": 0.39, "actual_stay_h": 0.19, "parking_grace_h": 0.5, "rated_power_kW": 250.0, "tariff_CNY_per_kWh": 1.78, "energy_gap_kWh": 52.58, "overstay_minutes": 2.5, "weather_code": 2, "human_interference_flag": 0, "departure_code": 1}, "kg_runtime_view": {"nodes": [{"id": "veh:w07m03_highway_001", "type": "Vehicle", "label": "EV 15", "fields": {"current_soc_percent": 11.03, "target_soc_percent": 81.14, "minimum_departure_soc_percent": 60.0, "battery_capacity_kWh": 75.0}}, {"id": "station:w07m03_highway_001", "type": "Station", "label": "高速服务区超快充站", "fields": {"station_type": "高速服务区快充站", "carbon_intensity": 0.66, "grid_status": "补能时效优先，SOC 安全约束优先级最高"}}, {"id": "charger:w07m03_highway_001", "type": "Charger", "label": "Charger 2", "fields": {"rated_power_kW": 250.0, "tariff_CNY_per_kWh": 1.78}}, {"id": "event:charging:w07m03_highway_001", "type": "ChargingEvent", "label": "ChargingEvent", "fields": {"time_of_day": "12:41", "planned_stay_h": 0.39, "energy_gap_kWh": 52.58}}, {"id": "event:parking:w07m03_highway_001", "type": "ParkingEvent", "label": "ParkingEvent", "fields": {"parking_grace_h": 0.5, "overstay_minutes": 2.5}}, {"id": "profile:w07m03_highway_001", "type": "DispatchPolicyProfile", "label": "多目标调度画像", "fields": {"economic_weight": 0.32, "grid_support_weight": 0.26, "carbon_weight": 0.22, "comfort_weight": 0.14, "policy_weight": 0.06}}, {"id": "event:dr:w07m03_highway_001", "type": "DemandResponseEvent", "label": "DemandResponseEvent", "fields": {"target_response_kW": 80.0, "actual_response_kW": 62.0, "response_ratio": 0.775}}], "edges": [{"source": "veh:w07m03_highway_001", "relation": "uses", "target": "charger:w07m03_highway_001"}, {"source": "charger:w07m03_highway_001", "relation": "located_at", "target": "station:w07m03_highway_001"}, {"source": "event:charging:w07m03_highway_001", "relation": "for_vehicle", "target": "veh:w07m03_highway_001"}, {"source": "event:parking:w07m03_highway_001", "relation": "after_or_during", "target": "event:charging:w07m03_highway_001"}, {"source": "profile:w07m03_highway_001", "relation": "controls_scoring_for", "target": "event:charging:w07m03_highway_001"}, {"source": "event:dr:w07m03_highway_001", "relation": "requests_flexibility_from", "target": "station:w07m03_highway_001"}]}, "runtime_pipeline": ["dataset_build EV 事件字段读取", "映射为 Vehicle / Charger / ChargingEvent / ParkingEvent 等图谱对象", "为每个候选动作生成 DispatchActionContext", "按目标对象和调度接口筛选 PolicyRule 与 Shape", "执行 Shape 字段检查并标记 blocked 或 passed", "触发 OutcomeBinding 写回成本、收益、结算资格和多目标评分", "调度器选择未被硬约束阻断且综合评分最高的动作"], "candidate_actions": [{"action_id": "charge_now", "action_name": "立即充电至目标 SOC", "action_type": "charge", "action_context": {"action_id": "charge_now", "action_type": "charge", "target_event_types": ["ChargingEvent"], "candidate_fields": {"energy_kWh": 52.58, "delay_hours": 0.0, "discharge_kWh": 0.0, "release_minutes": 0.0, "projected_soc_after_discharge_percent": 11.03}}, "blocked": false, "score_total": -4.98, "score_breakdown": {"economic": 0, "grid_support": 36, "carbon_reduction": 10.61, "user_comfort": 82, "policy_bonus": 6}, "cost_reward": {"estimated_cost_CNY": 93.59, "estimated_reward_CNY": 0.0, "net_value_CNY": -93.59, "energy_kWh": 52.58, "discharge_kWh": 0.0, "release_minutes": 0.0}, "rule_hits": [{"rule_id": "W07M02_RULE_SOC_SAFE", "effect": "satisfy", "detail": "立即补能可以保障离站 SOC。", "score_delta": 4}, {"rule_id": "W07M02_RULE_GREEN_CERT", "effect": "carbon_reward", "detail": "绿色电量/绿证收益进入低碳评分。", "score_delta": 1.84}], "projected_state_update": {"projected_soc_after_discharge_percent": 11.03, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 0.0}, "shape_checks": [{"shape_id": "SHAPE_SOC_DEPARTURE_SAFE", "source_rule_id": "W07M02_RULE_SOC_SAFE", "target_type": "Vehicle / V2GDischargeEvent", "fields_checked": ["current_soc_percent", "minimum_departure_soc_percent", "projected_soc_after_discharge_percent"], "passed": true, "effect": "satisfy", "message": "立即补能可以保障离站 SOC。"}, {"shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING", "source_rule_id": "W07M02_RULE_GREEN_CERT", "target_type": "GreenCertificateAsset / ChargingEvent", "fields_checked": ["energy_kWh", "green_cert_bonus_per_kWh"], "passed": true, "effect": "carbon_reward", "message": "绿色电量/绿证收益进入低碳评分。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_WRITE_COST_TERM", "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY", "value": 93.59, "reason": "将电价、能量需求或快充成本写入调度成本项。"}, {"outcome_binding": "OUTCOME_ADD_CARBON_REWARD", "write_to": "DispatchActionContext.carbon_reward", "value": 1.84, "reason": "绿色电量和绿证收益进入低碳评分。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": -4.98, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, {"action_id": "delay_to_valley", "action_name": "延迟至谷段充电", "action_type": "delay_charge", "action_context": {"action_id": "delay_to_valley", "action_type": "delay_charge", "target_event_types": ["ChargingEvent", "DispatchPolicyProfile"], "candidate_fields": {"energy_kWh": 52.58, "delay_hours": 2.5, "discharge_kWh": 0.0, "release_minutes": 0.0, "projected_soc_after_discharge_percent": 11.03}}, "blocked": true, "score_total": -999.0, "score_breakdown": {"economic": 14.9, "grid_support": 82, "carbon_reduction": 65.68, "user_comfort": 68, "policy_bonus": 0.0}, "cost_reward": {"estimated_cost_CNY": 52.58, "estimated_reward_CNY": 0.0, "net_value_CNY": -52.58, "energy_kWh": 52.58, "discharge_kWh": 0.0, "release_minutes": 0.0}, "rule_hits": [{"rule_id": "W07M02_RULE_SOC_SAFE", "effect": "block", "detail": "停留时间不足，延迟后可能无法满足离站 SOC。", "score_delta": -100}, {"rule_id": "W07M02_RULE_GREEN_CERT", "effect": "carbon_reward", "detail": "绿色电量/绿证收益进入低碳评分。", "score_delta": 1.84}], "projected_state_update": {"projected_soc_after_discharge_percent": 11.03, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 0.0}, "shape_checks": [{"shape_id": "SHAPE_SOC_DEPARTURE_SAFE", "source_rule_id": "W07M02_RULE_SOC_SAFE", "target_type": "Vehicle / V2GDischargeEvent", "fields_checked": ["current_soc_percent", "minimum_departure_soc_percent", "projected_soc_after_discharge_percent"], "passed": false, "effect": "block", "message": "停留时间不足，延迟后可能无法满足离站 SOC。"}, {"shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING", "source_rule_id": "W07M02_RULE_GREEN_CERT", "target_type": "GreenCertificateAsset / ChargingEvent", "fields_checked": ["energy_kWh", "green_cert_bonus_per_kWh"], "passed": true, "effect": "carbon_reward", "message": "绿色电量/绿证收益进入低碳评分。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_BLOCK_ACTION", "write_to": "DispatchActionContext.blocked", "value": true, "reason": "硬约束未通过，候选动作不参与最终选择。"}, {"outcome_binding": "OUTCOME_WRITE_COST_TERM", "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY", "value": 52.58, "reason": "将电价、能量需求或快充成本写入调度成本项。"}, {"outcome_binding": "OUTCOME_ADD_CARBON_REWARD", "write_to": "DispatchActionContext.carbon_reward", "value": 1.84, "reason": "绿色电量和绿证收益进入低碳评分。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": -999.0, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, {"action_id": "v2g_peak_discharge", "action_name": "高峰 V2G 放电响应", "action_type": "v2g_discharge", "action_context": {"action_id": "v2g_peak_discharge", "action_type": "v2g_discharge", "target_event_types": ["V2GDischargeEvent", "DemandResponseEvent", "Vehicle"], "candidate_fields": {"energy_kWh": 0.0, "delay_hours": 0.0, "discharge_kWh": 0.0, "release_minutes": 0.0, "projected_soc_after_discharge_percent": 11.03}}, "blocked": true, "score_total": -999.0, "score_breakdown": {"economic": 65.0, "grid_support": 90, "carbon_reduction": 78, "user_comfort": 78.0, "policy_bonus": 0.0}, "cost_reward": {"estimated_cost_CNY": 0.0, "estimated_reward_CNY": 0.0, "net_value_CNY": 0.0, "energy_kWh": 0.0, "discharge_kWh": 0.0, "release_minutes": 0.0}, "rule_hits": [{"rule_id": "W07M02_RULE_SOC_SAFE", "effect": "block", "detail": "放电后预计 SOC 低于最低离站边界。", "score_delta": -100}], "projected_state_update": {"projected_soc_after_discharge_percent": 11.03, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 0.0}, "shape_checks": [{"shape_id": "SHAPE_SOC_DEPARTURE_SAFE", "source_rule_id": "W07M02_RULE_SOC_SAFE", "target_type": "Vehicle / V2GDischargeEvent", "fields_checked": ["current_soc_percent", "minimum_departure_soc_percent", "projected_soc_after_discharge_percent"], "passed": false, "effect": "block", "message": "放电后预计 SOC 低于最低离站边界。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_BLOCK_ACTION", "write_to": "DispatchActionContext.blocked", "value": true, "reason": "硬约束未通过，候选动作不参与最终选择。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": -999.0, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, {"action_id": "release_overstay_parking", "action_name": "释放超时占位车位", "action_type": "parking_release", "action_context": {"action_id": "release_overstay_parking", "action_type": "parking_release", "target_event_types": ["ParkingEvent", "Charger"], "candidate_fields": {"energy_kWh": 0.0, "delay_hours": 0.0, "discharge_kWh": 0.0, "release_minutes": 2.5, "projected_soc_after_discharge_percent": 11.03}}, "blocked": false, "score_total": 48.64, "score_breakdown": {"economic": 44.83, "grid_support": 66, "carbon_reduction": 45, "user_comfort": 54, "policy_bonus": -5.38}, "cost_reward": {"estimated_cost_CNY": 0.0, "estimated_reward_CNY": 5.0, "net_value_CNY": 5.0, "energy_kWh": 0.0, "discharge_kWh": 0.0, "release_minutes": 2.5}, "rule_hits": [{"rule_id": "W07M02_RULE_OVERSTAY_FEE", "effect": "cost_avoidance", "detail": "释放车位可避免继续产生超时占位成本。", "score_delta": 0.62}, {"rule_id": "W07M02_RULE_SOC_SAFE", "effect": "priority_adjust", "detail": "高速低 SOC 场景中，轻微占位收益低于补能安全需求。", "score_delta": -12}], "projected_state_update": {"projected_soc_after_discharge_percent": 11.03, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 2.5}, "shape_checks": [{"shape_id": "SHAPE_PARKING_OVERSTAY", "source_rule_id": "W07M02_RULE_OVERSTAY_FEE", "target_type": "ParkingEvent", "fields_checked": ["overstay_minutes", "overstay_fee_rate_CNY_per_min"], "passed": true, "effect": "cost_avoidance", "message": "释放车位可避免继续产生超时占位成本。"}, {"shape_id": "SHAPE_SOC_DEPARTURE_SAFE", "source_rule_id": "W07M02_RULE_SOC_SAFE", "target_type": "Vehicle / V2GDischargeEvent", "fields_checked": ["current_soc_percent", "minimum_departure_soc_percent", "projected_soc_after_discharge_percent"], "passed": true, "effect": "priority_adjust", "message": "高速低 SOC 场景中，轻微占位收益低于补能安全需求。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_WRITE_REWARD_TERM", "write_to": "DispatchActionContext.reward_terms.estimated_reward_CNY", "value": 5.0, "reason": "将 V2G 收益、占位成本避免或响应收益写入调度收益项。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": 48.64, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, {"action_id": "safety_fast_charge", "action_name": "安全优先快充至最低离站 SOC", "action_type": "safety_charge", "action_context": {"action_id": "safety_fast_charge", "action_type": "safety_charge", "target_event_types": ["ChargingEvent", "Vehicle"], "candidate_fields": {"energy_kWh": 28.0, "delay_hours": 0.0, "discharge_kWh": 0.0, "release_minutes": 0.0, "projected_soc_after_discharge_percent": 11.03}}, "blocked": false, "score_total": 53.03, "score_breakdown": {"economic": 33.16, "grid_support": 68, "carbon_reduction": 40, "user_comfort": 95, "policy_bonus": 44}, "cost_reward": {"estimated_cost_CNY": 49.84, "estimated_reward_CNY": 0.0, "net_value_CNY": -49.84, "energy_kWh": 28.0, "discharge_kWh": 0.0, "release_minutes": 0.0}, "rule_hits": [{"rule_id": "W07M02_RULE_SOC_SAFE", "effect": "satisfy", "detail": "高速低 SOC 场景优先满足最低离站电量。", "score_delta": 20}, {"rule_id": "W07M02_RULE_SOC_SAFE", "effect": "scene_bonus", "detail": "高速低 SOC 车辆以出行安全和快速补能为最高优先级。", "score_delta": 24}], "projected_state_update": {"projected_soc_after_discharge_percent": 11.03, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 0.0}, "shape_checks": [{"shape_id": "SHAPE_SOC_DEPARTURE_SAFE", "source_rule_id": "W07M02_RULE_SOC_SAFE", "target_type": "Vehicle / V2GDischargeEvent", "fields_checked": ["current_soc_percent", "minimum_departure_soc_percent", "projected_soc_after_discharge_percent"], "passed": true, "effect": "satisfy", "message": "高速低 SOC 场景优先满足最低离站电量。"}, {"shape_id": "SHAPE_SOC_DEPARTURE_SAFE", "source_rule_id": "W07M02_RULE_SOC_SAFE", "target_type": "Vehicle / V2GDischargeEvent", "fields_checked": ["current_soc_percent", "minimum_departure_soc_percent", "projected_soc_after_discharge_percent"], "passed": true, "effect": "scene_bonus", "message": "高速低 SOC 车辆以出行安全和快速补能为最高优先级。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_WRITE_COST_TERM", "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY", "value": 49.84, "reason": "将电价、能量需求或快充成本写入调度成本项。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": 53.03, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}], "selected_action": {"action_id": "safety_fast_charge", "action_name": "安全优先快充至最低离站 SOC", "action_type": "safety_charge", "action_context": {"action_id": "safety_fast_charge", "action_type": "safety_charge", "target_event_types": ["ChargingEvent", "Vehicle"], "candidate_fields": {"energy_kWh": 28.0, "delay_hours": 0.0, "discharge_kWh": 0.0, "release_minutes": 0.0, "projected_soc_after_discharge_percent": 11.03}}, "blocked": false, "score_total": 53.03, "score_breakdown": {"economic": 33.16, "grid_support": 68, "carbon_reduction": 40, "user_comfort": 95, "policy_bonus": 44}, "cost_reward": {"estimated_cost_CNY": 49.84, "estimated_reward_CNY": 0.0, "net_value_CNY": -49.84, "energy_kWh": 28.0, "discharge_kWh": 0.0, "release_minutes": 0.0}, "rule_hits": [{"rule_id": "W07M02_RULE_SOC_SAFE", "effect": "satisfy", "detail": "高速低 SOC 场景优先满足最低离站电量。", "score_delta": 20}, {"rule_id": "W07M02_RULE_SOC_SAFE", "effect": "scene_bonus", "detail": "高速低 SOC 车辆以出行安全和快速补能为最高优先级。", "score_delta": 24}], "projected_state_update": {"projected_soc_after_discharge_percent": 11.03, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 0.0}, "shape_checks": [{"shape_id": "SHAPE_SOC_DEPARTURE_SAFE", "source_rule_id": "W07M02_RULE_SOC_SAFE", "target_type": "Vehicle / V2GDischargeEvent", "fields_checked": ["current_soc_percent", "minimum_departure_soc_percent", "projected_soc_after_discharge_percent"], "passed": true, "effect": "satisfy", "message": "高速低 SOC 场景优先满足最低离站电量。"}, {"shape_id": "SHAPE_SOC_DEPARTURE_SAFE", "source_rule_id": "W07M02_RULE_SOC_SAFE", "target_type": "Vehicle / V2GDischargeEvent", "fields_checked": ["current_soc_percent", "minimum_departure_soc_percent", "projected_soc_after_discharge_percent"], "passed": true, "effect": "scene_bonus", "message": "高速低 SOC 车辆以出行安全和快速补能为最高优先级。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_WRITE_COST_TERM", "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY", "value": 49.84, "reason": "将电价、能量需求或快充成本写入调度成本项。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": 53.03, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, "decision_summary": {"selected_action_id": "safety_fast_charge", "selected_action_name": "安全优先快充至最低离站 SOC", "why_selected": "高速低 SOC 场景下用户出行安全优先，高功率快充优先级最高。", "score_total": 53.03}}, {"case_id": "W07M03_V2GPEAK_001", "scene": "V2GPeak", "case_title": "晚高峰授权车辆参与 V2G 响应", "station": {"station_name": "VPP 高峰响应聚合站", "station_type": "车网互动示范站", "grid_status": "晚高峰响应启动，授权车辆可参与 V2G 放电并获得响应收益", "carbon_intensity": 0.64, "demand_response_active": true, "target_response_kW": 60.0, "actual_response_kW": 56.0}, "vehicle_state": {"episode_id": "1", "charger_id": "1", "time_of_day": "11:52", "battery_capacity_kWh": 60.0, "current_soc_percent": 78.0, "target_soc_percent": 83.96, "minimum_departure_soc_percent": 62.0, "planned_stay_h": 1.63, "actual_stay_h": 0.14, "parking_grace_h": 2.0, "rated_power_kW": 120.0, "tariff_CNY_per_kWh": 1.14, "energy_gap_kWh": 3.57, "overstay_minutes": 2.1, "weather_code": 1, "human_interference_flag": 0, "departure_code": 1}, "kg_runtime_view": {"nodes": [{"id": "veh:w07m03_v2gpeak_001", "type": "Vehicle", "label": "EV 1", "fields": {"current_soc_percent": 78.0, "target_soc_percent": 83.96, "minimum_departure_soc_percent": 62.0, "battery_capacity_kWh": 60.0}}, {"id": "station:w07m03_v2gpeak_001", "type": "Station", "label": "VPP 高峰响应聚合站", "fields": {"station_type": "车网互动示范站", "carbon_intensity": 0.64, "grid_status": "晚高峰响应启动，授权车辆可参与 V2G 放电并获得响应收益"}}, {"id": "charger:w07m03_v2gpeak_001", "type": "Charger", "label": "Charger 1", "fields": {"rated_power_kW": 120.0, "tariff_CNY_per_kWh": 1.14}}, {"id": "event:charging:w07m03_v2gpeak_001", "type": "ChargingEvent", "label": "ChargingEvent", "fields": {"time_of_day": "11:52", "planned_stay_h": 1.63, "energy_gap_kWh": 3.57}}, {"id": "event:parking:w07m03_v2gpeak_001", "type": "ParkingEvent", "label": "ParkingEvent", "fields": {"parking_grace_h": 2.0, "overstay_minutes": 2.1}}, {"id": "profile:w07m03_v2gpeak_001", "type": "DispatchPolicyProfile", "label": "多目标调度画像", "fields": {"economic_weight": 0.32, "grid_support_weight": 0.26, "carbon_weight": 0.22, "comfort_weight": 0.14, "policy_weight": 0.06}}, {"id": "event:dr:w07m03_v2gpeak_001", "type": "DemandResponseEvent", "label": "DemandResponseEvent", "fields": {"target_response_kW": 60.0, "actual_response_kW": 56.0, "response_ratio": 0.933}}], "edges": [{"source": "veh:w07m03_v2gpeak_001", "relation": "uses", "target": "charger:w07m03_v2gpeak_001"}, {"source": "charger:w07m03_v2gpeak_001", "relation": "located_at", "target": "station:w07m03_v2gpeak_001"}, {"source": "event:charging:w07m03_v2gpeak_001", "relation": "for_vehicle", "target": "veh:w07m03_v2gpeak_001"}, {"source": "event:parking:w07m03_v2gpeak_001", "relation": "after_or_during", "target": "event:charging:w07m03_v2gpeak_001"}, {"source": "profile:w07m03_v2gpeak_001", "relation": "controls_scoring_for", "target": "event:charging:w07m03_v2gpeak_001"}, {"source": "event:dr:w07m03_v2gpeak_001", "relation": "requests_flexibility_from", "target": "station:w07m03_v2gpeak_001"}]}, "runtime_pipeline": ["dataset_build EV 事件字段读取", "映射为 Vehicle / Charger / ChargingEvent / ParkingEvent 等图谱对象", "为每个候选动作生成 DispatchActionContext", "按目标对象和调度接口筛选 PolicyRule 与 Shape", "执行 Shape 字段检查并标记 blocked 或 passed", "触发 OutcomeBinding 写回成本、收益、结算资格和多目标评分", "调度器选择未被硬约束阻断且综合评分最高的动作"], "candidate_actions": [{"action_id": "charge_now", "action_name": "立即充电至目标 SOC", "action_type": "charge", "action_context": {"action_id": "charge_now", "action_type": "charge", "target_event_types": ["ChargingEvent"], "candidate_fields": {"energy_kWh": 3.57, "delay_hours": 0.0, "discharge_kWh": 0.0, "release_minutes": 0.0, "projected_soc_after_discharge_percent": 78.0}}, "blocked": false, "score_total": 52.88, "score_breakdown": {"economic": 63.08, "grid_support": 48, "carbon_reduction": 38.07, "user_comfort": 82, "policy_bonus": 6}, "cost_reward": {"estimated_cost_CNY": 4.07, "estimated_reward_CNY": 0.0, "net_value_CNY": -4.07, "energy_kWh": 3.57, "discharge_kWh": 0.0, "release_minutes": 0.0}, "rule_hits": [{"rule_id": "W07M02_RULE_SOC_SAFE", "effect": "satisfy", "detail": "立即补能可以保障离站 SOC。", "score_delta": 4}, {"rule_id": "W07M02_RULE_GREEN_CERT", "effect": "carbon_reward", "detail": "绿色电量/绿证收益进入低碳评分。", "score_delta": 0.12}], "projected_state_update": {"projected_soc_after_discharge_percent": 78.0, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 0.0}, "shape_checks": [{"shape_id": "SHAPE_SOC_DEPARTURE_SAFE", "source_rule_id": "W07M02_RULE_SOC_SAFE", "target_type": "Vehicle / V2GDischargeEvent", "fields_checked": ["current_soc_percent", "minimum_departure_soc_percent", "projected_soc_after_discharge_percent"], "passed": true, "effect": "satisfy", "message": "立即补能可以保障离站 SOC。"}, {"shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING", "source_rule_id": "W07M02_RULE_GREEN_CERT", "target_type": "GreenCertificateAsset / ChargingEvent", "fields_checked": ["energy_kWh", "green_cert_bonus_per_kWh"], "passed": true, "effect": "carbon_reward", "message": "绿色电量/绿证收益进入低碳评分。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_WRITE_COST_TERM", "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY", "value": 4.07, "reason": "将电价、能量需求或快充成本写入调度成本项。"}, {"outcome_binding": "OUTCOME_ADD_CARBON_REWARD", "write_to": "DispatchActionContext.carbon_reward", "value": 0.12, "reason": "绿色电量和绿证收益进入低碳评分。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": 52.88, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, {"action_id": "delay_to_valley", "action_name": "延迟至谷段充电", "action_type": "delay_charge", "action_context": {"action_id": "delay_to_valley", "action_type": "delay_charge", "target_event_types": ["ChargingEvent", "DispatchPolicyProfile"], "candidate_fields": {"energy_kWh": 3.57, "delay_hours": 2.5, "discharge_kWh": 0.0, "release_minutes": 0.0, "projected_soc_after_discharge_percent": 78.0}}, "blocked": true, "score_total": -999.0, "score_breakdown": {"economic": 73.72, "grid_support": 82, "carbon_reduction": 62.25, "user_comfort": 68, "policy_bonus": 0.0}, "cost_reward": {"estimated_cost_CNY": 3.57, "estimated_reward_CNY": 0.0, "net_value_CNY": -3.57, "energy_kWh": 3.57, "discharge_kWh": 0.0, "release_minutes": 0.0}, "rule_hits": [{"rule_id": "W07M02_RULE_SOC_SAFE", "effect": "block", "detail": "停留时间不足，延迟后可能无法满足离站 SOC。", "score_delta": -100}, {"rule_id": "W07M02_RULE_GREEN_CERT", "effect": "carbon_reward", "detail": "绿色电量/绿证收益进入低碳评分。", "score_delta": 0.12}], "projected_state_update": {"projected_soc_after_discharge_percent": 78.0, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 0.0}, "shape_checks": [{"shape_id": "SHAPE_SOC_DEPARTURE_SAFE", "source_rule_id": "W07M02_RULE_SOC_SAFE", "target_type": "Vehicle / V2GDischargeEvent", "fields_checked": ["current_soc_percent", "minimum_departure_soc_percent", "projected_soc_after_discharge_percent"], "passed": false, "effect": "block", "message": "停留时间不足，延迟后可能无法满足离站 SOC。"}, {"shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING", "source_rule_id": "W07M02_RULE_GREEN_CERT", "target_type": "GreenCertificateAsset / ChargingEvent", "fields_checked": ["energy_kWh", "green_cert_bonus_per_kWh"], "passed": true, "effect": "carbon_reward", "message": "绿色电量/绿证收益进入低碳评分。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_BLOCK_ACTION", "write_to": "DispatchActionContext.blocked", "value": true, "reason": "硬约束未通过，候选动作不参与最终选择。"}, {"outcome_binding": "OUTCOME_WRITE_COST_TERM", "write_to": "DispatchActionContext.cost_terms.estimated_cost_CNY", "value": 3.57, "reason": "将电价、能量需求或快充成本写入调度成本项。"}, {"outcome_binding": "OUTCOME_ADD_CARBON_REWARD", "write_to": "DispatchActionContext.carbon_reward", "value": 0.12, "reason": "绿色电量和绿证收益进入低碳评分。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": -999.0, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, {"action_id": "v2g_peak_discharge", "action_name": "高峰 V2G 放电响应", "action_type": "v2g_discharge", "action_context": {"action_id": "v2g_peak_discharge", "action_type": "v2g_discharge", "target_event_types": ["V2GDischargeEvent", "DemandResponseEvent", "Vehicle"], "candidate_fields": {"energy_kWh": 0.0, "delay_hours": 0.0, "discharge_kWh": 9.6, "release_minutes": 0.0, "projected_soc_after_discharge_percent": 62.0}}, "blocked": false, "score_total": 84.52, "score_breakdown": {"economic": 94.2, "grid_support": 98, "carbon_reduction": 84, "user_comfort": 60.72, "policy_bonus": 32.0}, "cost_reward": {"estimated_cost_CNY": 0.0, "estimated_reward_CNY": 4.8, "net_value_CNY": 4.8, "energy_kWh": 0.0, "discharge_kWh": 9.6, "release_minutes": 0.0}, "rule_hits": [{"rule_id": "W07M02_RULE_V2G_PEAK_REWARD", "effect": "reward", "detail": "高峰放电产生 V2G 净收益。", "score_delta": 16}, {"rule_id": "W07M02_RULE_DR_VALID", "effect": "satisfy", "detail": "需求响应比例为 0.93。", "score_delta": 8}, {"rule_id": "W07M02_RULE_V2G_PEAK_REWARD", "effect": "scene_bonus", "detail": "晚高峰响应事件中，授权 V2G 车辆被优先调用。", "score_delta": 12}], "projected_state_update": {"projected_soc_after_discharge_percent": 62.0, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 9.6, "parking_minutes_released": 0.0}, "shape_checks": [{"shape_id": "SHAPE_V2G_SOC_AND_AUTH", "source_rule_id": "W07M02_RULE_V2G_PEAK_REWARD", "target_type": "V2GDischargeEvent", "fields_checked": ["owner_authorization_status", "discharge_kWh", "current_soc_percent"], "passed": true, "effect": "reward", "message": "高峰放电产生 V2G 净收益。"}, {"shape_id": "SHAPE_DEMAND_RESPONSE_VALID_RATIO", "source_rule_id": "W07M02_RULE_DR_VALID", "target_type": "DemandResponseEvent", "fields_checked": ["target_response_kW", "actual_response_kW", "response_ratio"], "passed": true, "effect": "satisfy", "message": "需求响应比例为 0.93。"}, {"shape_id": "SHAPE_V2G_SOC_AND_AUTH", "source_rule_id": "W07M02_RULE_V2G_PEAK_REWARD", "target_type": "V2GDischargeEvent", "fields_checked": ["owner_authorization_status", "discharge_kWh", "current_soc_percent"], "passed": true, "effect": "scene_bonus", "message": "晚高峰响应事件中，授权 V2G 车辆被优先调用。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_WRITE_REWARD_TERM", "write_to": "DispatchActionContext.reward_terms.estimated_reward_CNY", "value": 4.8, "reason": "将 V2G 收益、占位成本避免或响应收益写入调度收益项。"}, {"outcome_binding": "OUTCOME_MARK_SETTLEMENT_ELIGIBLE", "write_to": "DemandResponseEvent.settlement_eligible", "value": true, "reason": "需求响应比例通过有效性检查，可进入结算。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": 84.52, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, {"action_id": "release_overstay_parking", "action_name": "释放超时占位车位", "action_type": "parking_release", "action_context": {"action_id": "release_overstay_parking", "action_type": "parking_release", "target_event_types": ["ParkingEvent", "Charger"], "candidate_fields": {"energy_kWh": 0.0, "delay_hours": 0.0, "discharge_kWh": 0.0, "release_minutes": 2.1, "projected_soc_after_discharge_percent": 78.0}}, "blocked": false, "score_total": 56.16, "score_breakdown": {"economic": 60.7, "grid_support": 74, "carbon_reduction": 45, "user_comfort": 54, "policy_bonus": 0.53}, "cost_reward": {"estimated_cost_CNY": 0.0, "estimated_reward_CNY": 4.2, "net_value_CNY": 4.2, "energy_kWh": 0.0, "discharge_kWh": 0.0, "release_minutes": 2.1}, "rule_hits": [{"rule_id": "W07M02_RULE_OVERSTAY_FEE", "effect": "cost_avoidance", "detail": "释放车位可避免继续产生超时占位成本。", "score_delta": 0.53}], "projected_state_update": {"projected_soc_after_discharge_percent": 78.0, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 0.0, "parking_minutes_released": 2.1}, "shape_checks": [{"shape_id": "SHAPE_PARKING_OVERSTAY", "source_rule_id": "W07M02_RULE_OVERSTAY_FEE", "target_type": "ParkingEvent", "fields_checked": ["overstay_minutes", "overstay_fee_rate_CNY_per_min"], "passed": true, "effect": "cost_avoidance", "message": "释放车位可避免继续产生超时占位成本。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_WRITE_REWARD_TERM", "write_to": "DispatchActionContext.reward_terms.estimated_reward_CNY", "value": 4.2, "reason": "将 V2G 收益、占位成本避免或响应收益写入调度收益项。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": 56.16, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}], "selected_action": {"action_id": "v2g_peak_discharge", "action_name": "高峰 V2G 放电响应", "action_type": "v2g_discharge", "action_context": {"action_id": "v2g_peak_discharge", "action_type": "v2g_discharge", "target_event_types": ["V2GDischargeEvent", "DemandResponseEvent", "Vehicle"], "candidate_fields": {"energy_kWh": 0.0, "delay_hours": 0.0, "discharge_kWh": 9.6, "release_minutes": 0.0, "projected_soc_after_discharge_percent": 62.0}}, "blocked": false, "score_total": 84.52, "score_breakdown": {"economic": 94.2, "grid_support": 98, "carbon_reduction": 84, "user_comfort": 60.72, "policy_bonus": 32.0}, "cost_reward": {"estimated_cost_CNY": 0.0, "estimated_reward_CNY": 4.8, "net_value_CNY": 4.8, "energy_kWh": 0.0, "discharge_kWh": 9.6, "release_minutes": 0.0}, "rule_hits": [{"rule_id": "W07M02_RULE_V2G_PEAK_REWARD", "effect": "reward", "detail": "高峰放电产生 V2G 净收益。", "score_delta": 16}, {"rule_id": "W07M02_RULE_DR_VALID", "effect": "satisfy", "detail": "需求响应比例为 0.93。", "score_delta": 8}, {"rule_id": "W07M02_RULE_V2G_PEAK_REWARD", "effect": "scene_bonus", "detail": "晚高峰响应事件中，授权 V2G 车辆被优先调用。", "score_delta": 12}], "projected_state_update": {"projected_soc_after_discharge_percent": 62.0, "load_shifted_to_valley_kWh": 0.0, "v2g_response_kWh": 9.6, "parking_minutes_released": 0.0}, "shape_checks": [{"shape_id": "SHAPE_V2G_SOC_AND_AUTH", "source_rule_id": "W07M02_RULE_V2G_PEAK_REWARD", "target_type": "V2GDischargeEvent", "fields_checked": ["owner_authorization_status", "discharge_kWh", "current_soc_percent"], "passed": true, "effect": "reward", "message": "高峰放电产生 V2G 净收益。"}, {"shape_id": "SHAPE_DEMAND_RESPONSE_VALID_RATIO", "source_rule_id": "W07M02_RULE_DR_VALID", "target_type": "DemandResponseEvent", "fields_checked": ["target_response_kW", "actual_response_kW", "response_ratio"], "passed": true, "effect": "satisfy", "message": "需求响应比例为 0.93。"}, {"shape_id": "SHAPE_V2G_SOC_AND_AUTH", "source_rule_id": "W07M02_RULE_V2G_PEAK_REWARD", "target_type": "V2GDischargeEvent", "fields_checked": ["owner_authorization_status", "discharge_kWh", "current_soc_percent"], "passed": true, "effect": "scene_bonus", "message": "晚高峰响应事件中，授权 V2G 车辆被优先调用。"}], "outcome_writes": [{"outcome_binding": "OUTCOME_WRITE_REWARD_TERM", "write_to": "DispatchActionContext.reward_terms.estimated_reward_CNY", "value": 4.8, "reason": "将 V2G 收益、占位成本避免或响应收益写入调度收益项。"}, {"outcome_binding": "OUTCOME_MARK_SETTLEMENT_ELIGIBLE", "write_to": "DemandResponseEvent.settlement_eligible", "value": true, "reason": "需求响应比例通过有效性检查，可进入结算。"}, {"outcome_binding": "OUTCOME_WRITE_MULTI_OBJECTIVE_SCORE", "write_to": "DispatchActionContext.score_total", "value": 84.52, "reason": "调度器汇总成本、收益、硬约束和多目标评分。"}]}, "decision_summary": {"selected_action_id": "v2g_peak_discharge", "selected_action_name": "高峰 V2G 放电响应", "why_selected": "车辆具备 SOC 余量且需求响应有效，高峰放电可获得收益并支撑电网。", "score_total": 84.52}}], "summary": {"case_count": 5, "candidate_action_count": 21, "selected_actions": [{"case_id": "W07M03_OFFICE_001", "scene": "Office", "selected_action": "释放超时占位车位", "score_total": 66.58}, {"case_id": "W07M03_COMMERCIAL_001", "scene": "Commercial", "selected_action": "释放超时占位车位", "score_total": 56.16}, {"case_id": "W07M03_RESIDENTIAL_001", "scene": "Residential", "selected_action": "延迟至谷段充电", "score_total": 66.57}, {"case_id": "W07M03_HIGHWAY_001", "scene": "Highway", "selected_action": "安全优先快充至最低离站 SOC", "score_total": 53.03}, {"case_id": "W07M03_V2GPEAK_001", "scene": "V2GPeak", "selected_action": "高峰 V2G 放电响应", "score_total": 84.52}]}}</script>
+  <script>
+    const data = JSON.parse(document.getElementById("demo-data").textContent);
+    let currentCaseIndex = 0;
+    let currentActionId = null;
+
+    const sourceLabels = {
+      policy_library: "政策库规则",
+      operator_rule: "运营规则",
+      engineering_heuristic: "工程约束"
+    };
+
+    function el(id) {
+      return document.getElementById(id);
+    }
+
+    function fmt(value) {
+      if (value === null || value === undefined) return "-";
+      if (typeof value === "object") return JSON.stringify(value);
+      return String(value);
+    }
+
+    function renderCaseButtons() {
+      el("case-list").innerHTML = data.cases.map((item, idx) => `
+        <button class="case-button ${idx === currentCaseIndex ? "active" : ""}" data-case="${idx}">
+          <strong>${item.case_title}</strong>
+          <small>${item.scene} · ${item.selected_action.action_name}</small>
+        </button>
+      `).join("");
+      document.querySelectorAll(".case-button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentCaseIndex = Number(btn.dataset.case);
+          currentActionId = null;
+          renderAll();
+        });
+      });
+    }
+
+    function stateItems(caseItem) {
+      const s = caseItem.vehicle_state;
+      return [
+        ["当前时刻", s.time_of_day],
+        ["SOC", `${s.current_soc_percent}% → ${s.target_soc_percent}%`],
+        ["最低离站 SOC", `${s.minimum_departure_soc_percent}%`],
+        ["停留窗口", `${s.planned_stay_h} h`],
+        ["当前电价", `${s.tariff_CNY_per_kWh} 元/kWh`],
+        ["额定功率", `${s.rated_power_kW} kW`],
+        ["能量缺口", `${s.energy_gap_kWh} kWh`],
+        ["超时占位", `${s.overstay_minutes} min`],
+        ["碳强度", `${caseItem.station.carbon_intensity} kg/kWh`],
+        ["需求响应", caseItem.station.demand_response_active ? "启动" : "未启动"],
+        ["应约量", `${caseItem.station.target_response_kW} kW`],
+        ["实际响应", `${caseItem.station.actual_response_kW} kW`],
+      ];
+    }
+
+    function renderState(caseItem) {
+      el("state-grid").innerHTML = stateItems(caseItem).map(([label, value]) => `
+        <div><span class="mini-label">${label}</span><b>${value}</b></div>
+      `).join("");
+    }
+
+    function renderPipeline(caseItem) {
+      el("pipeline").innerHTML = caseItem.runtime_pipeline.map((step, idx) => `
+        <div class="pipeline-step"><b>${idx + 1}</b><span>${step}</span></div>
+      `).join("");
+    }
+
+    function renderKg(caseItem) {
+      el("kg-nodes").innerHTML = caseItem.kg_runtime_view.nodes.map(node => `
+        <article class="node">
+          <h4>${node.label}</h4>
+          <span class="type">${node.type}</span>
+          <div class="field-list">
+            ${Object.entries(node.fields).map(([k, v]) => `<span><b>${k}</b>: ${fmt(v)}</span>`).join("")}
+          </div>
+        </article>
+      `).join("");
+      el("kg-edges").innerHTML = caseItem.kg_runtime_view.edges.map(edge => `
+        <div class="edge"><b>${edge.source}</b><br>${edge.relation}<br><b>${edge.target}</b></div>
+      `).join("");
+    }
+
+    function metric(label, value) {
+      const width = Math.max(0, Math.min(100, Number(value) || 0));
+      return `<div class="metric"><span>${label}</span><b>${value}</b><i style="width:${width}%"></i></div>`;
+    }
+
+    function renderActions(caseItem) {
+      const selectedId = currentActionId || caseItem.selected_action.action_id;
+      const actions = [...caseItem.candidate_actions].sort((a, b) => b.score_total - a.score_total);
+      el("action-grid").innerHTML = actions.map(action => {
+        const b = action.score_breakdown;
+        return `
+          <article class="action-card ${action.blocked ? "blocked" : ""} ${action.action_id === selectedId ? "active" : ""}" data-action="${action.action_id}">
+            <div class="action-top">
+              <h4>${action.action_name}</h4>
+              <span class="score">${action.blocked ? "blocked" : action.score_total}</span>
+            </div>
+            ${metric("经济", b.economic)}
+            ${metric("电网", b.grid_support)}
+            ${metric("低碳", b.carbon_reduction)}
+            ${metric("舒适", b.user_comfort)}
+            <p class="money">成本 ${action.cost_reward.estimated_cost_CNY} 元 / 收益 ${action.cost_reward.estimated_reward_CNY} 元 / 净值 ${action.cost_reward.net_value_CNY} 元</p>
+          </article>
+        `;
+      }).join("");
+      document.querySelectorAll(".action-card").forEach(card => {
+        card.addEventListener("click", () => {
+          currentActionId = card.dataset.action;
+          renderActions(caseItem);
+          renderTrace(caseItem);
+        });
+      });
+    }
+
+    function selectedAction(caseItem) {
+      const id = currentActionId || caseItem.selected_action.action_id;
+      return caseItem.candidate_actions.find(action => action.action_id === id) || caseItem.selected_action;
+    }
+
+    function renderTrace(caseItem) {
+      const action = selectedAction(caseItem);
+      el("rule-hits").innerHTML = action.rule_hits.map(hit => `
+        <div class="hit"><span class="tag">${hit.rule_id}</span><span class="tag">${hit.effect}</span><br>${hit.detail}<br>score_delta: ${hit.score_delta}</div>
+      `).join("") || "<p class='summary-text'>当前动作未命中额外规则。</p>";
+      el("shape-checks").innerHTML = action.shape_checks.map(check => `
+        <div class="check ${check.passed ? "pass" : "fail"}">
+          <span class="tag">${check.passed ? "passed" : "blocked"}</span><span class="tag">${check.shape_id}</span>
+          <br>target: ${check.target_type}
+          <br>fields: ${check.fields_checked.join(", ")}
+          <br>${check.message}
+        </div>
+      `).join("");
+      el("outcome-writes").innerHTML = action.outcome_writes.map(write => `
+        <div class="write">
+          <span class="tag">${write.outcome_binding}</span>
+          <br>write_to: ${write.write_to}
+          <br>value: ${fmt(write.value)}
+          <br>${write.reason}
+        </div>
+      `).join("");
+      el("action-context").innerHTML = `
+        <div class="write">
+          <span class="tag">${action.action_context.action_type}</span>
+          <br>target_event_types: ${action.action_context.target_event_types.join(", ")}
+          <br>candidate_fields:
+          <pre>${JSON.stringify(action.action_context.candidate_fields, null, 2)}</pre>
+        </div>
+      `;
+    }
+
+    function renderRules() {
+      el("rules").innerHTML = data.policy_signals.map(rule => `
+        <article class="rule-card">
+          <h4>${rule.title}</h4>
+          <span class="tag source-${rule.source_category}">${sourceLabels[rule.source_category] || rule.source_category}</span>
+          <span class="tag">${rule.effect_type}</span>
+          <p>${rule.explanation}</p>
+          <p><b>target:</b> ${rule.target}<br><b>shape:</b> ${rule.shape_id}<br><b>outcome:</b> ${rule.outcome_binding}</p>
+        </article>
+      `).join("");
+    }
+
+    function renderAll() {
+      const caseItem = data.cases[currentCaseIndex];
+      renderCaseButtons();
+      el("case-scene").textContent = `${caseItem.scene} · ${caseItem.station.station_type}`;
+      el("case-title").textContent = caseItem.case_title;
+      el("case-summary").textContent = caseItem.station.grid_status + " " + caseItem.decision_summary.why_selected;
+      el("selected-action").textContent = caseItem.selected_action.action_name;
+      el("selected-score").textContent = `综合评分 ${caseItem.selected_action.score_total}`;
+      renderState(caseItem);
+      renderPipeline(caseItem);
+      renderKg(caseItem);
+      renderActions(caseItem);
+      renderTrace(caseItem);
+      renderRules();
+    }
+
+    el("kpi-case").textContent = `${data.summary.case_count} 个`;
+    el("kpi-action").textContent = `${data.summary.candidate_action_count} 个`;
+    el("kpi-rule").textContent = `${data.policy_signals.length} 类`;
+    el("json-view").textContent = JSON.stringify(data, null, 2);
+    renderAll();
+  </script>
+</body>
+</html>

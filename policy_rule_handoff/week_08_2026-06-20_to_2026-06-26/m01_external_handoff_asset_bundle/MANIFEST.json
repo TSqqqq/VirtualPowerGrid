@@ -1,0 +1,47 @@
+{
+  "bundle_id": "week08_m01_external_handoff_asset_bundle",
+  "project": "EV-VPP policy rule KG dispatch assets",
+  "created_at": "2026-06-27",
+  "purpose": "整理现有政策规则库、规则投影、知识图谱扩展、调度 demo 与运行审计资产，用于外校协作沟通。",
+  "status": "demo_runtime_handoff",
+  "summary": {
+    "rule_cards_total": 310,
+    "base_rule_cards": 215,
+    "supplement_rule_cards": 95,
+    "policy_facts_generated": 95,
+    "policy_rules_generated": 79,
+    "shapes_generated": 79,
+    "outcome_bindings_generated": 79,
+    "dispatch_cases": 5,
+    "candidate_actions": 21,
+    "shape_checks": 36,
+    "outcome_writes": 56,
+    "audit_issue_count": 0
+  },
+  "directories": {
+    "rules": "文本规则库与规则库统计摘要。",
+    "projection": "规则投影改写结果、投影包、摘要和样例。",
+    "kg_extension": "高层 KG 扩展蓝图、扩展 runtime 代码和导入验证结果。",
+    "dispatch_demo": "调度场景、调度决策结果和交互式 HTML demo。",
+    "audit": "动态图谱运行契约和审计结果。",
+    "scripts": "关键生成和验证脚本快照。",
+    "docs": "预留外部对接说明目录。"
+  },
+  "entry_files": [
+    "README.md",
+    "rules/stage1_rule_card_library_310.csv",
+    "projection/policy_projection_bundle_week07_supplement.json",
+    "kg_extension/kg_extension_blueprint_week07.json",
+    "kg_extension/ev_vpp_week07_extension.py",
+    "dispatch_demo/rule_driven_dispatch_demo.html",
+    "dispatch_demo/dispatch_decision_result.json",
+    "audit/dispatch_runtime_contract.json",
+    "audit/dispatch_runtime_audit_result.json"
+  ],
+  "known_boundaries": [
+    "当前资产属于 demo/runtime 原型层，不等同于最终数据库级 KG schema。",
+    "当前调度 demo 使用透明加权评分，不等同于完整多目标强化学习训练系统。",
+    "当前审计验证 demo 输出一致性，不代表所有 310 条规则已经全量自动参与调度。",
+    "脚本快照部分仍使用原始项目周目录路径，独立运行前需要检查 ROOT、OUT_DIR 和输入路径。"
+  ]
+}

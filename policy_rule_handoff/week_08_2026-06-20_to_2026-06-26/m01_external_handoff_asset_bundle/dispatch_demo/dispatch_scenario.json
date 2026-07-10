@@ -1,0 +1,251 @@
+{
+  "demo_id": "W07M03_RULE_DRIVEN_DISPATCH_DEMO",
+  "input_sources": [
+    "dataset_build/data/simulation/EV_Dataset_Office.csv",
+    "dataset_build/data/simulation/EV_Dataset_Commercial.csv",
+    "dataset_build/data/simulation/EV_Dataset_Residential.csv",
+    "dataset_build/data/simulation/EV_Dataset_Highway.csv",
+    "weekly_artifacts/week_07_2026-06-13_to_2026-06-19/m02_supplement_projection_rewrite/policy_projection_bundle_w07m02_supplement.json"
+  ],
+  "policy_signals": [
+    {
+      "rule_id": "W07M02_RULE_SOC_SAFE",
+      "title": "离站 SOC 安全边界",
+      "effect_type": "hard_constraint",
+      "target": "Vehicle / V2GDischargeEvent",
+      "explanation": "若预计离站 SOC 低于最低安全边界，则禁止继续放电或过度延迟充电。",
+      "source_category": "engineering_heuristic",
+      "source_basis": "Week07 新增经验性调度规则，用于补足车主出行安全约束。",
+      "projection_asset": "PolicyRule + Shape",
+      "shape_id": "SHAPE_SOC_DEPARTURE_SAFE",
+      "outcome_binding": "OUTCOME_BLOCK_ACTION"
+    },
+    {
+      "rule_id": "W07M02_RULE_VALLEY_CHARGE",
+      "title": "低谷时段优先充电",
+      "effect_type": "reward_term",
+      "target": "ChargingEvent",
+      "explanation": "当车辆停留时间允许时，延迟到谷段充电可降低购电成本并减轻峰段负荷。",
+      "source_category": "policy_library",
+      "source_basis": "来自分时电价、需求侧管理和削峰填谷相关规则的调度化改写。",
+      "projection_asset": "PolicyFact + PolicyRuleSoft",
+      "shape_id": "SHAPE_STAY_WINDOW_AND_TARIFF",
+      "outcome_binding": "OUTCOME_ADD_COST_REDUCTION_REWARD"
+    },
+    {
+      "rule_id": "W07M02_RULE_V2G_PEAK_REWARD",
+      "title": "高峰 V2G 放电收益",
+      "effect_type": "reward_term",
+      "target": "V2GDischargeEvent",
+      "explanation": "车辆具备授权和 SOC 余量时，可在高峰释放电量获得放电收益。",
+      "source_category": "operator_rule",
+      "source_basis": "来自 V2G 运营结算和车网互动示范收益规则的调度化改写。",
+      "projection_asset": "PolicyRule + OutcomeBinding",
+      "shape_id": "SHAPE_V2G_SOC_AND_AUTH",
+      "outcome_binding": "OUTCOME_CALCULATE_V2G_REWARD"
+    },
+    {
+      "rule_id": "W07M02_RULE_DR_VALID",
+      "title": "需求响应有效性",
+      "effect_type": "hard_constraint",
+      "target": "DemandResponseEvent",
+      "explanation": "实际调节量处于应约量 70%-130% 区间时，响应可进入结算。",
+      "source_category": "policy_library",
+      "source_basis": "来自需求响应有效调节量与结算条件相关政策规则。",
+      "projection_asset": "PolicyRuleHard + Shape",
+      "shape_id": "SHAPE_DEMAND_RESPONSE_VALID_RATIO",
+      "outcome_binding": "OUTCOME_MARK_SETTLEMENT_ELIGIBLE"
+    },
+    {
+      "rule_id": "W07M02_RULE_OVERSTAY_FEE",
+      "title": "充满后超时占位惩罚",
+      "effect_type": "cost_term",
+      "target": "ParkingEvent",
+      "explanation": "车辆达到目标 SOC 后继续占位时，调度应优先释放车位或计入占位成本。",
+      "source_category": "operator_rule",
+      "source_basis": "来自充电运营平台超时占位费、停车周转规则。",
+      "projection_asset": "PolicyRuleHard + OutcomeBinding",
+      "shape_id": "SHAPE_PARKING_OVERSTAY",
+      "outcome_binding": "OUTCOME_CALCULATE_OVERSTAY_COST"
+    },
+    {
+      "rule_id": "W07M02_RULE_GREEN_CERT",
+      "title": "绿证与低碳收益",
+      "effect_type": "carbon_reward",
+      "target": "GreenCertificateAsset / DispatchPolicyProfile",
+      "explanation": "绿色电量可折算为绿证或低碳收益，进入调度奖励项。",
+      "source_category": "policy_library",
+      "source_basis": "来自绿证、绿电交易和碳收益相关规则的调度化改写。",
+      "projection_asset": "PolicyFact + OutcomeBinding",
+      "shape_id": "SHAPE_GREEN_ENERGY_ACCOUNTING",
+      "outcome_binding": "OUTCOME_ADD_CARBON_REWARD"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "W07M03_OFFICE_001",
+      "scene": "Office",
+      "case_title": "办公区长停留车辆参与午间削峰",
+      "station": {
+        "station_name": "办公园区 VPP 聚合站",
+        "station_type": "办公区公共充电站",
+        "grid_status": "午间负荷上升，晚高峰前需要保留部分可调容量",
+        "carbon_intensity": 0.62,
+        "demand_response_active": true,
+        "target_response_kW": 40.0,
+        "actual_response_kW": 38.0
+      },
+      "vehicle_state": {
+        "episode_id": "1",
+        "charger_id": "1",
+        "time_of_day": "10:16",
+        "battery_capacity_kWh": 70.0,
+        "current_soc_percent": 45.49,
+        "target_soc_percent": 100.0,
+        "minimum_departure_soc_percent": 55.0,
+        "planned_stay_h": 8.78,
+        "actual_stay_h": 3.22,
+        "parking_grace_h": 8.0,
+        "rated_power_kW": 60.0,
+        "tariff_CNY_per_kWh": 1.36,
+        "energy_gap_kWh": 38.16,
+        "overstay_minutes": 164.8,
+        "weather_code": 2,
+        "human_interference_flag": 0,
+        "departure_code": 1
+      }
+    },
+    {
+      "case_id": "W07M03_COMMERCIAL_001",
+      "scene": "Commercial",
+      "case_title": "商圈快充车辆在排队压力下完成快速补能",
+      "station": {
+        "station_name": "商圈快充协同站",
+        "station_type": "商业综合体快充站",
+        "grid_status": "商圈午后负荷较高，充电排队和车位周转压力并存",
+        "carbon_intensity": 0.58,
+        "demand_response_active": false,
+        "target_response_kW": 0.0,
+        "actual_response_kW": 0.0
+      },
+      "vehicle_state": {
+        "episode_id": "1",
+        "charger_id": "1",
+        "time_of_day": "11:47",
+        "battery_capacity_kWh": 60.0,
+        "current_soc_percent": 60.34,
+        "target_soc_percent": 83.96,
+        "minimum_departure_soc_percent": 45.0,
+        "planned_stay_h": 1.63,
+        "actual_stay_h": 0.14,
+        "parking_grace_h": 2.0,
+        "rated_power_kW": 120.0,
+        "tariff_CNY_per_kWh": 1.14,
+        "energy_gap_kWh": 14.17,
+        "overstay_minutes": 2.1,
+        "weather_code": 1,
+        "human_interference_flag": 0,
+        "departure_code": 1
+      }
+    },
+    {
+      "case_id": "W07M03_RESIDENTIAL_001",
+      "scene": "Residential",
+      "case_title": "居民区夜间车辆延迟至谷段充电",
+      "station": {
+        "station_name": "居民区夜间慢充站",
+        "station_type": "居民区公共慢充站",
+        "grid_status": "夜间可转移充电空间较大，适合延迟至谷段",
+        "carbon_intensity": 0.48,
+        "demand_response_active": false,
+        "target_response_kW": 0.0,
+        "actual_response_kW": 0.0
+      },
+      "vehicle_state": {
+        "episode_id": "4",
+        "charger_id": "4",
+        "time_of_day": "18:26",
+        "battery_capacity_kWh": 70.0,
+        "current_soc_percent": 52.45,
+        "target_soc_percent": 100.0,
+        "minimum_departure_soc_percent": 50.0,
+        "planned_stay_h": 14.08,
+        "actual_stay_h": 4.11,
+        "parking_grace_h": 1.5,
+        "rated_power_kW": 7.0,
+        "tariff_CNY_per_kWh": 1.3,
+        "energy_gap_kWh": 33.29,
+        "overstay_minutes": 33.9,
+        "weather_code": 2,
+        "human_interference_flag": 0,
+        "departure_code": 1
+      }
+    },
+    {
+      "case_id": "W07M03_HIGHWAY_001",
+      "scene": "Highway",
+      "case_title": "高速低 SOC 车辆优先保障出行安全",
+      "station": {
+        "station_name": "高速服务区超快充站",
+        "station_type": "高速服务区快充站",
+        "grid_status": "补能时效优先，SOC 安全约束优先级最高",
+        "carbon_intensity": 0.66,
+        "demand_response_active": true,
+        "target_response_kW": 80.0,
+        "actual_response_kW": 62.0
+      },
+      "vehicle_state": {
+        "episode_id": "15",
+        "charger_id": "2",
+        "time_of_day": "12:41",
+        "battery_capacity_kWh": 75.0,
+        "current_soc_percent": 11.03,
+        "target_soc_percent": 81.14,
+        "minimum_departure_soc_percent": 60.0,
+        "planned_stay_h": 0.39,
+        "actual_stay_h": 0.19,
+        "parking_grace_h": 0.5,
+        "rated_power_kW": 250.0,
+        "tariff_CNY_per_kWh": 1.78,
+        "energy_gap_kWh": 52.58,
+        "overstay_minutes": 2.5,
+        "weather_code": 2,
+        "human_interference_flag": 0,
+        "departure_code": 1
+      }
+    },
+    {
+      "case_id": "W07M03_V2GPEAK_001",
+      "scene": "V2GPeak",
+      "case_title": "晚高峰授权车辆参与 V2G 响应",
+      "station": {
+        "station_name": "VPP 高峰响应聚合站",
+        "station_type": "车网互动示范站",
+        "grid_status": "晚高峰响应启动，授权车辆可参与 V2G 放电并获得响应收益",
+        "carbon_intensity": 0.64,
+        "demand_response_active": true,
+        "target_response_kW": 60.0,
+        "actual_response_kW": 56.0
+      },
+      "vehicle_state": {
+        "episode_id": "1",
+        "charger_id": "1",
+        "time_of_day": "11:52",
+        "battery_capacity_kWh": 60.0,
+        "current_soc_percent": 78.0,
+        "target_soc_percent": 83.96,
+        "minimum_departure_soc_percent": 62.0,
+        "planned_stay_h": 1.63,
+        "actual_stay_h": 0.14,
+        "parking_grace_h": 2.0,
+        "rated_power_kW": 120.0,
+        "tariff_CNY_per_kWh": 1.14,
+        "energy_gap_kWh": 3.57,
+        "overstay_minutes": 2.1,
+        "weather_code": 1,
+        "human_interference_flag": 0,
+        "departure_code": 1
+      }
+    }
+  ]
+}

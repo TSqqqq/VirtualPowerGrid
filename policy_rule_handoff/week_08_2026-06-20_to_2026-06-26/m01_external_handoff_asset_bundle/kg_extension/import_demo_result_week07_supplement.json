@@ -1,0 +1,626 @@
+{
+  "bundle_path": "weekly_artifacts/week_07_2026-06-13_to_2026-06-19/m02_supplement_projection_rewrite/policy_projection_bundle_w07m02_supplement.json",
+  "demo_id": "W07M02_SUPPLEMENT_IMPORT_DEMO_001",
+  "fact_apply_results": [
+    {
+      "applied": true,
+      "fact_id": "W07M02_FACT_0002",
+      "updated_fields": [
+        "dispatch_interface",
+        "numeric_signals",
+        "policy_signal_id",
+        "policy_signal_title",
+        "projection_status",
+        "source_topic_bucket"
+      ]
+    },
+    {
+      "applied": true,
+      "fact_id": "W07M02_FACT_0017",
+      "updated_fields": [
+        "dispatch_interface",
+        "numeric_signals",
+        "policy_signal_id",
+        "policy_signal_title",
+        "projection_status",
+        "source_topic_bucket"
+      ]
+    },
+    {
+      "applied": true,
+      "fact_id": "W07M02_FACT_0050",
+      "updated_fields": [
+        "dispatch_interface",
+        "numeric_signals",
+        "policy_signal_id",
+        "policy_signal_title",
+        "projection_status",
+        "source_topic_bucket"
+      ]
+    },
+    {
+      "applied": true,
+      "fact_id": "W07M02_FACT_0065",
+      "updated_fields": [
+        "dispatch_interface",
+        "numeric_signals",
+        "policy_signal_id",
+        "policy_signal_title",
+        "projection_status",
+        "source_topic_bucket"
+      ]
+    },
+    {
+      "applied": true,
+      "fact_id": "W07M02_FACT_0075",
+      "updated_fields": [
+        "dispatch_interface",
+        "numeric_signals",
+        "policy_signal_id",
+        "policy_signal_title",
+        "projection_status",
+        "source_topic_bucket"
+      ]
+    },
+    {
+      "applied": true,
+      "fact_id": "W07M02_FACT_0084",
+      "updated_fields": [
+        "dispatch_interface",
+        "numeric_signals",
+        "policy_signal_id",
+        "policy_signal_title",
+        "projection_status",
+        "source_topic_bucket"
+      ]
+    },
+    {
+      "applied": true,
+      "fact_id": "W07M02_FACT_0035",
+      "updated_fields": [
+        "dispatch_interface",
+        "numeric_signals",
+        "policy_signal_id",
+        "policy_signal_title",
+        "projection_status",
+        "source_topic_bucket"
+      ]
+    }
+  ],
+  "graph_counts": {
+    "entities": 6,
+    "events": 6,
+    "relations": 0
+  },
+  "rule_evaluation_results": [
+    {
+      "callback_results": [],
+      "outcomes": [
+        {
+          "applied": true,
+          "callback_result": {
+            "callback_name": "calculate_green_certificate_settlement",
+            "dispatch_interface": "settlement_terms",
+            "numeric_signals": [
+              "1000千瓦时"
+            ],
+            "settlement_amount_CNY": 420.0,
+            "source_rule_id": "w07m01_supplement_002",
+            "status": "executed"
+          },
+          "message": "THEN calculate settlement or compliance result according to “绿证核算中，1个绿证单位对应1000千瓦时可再生能源电量。”；保留数值信号：1000千瓦时.",
+          "outcome_id": "W07M02_OUTCOME_0002",
+          "outcome_mode": "TRIGGER_CALLBACK"
+        }
+      ],
+      "rule_id": "W07M02_RULE_0002",
+      "shape_results": [
+        {
+          "details": [
+            {
+              "actual_value": true,
+              "expected_value": null,
+              "field": "settlement_context_available",
+              "operator": "exists",
+              "passed": true
+            }
+          ],
+          "matched_target": true,
+          "message": "",
+          "passed": true,
+          "shape_id": "W07M02_SHAPE_0002"
+        }
+      ],
+      "triggered": true
+    },
+    {
+      "callback_results": [],
+      "outcomes": [
+        {
+          "applied": true,
+          "callback_result": {
+            "allowance_compliance_gap": 15.0,
+            "callback_name": "calculate_carbon_allowance_balance",
+            "dispatch_interface": "settlement_terms",
+            "numeric_signals": [],
+            "source_rule_id": "w07m01_supplement_017",
+            "status": "executed"
+          },
+          "message": "THEN calculate settlement or compliance result according to “重点排放单位应根据核查后的年度排放结果，在规定时限内足额清缴碳排放配额。”.",
+          "outcome_id": "W07M02_OUTCOME_0017",
+          "outcome_mode": "TRIGGER_CALLBACK"
+        }
+      ],
+      "rule_id": "W07M02_RULE_0017",
+      "shape_results": [
+        {
+          "details": [
+            {
+              "actual_value": true,
+              "expected_value": null,
+              "field": "settlement_context_available",
+              "operator": "exists",
+              "passed": true
+            }
+          ],
+          "matched_target": true,
+          "message": "",
+          "passed": true,
+          "shape_id": "W07M02_SHAPE_0017"
+        }
+      ],
+      "triggered": true
+    },
+    {
+      "callback_results": [],
+      "outcomes": [
+        {
+          "applied": true,
+          "callback_result": {
+            "callback_name": "calculate_response_validity_and_settlement",
+            "dispatch_interface": "hard_constraints",
+            "numeric_signals": [],
+            "response_ratio": 0.95,
+            "source_rule_id": "w07m01_supplement_050",
+            "status": "executed",
+            "valid_response": true
+          },
+          "message": "THEN enforce the mandatory constraint described by “快速响应和实时响应场景中，实际调节量应按基准功率减实际测量负荷计算。”.",
+          "outcome_id": "W07M02_OUTCOME_0050",
+          "outcome_mode": "TRIGGER_CALLBACK"
+        }
+      ],
+      "rule_id": "W07M02_RULE_0050",
+      "shape_results": [
+        {
+          "details": [
+            {
+              "actual_value": true,
+              "expected_value": null,
+              "field": "constraint_applicable",
+              "operator": "exists",
+              "passed": true
+            }
+          ],
+          "matched_target": true,
+          "message": "",
+          "passed": true,
+          "shape_id": "W07M02_SHAPE_0050"
+        }
+      ],
+      "triggered": true
+    },
+    {
+      "callback_results": [],
+      "outcomes": [
+        {
+          "applied": true,
+          "callback_result": {
+            "callback_name": "calculate_parking_overstay_fee",
+            "dispatch_interface": "cost_terms",
+            "numeric_signals": [
+              "20分钟"
+            ],
+            "parking_overstay_fee_CNY": 52.0,
+            "source_rule_id": "w07m01_supplement_065",
+            "status": "executed"
+          },
+          "message": "THEN use this rule as a cost or penalty term: “Tesla 车辆在开始计费后的20分钟内驶离充电车位时，不收取超时占用费。”；保留数值信号：20分钟.",
+          "outcome_id": "W07M02_OUTCOME_0065",
+          "outcome_mode": "TRIGGER_CALLBACK"
+        }
+      ],
+      "rule_id": "W07M02_RULE_0065",
+      "shape_results": [
+        {
+          "details": [
+            {
+              "actual_value": true,
+              "expected_value": null,
+              "field": "cost_signal_available",
+              "operator": "exists",
+              "passed": true
+            }
+          ],
+          "matched_target": true,
+          "message": "",
+          "passed": true,
+          "shape_id": "W07M02_SHAPE_0065"
+        }
+      ],
+      "triggered": true
+    },
+    {
+      "callback_results": [],
+      "outcomes": [
+        {
+          "applied": true,
+          "callback_result": {
+            "callback_name": "calculate_v2g_net_reward",
+            "dispatch_interface": "hard_constraints",
+            "numeric_signals": [],
+            "source_rule_id": "w07m01_supplement_075",
+            "status": "executed",
+            "v2g_net_reward_CNY": 9.0
+          },
+          "message": "THEN enforce the mandatory constraint described by “调度 V2G 放电时应保留车主出行所需 SOC 安全边界，低于安全边界的车辆不得继续放电。”.",
+          "outcome_id": "W07M02_OUTCOME_0075",
+          "outcome_mode": "TRIGGER_CALLBACK"
+        }
+      ],
+      "rule_id": "W07M02_RULE_0075",
+      "shape_results": [
+        {
+          "details": [
+            {
+              "actual_value": true,
+              "expected_value": null,
+              "field": "constraint_applicable",
+              "operator": "exists",
+              "passed": true
+            }
+          ],
+          "matched_target": true,
+          "message": "",
+          "passed": true,
+          "shape_id": "W07M02_SHAPE_0075"
+        }
+      ],
+      "triggered": true
+    },
+    {
+      "callback_results": [],
+      "outcomes": [
+        {
+          "applied": true,
+          "message": "THEN convert this rule into reward, subsidy, priority score or green preference: “当调度动作产生可核算绿证收益时，可将绿证收益作为成本抵扣项计入目标函数。”.",
+          "outcome_id": "W07M02_OUTCOME_0084",
+          "outcome_mode": "REWARD_BONUS"
+        }
+      ],
+      "rule_id": "W07M02_RULE_0084",
+      "shape_results": [
+        {
+          "details": [
+            {
+              "actual_value": true,
+              "expected_value": null,
+              "field": "reward_signal_available",
+              "operator": "exists",
+              "passed": true
+            }
+          ],
+          "matched_target": true,
+          "message": "",
+          "passed": true,
+          "shape_id": "W07M02_SHAPE_0084"
+        }
+      ],
+      "triggered": true
+    }
+  ],
+  "runtime_counts": {
+    "callbacks": 11,
+    "outcome_bindings": 79,
+    "policy_facts": 95,
+    "policy_rules": 79,
+    "shapes": 79
+  },
+  "selected_state_after_import": {
+    "carbon_asset": {
+      "attributes": {
+        "carbon_allowance_tCO2e": 80.0,
+        "carbon_price_CNY_per_tCO2e": 0.0,
+        "cost_applicable": false,
+        "reward_applicable": false,
+        "settlement_context_available": true,
+        "src_relation_ids": [],
+        "tar_relation_ids": [],
+        "verified_emission_tCO2e": 95.0
+      },
+      "id": "w07_asset_carbon",
+      "type": "CARBON_ASSET"
+    },
+    "carbon_inclusion": {
+      "attributes": {
+        "carbon_inclusion_credit": 32.0,
+        "carbon_points": 0.0,
+        "credit_status": "available",
+        "reward_signal_available": true,
+        "settlement_context_available": true,
+        "src_relation_ids": [],
+        "tar_relation_ids": []
+      },
+      "id": "w07_carbon_inclusion_asset",
+      "type": "CARBON_INCLUSION_ASSET"
+    },
+    "carbon_market": {
+      "attributes": {
+        "carbon_inclusion_credit": 32.0,
+        "carbon_price_CNY_per_tCO2e": 0.0,
+        "carbon_quantity_tCO2e": 0.0,
+        "dispatch_interface": "eligibility_checks",
+        "eligibility_applicable": true,
+        "numeric_signals": [],
+        "policy_signal_id": "w07m01_supplement_035",
+        "policy_signal_title": "碳普惠交易可采用挂牌交易或协议转让",
+        "projection_status": "direct_projection",
+        "scope": "shanghai",
+        "settlement_context_available": true,
+        "source_doc_id": "W07SRC007",
+        "source_topic_bucket": "carbon_inclusion",
+        "src_relation_ids": [],
+        "tar_relation_ids": []
+      },
+      "id": "w07_evt_carbon_market",
+      "type": "CARBON_MARKET_TRANSACTION"
+    },
+    "carbon_settlement": {
+      "attributes": {
+        "actual_curve": [],
+        "allowance_compliance_gap": 15.0,
+        "calculate_carbon_allowance_balance_result": {
+          "allowance_compliance_gap": 15.0,
+          "callback_name": "calculate_carbon_allowance_balance",
+          "dispatch_interface": "settlement_terms",
+          "numeric_signals": [],
+          "source_rule_id": "w07m01_supplement_017",
+          "status": "executed"
+        },
+        "carbon_allowance_tCO2e": 80.0,
+        "declared_curve": [],
+        "deviation_rate": 0.0,
+        "dispatch_interface": "settlement_terms",
+        "last_policy_callback": "calculate_carbon_allowance_balance",
+        "numeric_signals": [],
+        "policy_signal_id": "w07m01_supplement_017",
+        "policy_signal_title": "重点排放单位需足额清缴碳配额",
+        "projection_status": "direct_projection",
+        "scope": "national",
+        "settlement_amount_CNY": 0.0,
+        "settlement_context_available": true,
+        "source_doc_id": "W07SRC003",
+        "source_topic_bucket": "carbon_market",
+        "src_relation_ids": [],
+        "tar_relation_ids": [],
+        "verified_emission_tCO2e": 95.0
+      },
+      "id": "w07_settlement_carbon",
+      "type": "SETTLEMENT_RESULT"
+    },
+    "charger": {
+      "attributes": {
+        "annual_discharge_dispatch_count": 0,
+        "calculate_v2g_net_reward_result": {
+          "callback_name": "calculate_v2g_net_reward",
+          "dispatch_interface": "hard_constraints",
+          "numeric_signals": [],
+          "source_rule_id": "w07m01_supplement_075",
+          "status": "executed",
+          "v2g_net_reward_CNY": 9.0
+        },
+        "constraint_applicable": true,
+        "cost_signal_available": true,
+        "dispatch_interface": "hard_constraints",
+        "last_policy_callback": "calculate_v2g_net_reward",
+        "numeric_signals": [],
+        "overstay_fee_cap_CNY": 200.0,
+        "overstay_fee_rate_CNY_per_min": 2.0,
+        "owner_service_agreement_status": "unknown",
+        "parking_overstay_minutes": 26.0,
+        "policy_signal_id": "w07m01_supplement_075",
+        "policy_signal_title": "V2G放电应保留车主出行SOC安全边界",
+        "projection_status": "direct_projection",
+        "rated_power_kW": 0.0,
+        "reward_signal_available": false,
+        "scope": "operator",
+        "source_doc_id": "W07SRC014",
+        "source_topic_bucket": "v2g_operation",
+        "src_relation_ids": [],
+        "supports_v2g": false,
+        "tar_relation_ids": [],
+        "tariff_CNY_per_kWh": 0.0,
+        "v2g_net_reward_CNY": 9.0
+      },
+      "id": "w07_charger_overstay",
+      "type": "CHARGER"
+    },
+    "demand_response": {
+      "attributes": {
+        "actual_response_kW": 38.0,
+        "baseline_power_kW": 120.0,
+        "calculate_response_validity_and_settlement_result": {
+          "callback_name": "calculate_response_validity_and_settlement",
+          "dispatch_interface": "hard_constraints",
+          "numeric_signals": [],
+          "response_ratio": 0.95,
+          "source_rule_id": "w07m01_supplement_050",
+          "status": "executed",
+          "valid_response": true
+        },
+        "constraint_applicable": true,
+        "dispatch_interface": "hard_constraints",
+        "last_policy_callback": "calculate_response_validity_and_settlement",
+        "measured_load_kW": 82.0,
+        "numeric_signals": [],
+        "policy_signal_id": "w07m01_supplement_050",
+        "policy_signal_title": "虚拟电厂有效调节量按基准功率和实测负荷计算",
+        "projection_status": "direct_projection",
+        "response_window": null,
+        "scope": "shanghai",
+        "settlement_context_available": true,
+        "source_doc_id": "W07SRC010",
+        "source_topic_bucket": "virtual_power_plant",
+        "src_relation_ids": [],
+        "tar_relation_ids": [],
+        "target_response_kW": 40.0,
+        "valid_response": true
+      },
+      "id": "w07_evt_demand_response",
+      "type": "DEMAND_RESPONSE_EVENT"
+    },
+    "dispatch_profile": {
+      "attributes": {
+        "carbon_weight": 0.0,
+        "constraint_applicable": true,
+        "cost_reward_breakdown_required": true,
+        "green_power_weight": 0.0,
+        "policy_profile_name": "",
+        "reserve_capacity_ratio": 0.0,
+        "reward_signal_available": true,
+        "src_relation_ids": [],
+        "state_update_context_available": true,
+        "tar_relation_ids": [],
+        "v2g_reward_weight": 0.0
+      },
+      "id": "w07_dispatch_profile",
+      "type": "DISPATCH_POLICY_PROFILE"
+    },
+    "green_event": {
+      "attributes": {
+        "contract_energy_MWh": 0.0,
+        "dispatch_interface": "reward_terms",
+        "green_certificate_price": 35.0,
+        "green_certificate_quantity": 12.0,
+        "grid_feed_energy_MWh": 0.0,
+        "numeric_signals": [],
+        "policy_signal_id": "w07m01_supplement_084",
+        "policy_signal_title": "绿证收益可抵消部分调度成本",
+        "projection_status": "direct_projection",
+        "reward_signal_available": true,
+        "scope": "experience",
+        "settlement_context_available": true,
+        "source_doc_id": "W07SRC015",
+        "source_topic_bucket": "dispatch_heuristic",
+        "src_relation_ids": [],
+        "tar_relation_ids": [],
+        "user_consumed_energy_MWh": 0.0
+      },
+      "id": "w07_evt_green_reward",
+      "type": "GREEN_CERTIFICATE_SETTLEMENT_EVENT"
+    },
+    "green_settlement": {
+      "attributes": {
+        "actual_curve": [],
+        "calculate_green_certificate_settlement_result": {
+          "callback_name": "calculate_green_certificate_settlement",
+          "dispatch_interface": "settlement_terms",
+          "numeric_signals": [
+            "1000千瓦时"
+          ],
+          "settlement_amount_CNY": 420.0,
+          "source_rule_id": "w07m01_supplement_002",
+          "status": "executed"
+        },
+        "declared_curve": [],
+        "deviation_rate": 0.0,
+        "dispatch_interface": "settlement_terms",
+        "green_certificate_price": 35.0,
+        "green_certificate_quantity": 12.0,
+        "last_policy_callback": "calculate_green_certificate_settlement",
+        "numeric_signals": [
+          "1000千瓦时"
+        ],
+        "policy_signal_id": "w07m01_supplement_002",
+        "policy_signal_title": "单个绿证对应1000度可再生能源电量",
+        "projection_status": "direct_projection",
+        "scope": "national",
+        "settlement_amount_CNY": 420.0,
+        "settlement_context_available": true,
+        "source_doc_id": "W07SRC002",
+        "source_topic_bucket": "green_certificate",
+        "src_relation_ids": [],
+        "tar_relation_ids": []
+      },
+      "id": "w07_settlement_green",
+      "type": "SETTLEMENT_RESULT"
+    },
+    "owner_pref": {
+      "attributes": {
+        "comfort_penalty_weight": 0.0,
+        "constraint_applicable": true,
+        "current_soc": 0.72,
+        "eligibility_applicable": true,
+        "expected_departure_time": null,
+        "minimum_departure_soc": 0.55,
+        "owner_authorization_status": "authorized",
+        "owner_id": "",
+        "src_relation_ids": [],
+        "tar_relation_ids": [],
+        "v2g_service_agreement_valid": false
+      },
+      "id": "w07_owner_pref",
+      "type": "OWNER_PREFERENCE"
+    },
+    "parking": {
+      "attributes": {
+        "calculate_parking_overstay_fee_result": {
+          "callback_name": "calculate_parking_overstay_fee",
+          "dispatch_interface": "cost_terms",
+          "numeric_signals": [
+            "20分钟"
+          ],
+          "parking_overstay_fee_CNY": 52.0,
+          "source_rule_id": "w07m01_supplement_065",
+          "status": "executed"
+        },
+        "constraint_applicable": true,
+        "cost_signal_available": true,
+        "dispatch_interface": "cost_terms",
+        "last_policy_callback": "calculate_parking_overstay_fee",
+        "numeric_signals": [
+          "20分钟"
+        ],
+        "overstay_fee_cap_CNY": 200.0,
+        "overstay_fee_rate_CNY_per_min": 2.0,
+        "parking_overstay_fee_CNY": 52.0,
+        "parking_overstay_minutes": 26.0,
+        "policy_signal_id": "w07m01_supplement_065",
+        "policy_signal_title": "特斯拉充满后20分钟内驶离免收超时费",
+        "projection_status": "direct_projection",
+        "scope": "operator",
+        "source_doc_id": "W07SRC012",
+        "source_topic_bucket": "charging_operation",
+        "src_relation_ids": [],
+        "tar_relation_ids": []
+      },
+      "id": "w07_parking_overstay",
+      "type": "PARKING"
+    },
+    "v2g_event": {
+      "attributes": {
+        "annual_discharge_dispatch_count": 0,
+        "constraint_applicable": true,
+        "discharge_energy_kWh": 18.0,
+        "owner_service_agreement_status": "unknown",
+        "peak_discharge_price_CNY_per_kWh": 1.2,
+        "reward_signal_available": true,
+        "src_relation_ids": [],
+        "tar_relation_ids": [],
+        "valley_charge_cost_CNY_per_kWh": 0.3
+      },
+      "id": "w07_evt_v2g",
+      "type": "V2G_DISCHARGE_EVENT"
+    }
+  }
+}
